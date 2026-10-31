@@ -1,8 +1,23 @@
 ServerEvents.recipes(event => {
     const hasBiomancy = Platform.isLoaded('biomancy')
 
-    event.recipes.create.mixing(['kubejs:glass_batch', 'kubejs:soda_powder', 'kubejs:limestone_powder'], ['2x minecraft:sand', 'kubejs:soda_powder', 'kubejs:limestone_powder'])
-    event.recipes.create.mixing(['kubejs:ion_exchanged_glass_blank', Fluid.of('kubejs:molten_potassium_sodium_nitrate', 100)], ['kubejs:heated_glass', Fluid.of('kubejs:molten_saltpeter', 100)]).processingTime(800)
+    event.recipes.create.mixing([
+        Item('kubejs:glass_batch'),
+        Item('kubejs:soda_powder'),
+        Item('kubejs:limestone_powder')
+    ], [
+        Item('2x minecraft:sand'),
+        Item('kubejs:soda_powder'),
+        Item('kubejs:limestone_powder')
+    ])
+
+    event.recipes.create.mixing([
+        Item('kubejs:ion_exchanged_glass_blank'),
+        Fluid('100x kubejs:molten_potassium_sodium_nitrate')
+    ], [
+        Item('kubejs:heated_glass'),
+        Fluid('100x kubejs:molten_saltpeter')
+    ]).processingTime(800)
     if (hasBiomancy) event.recipes.create.mixing(Fluid.of('kubejs:molten_saltpeter', 100), ['biomancy:stone_powder', Fluid.of('kubejs:molten_potassium_sodium_nitrate', 100)]).processingTime(800).heatRequirement('superheated')
 
     event.smelting('kubejs:sintered_glass_blank', 'kubejs:glass_batch')
@@ -20,30 +35,30 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('minecraft:glass'), 0.76),
-            CreateItem.of(Item.of('kubejs:devitrified_glass'), 0.13),
-            CreateItem.of(Item.of('kubejs:cracked_glass'), 0.11)
+            Item('minecraft:glass').withWeight(0.76),
+            Item('kubejs:devitrified_glass').withWeight(0.13),
+            Item('kubejs:cracked_glass').withWeight(0.11)
         ],
-        'kubejs:pressed_glass_blank',
+        Item('kubejs:pressed_glass_blank'),
         [
-            event.recipes.create.filling('kubejs:quenched_glass_blank', ['kubejs:quenched_glass_blank', Fluid.sizedIngredientOf('#cwi:water', 1000)])
+            event.recipes.create.filling(Item('kubejs:quenched_glass_blank'), [Item('kubejs:quenched_glass_blank'), Fluid('1000x #cwi:water')])
         ]
     )
-    .transitionalItem('kubejs:quenched_glass_blank')
+    .transitionalItem(Item('kubejs:quenched_glass_blank'))
     .loops(1)
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:tempered_glass'), 0.86),
-            CreateItem.of(Item.of('kubejs:devitrified_glass'), 0.09),
-            CreateItem.of(Item.of('kubejs:cracked_glass'), 0.05)
+            Item('kubejs:tempered_glass').withWeight(0.86),
+            Item('kubejs:devitrified_glass').withWeight(0.09),
+            Item('kubejs:cracked_glass').withWeight(0.05)
         ],
-        'kubejs:ion_exchanged_glass_blank',
+        Item('kubejs:ion_exchanged_glass_blank'),
         [
-            event.recipes.create.filling('kubejs:quenched_tempered_glass_blank', ['kubejs:quenched_tempered_glass_blank', Fluid.sizedIngredientOf('#cwi:water', 1000)])
+            event.recipes.create.filling(Item('kubejs:quenched_tempered_glass_blank'), [Item('kubejs:quenched_tempered_glass_blank'), Fluid('1000x #cwi:water')])
         ]
     )
-    .transitionalItem('kubejs:quenched_tempered_glass_blank')
+    .transitionalItem(Item('kubejs:quenched_tempered_glass_blank'))
     .loops(1)
 
     event.recipes.tfmg.vat_machine_recipe([

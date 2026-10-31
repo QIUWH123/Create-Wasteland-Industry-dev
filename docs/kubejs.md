@@ -180,6 +180,36 @@ resource/class presence where useful for auditing; presence is not endorsement.
 | `{ id: 'minecraft:iron_ingot', count: 3 }` | Common 1.21.1 item stack JSON; wrappers vary by serializer |
 | `CreateItem.of(Item.of('minecraft:flint'), 0.25)` | Create probabilistic output; chance is a 0–1 fraction |
 
+### Callable Recipe Values
+
+The Core update inspected on 31 October 2026 includes callable `Item(...)` and
+`Fluid(...)` recipe descriptors (JAR SHA-256
+`860a511c738743577574fdb93c26ed7e063993a0437818cf3db54ccdaad6fd93`).
+This is newer than the inventory snapshot above. These values describe recipe
+entries; `.of()` still returns native stacks for inventory, components and Java calls.
+
+```js
+Item('4x kubejs:flotation_reagent')
+Item('#minecraft:planks')
+Fluid('250x kubejs:creosote')
+Fluid('1000x #cwi:water')
+Item('minecraft:glass').withWeight(0.76)
+```
+
+The first release supports Core mixing-vessel, blast-furnace and incubator
+schemas, plus Create mixing, filling, deploying, pressing and sequenced
+assembly. Do not use descriptors in other schemas or `event.custom(...)`.
+Tags are inputs only. Create assembly final results use `.withWeight(...)`;
+ordinary supported Create item results use `.withChance(...)`, while their
+fluid results remain deterministic. Core chances and `.perTick(...)` follow
+the native machine entry rules. Unsupported options fail rather than being ignored.
+
+The six pilot recipes in `IndustrialSupplies.js` and `ProcessingLine.js/Glass.js`
+demonstrate these forms. The remaining sections and API inventory retain their
+earlier native-value examples; descriptors are not a universal replacement.
+
+### Serializer Data
+
 There is no universal recipe JSON shape. Create mixed item/fluid arrays,
 Create Metallurgy casting results, Lychee post actions and Core machine IO have
 different codecs. Use the exact [recipe contract](KUBEJS_RECIPE_API.md) or the
@@ -240,10 +270,10 @@ These examples illustrate APIs, not approved gameplay additions. Use ordinary
 IDs or counted `Nx id` strings where the schema accepts them; `Item.of(...)`
 for components or native stack requirements; `CreateItem.of(...)` for Create
 chance outputs; and `Fluid.of(...)` or `Fluid.sizedIngredientOf(...)` for fluids.
-Prefer `Fluid.of(id, amount)` for concrete fluids. The author plans Core support
-for tag inputs through `Fluid.of('#tag', amount)`; use that form only after the
-installed implementation is verified. Until then, tag inputs retain
-`Fluid.sizedIngredientOf(...)`.
+In the supported schemas listed under [Callable Recipe Values](#callable-recipe-values),
+use `Fluid('250x #cwi:water')` for a fluid-tag descriptor. `Fluid.of(...)` remains
+the concrete-stack API; other schemas retain their native fluid contracts,
+including `Fluid.sizedIngredientOf(...)` for supported tag inputs.
 A fluid tag is an input choice, not a concrete output. In mixed Create schemas,
 use `Ingredient.of('#item:tag')` to identify an item tag explicitly; a bare
 `#tag` can be interpreted as a fluid ingredient.

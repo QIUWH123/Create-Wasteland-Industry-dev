@@ -1,10 +1,11 @@
 # Callable Item And Fluid Recipe API Proposal
 
-**Status: proposed, not implemented or verified in Minecraft.**
+**Status: historical design proposal; a limited implementation is now installed.**
 Targets CWI's Minecraft 1.21.1 / KubeJS 2101 environment. This document specifies
-work for the Core maintainer. It does not change Core, installed JARs or recipes.
-The [current API reference](kubejs.md) remains the authority for writing scripts
-until an implementation is installed and validated.
+the original design rather than promising support for every proposed field.
+See [Callable Recipe Values](kubejs.md#callable-recipe-values) for the installed
+build, supported schemas and the six-recipe pilot. The artifact table below
+records the earlier review, not the currently installed JAR.
 
 ## Version Boundary
 

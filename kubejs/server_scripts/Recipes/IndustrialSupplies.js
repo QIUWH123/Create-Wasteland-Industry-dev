@@ -9,10 +9,10 @@ ServerEvents.recipes(event => {
 
 // Oil And Alcohol Form A Simplified Collector And Frother Blend On A Clay Carrier
 // This Unspecified Mixture Has No Unique Molecular Equation Or Universal Real World Selectivity
-    event.recipes.create.mixing('4x kubejs:flotation_reagent', [
-        'minecraft:clay_ball',
-        Fluid.of('createdieselgenerators:plant_oil', 100),
-        Fluid.of('createaddition:bioethanol', 50)
+    event.recipes.create.mixing(Item('4x kubejs:flotation_reagent'), [
+        Item('minecraft:clay_ball'),
+        Fluid('100x createdieselgenerators:plant_oil'),
+        Fluid('50x createaddition:bioethanol')
     ]).processingTime(100)
         .id('cwi:mixing/flotation_reagent')
 
@@ -29,7 +29,7 @@ ServerEvents.recipes(event => {
 
 // Plank Treatment
 
-    event.recipes.create.filling('tfmg:hardened_planks', [Ingredient.of('#minecraft:planks'), Fluid.of('kubejs:creosote', 250)])
+    event.recipes.create.filling(Item('tfmg:hardened_planks'), [Item('#minecraft:planks'), Fluid('250x kubejs:creosote')])
         .id('cwi:filling/hardened_planks')
 
 // Fire Extinguisher
