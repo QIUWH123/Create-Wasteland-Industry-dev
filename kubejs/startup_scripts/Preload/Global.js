@@ -732,13 +732,13 @@ global.materialTypes = {
         mp: 2183, stiffness: 128, fluid: 'kubejs:molten_vanadium',
         items: {
             powder: 'kubejs:vanadium_powder',
-            ingot:  'vintageimprovements:vanadium_ingot',
-            nugget: 'vintageimprovements:vanadium_nugget',
-            sheet:  'vintageimprovements:vanadium_sheet',
+            ingot:  'kubejs:vanadium_ingot',
+            nugget: 'kubejs:vanadium_nugget',
+            sheet:  'kubejs:vanadium_sheet',
             rod:    'kubejs:vanadium_rod',
             wire:   'kubejs:vanadium_wire',
             spring: 'kubejs:vanadium_spring',
-            block:  'vintageimprovements:vanadium_block'
+            block:  'kubejs:vanadium_block'
         }
     },
     zinc: {
