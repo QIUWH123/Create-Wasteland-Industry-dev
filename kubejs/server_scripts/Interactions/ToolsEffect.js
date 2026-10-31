@@ -17,8 +17,7 @@ if (Platform.isLoaded('clanginghowl')) {
 
         const item = player.mainHandItem
         const isIndustrialWrench = hasIndustrialWrench && item.id === industrialWrenchId
-        const isNeurotoxinItem = item.hasTag('cwi:neurotoxin')
-        if (!isIndustrialWrench && !isNeurotoxinItem) return
+        if (!isIndustrialWrench) return
 
         const level = entity.level
 
@@ -33,14 +32,6 @@ if (Platform.isLoaded('clanginghowl')) {
             }
         }
 
-        if (isNeurotoxinItem) {
-            if (item.hasTag('cwi:neurotoxin_lv2')) {
-                if (random(0, 1) > 0.6) {
-                    entity.potionEffects.add('clanginghowl:neurotoxin', Math.round(random(0, 200)), Math.round(random(0, 0.7)), true, true)
-                }
-            } else if (random(0, 1) > 0.8) {
-                entity.potionEffects.add('clanginghowl:neurotoxin', Math.round(random(0, 100)), 0, true, true)
-            }
-        }
+
     })
 }
