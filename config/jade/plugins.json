@@ -6,8 +6,8 @@
     "animal_owner": true,
     "harvest_tool.effective_tool": true,
     "energy_storage.style": "PROGRESS_BAR",
-    "item_storage": true,
     "item_storage.normal_amount": 9,
+    "item_storage": true,
     "harvest_tool": true,
     "armor_stand": true,
     "fluid_storage.detailed": false,
@@ -52,6 +52,9 @@
     "painting": true,
     "chiseled_bookshelf": true
   },
+  "jadeaddons": {
+    "equipment_requirement": ""
+  },
   "neoecoae": {
     "large_workstation_current_inputs": true,
     "eco_computation_system": true,
@@ -61,9 +64,6 @@
     "eco_storage_system": true,
     "eco_crafting_system": true,
     "eco_computation_drive": true
-  },
-  "jadeaddons": {
-    "equipment_requirement": ""
   },
   "jadeaddons.create": {
     "filter": true,
@@ -85,6 +85,9 @@
   "ftbquests": {
     "barrier": true
   },
+  "jadefarmersdelight": {
+    "main": true
+  },
   "jade": {
     "coordinates.rel": false,
     "registry_name.special": false,
@@ -95,33 +98,6 @@
     "registry_name": "OFF",
     "block_properties": false,
     "mod_name": true
-  },
-  "ae2cs": {
-    "ender_emitter": true,
-    "ender_channels": true,
-    "ender_broadcaster": true,
-    "mirror_pattern_provider": true
-  },
-  "data_energistics": {
-    "data_sanctum.part": false,
-    "trinity_information_exchange_depot": true,
-    "data_distribution_tower": true,
-    "multiblock.role": false,
-    "digital_storage_depot": true,
-    "data_teleport_anchor": true,
-    "data_sanctum.mode": false,
-    "data_reassembler": true,
-    "data_sanctum_interface": true,
-    "data_extractor": true,
-    "me_solar_panel": true,
-    "data_sanctum": true,
-    "tuning_fork_base": true,
-    "data_mimetic_field": true,
-    "multiblock": true,
-    "data_charger": true,
-    "compartment": true,
-    "multiblock.debug": false,
-    "data_integrated_charger": true
   },
   "functionalstorage": {
     "armory": true,
