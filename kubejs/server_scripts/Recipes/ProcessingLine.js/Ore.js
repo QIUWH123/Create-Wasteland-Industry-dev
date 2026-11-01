@@ -35,7 +35,7 @@ ServerEvents.recipes(event => {
 
         // Primary Crushing.
         let crushOut = [
-            Item.of(crushed, processing.powderCount),
+            `${processing.powderCount}x ${crushed}`,
             CreateItem.of(Item.of(crushed, 1), processing.extraPowderChance)
         ]
         hostRocks.forEach(([rock, chance]) => {
@@ -46,7 +46,7 @@ ServerEvents.recipes(event => {
 
         // Primary Milling.
         let millOutOre = [
-            Item.of(powder, processing.powderCount),
+            `${processing.powderCount}x ${powder}`,
             CreateItem.of(Item.of(powder, 1), processing.extraPowderChance)
         ]
         hostRocks.forEach(([rock, chance]) => {
@@ -57,7 +57,7 @@ ServerEvents.recipes(event => {
 
         // Crushed Ore Milling.
         event.recipes.create.milling(
-            [Item.of(powder, 1)],
+            [powder],
             crushed
         ).processingTime(80)
 
@@ -136,9 +136,9 @@ ServerEvents.recipes(event => {
 
         // Formal Leaching.
         // Powder Leaching.
-        event.recipes.tfmg.vat_machine_recipe([Fluid.of(leachSol, 100), CreateItem.of(Item.of(leachRes), 1.0)], [powder, Fluid.of('kubejs:sulfuric_acid', 250)]).machines(['tfmg:mixing']).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(200).heatLevel(2)
+        event.recipes.tfmg.vat_machine_recipe([`100x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)], [powder, '250x kubejs:sulfuric_acid']).machines(['tfmg:mixing']).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(200).heatLevel(2)
         // Stubborn Tailings Leaching.
-        event.recipes.tfmg.vat_machine_recipe([Fluid.of(leachSol, 80), CreateItem.of(Item.of(leachRes), 1.0)], [stubborn, Fluid.of('kubejs:sulfuric_acid', 300)]).machines(['tfmg:mixing']).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(300).heatLevel(2)
+        event.recipes.tfmg.vat_machine_recipe([`80x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)], [stubborn, '300x kubejs:sulfuric_acid']).machines(['tfmg:mixing']).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(300).heatLevel(2)
 
         // Leach Residue Washing.
         event.recipes.create.splashing(
@@ -153,10 +153,10 @@ ServerEvents.recipes(event => {
         // Solution Purification.
         event.recipes.tfmg.vat_machine_recipe(
             [
-                Fluid.of(purifiedSol, 90),
+                `90x ${purifiedSol}`,
                 CreateItem.of(Item.of('kubejs:washing_residue'), 0.05)
             ],
-            [Fluid.of(leachSol, 100), Fluid.sizedIngredientOf('#cwi:water', 50)]
+            [`100x ${leachSol}`, Fluid.sizedIngredientOf('#cwi:water', 50)]
         ).machines([]).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(120)
 
         // Main And Byproduct Crystallization.
@@ -166,7 +166,7 @@ ServerEvents.recipes(event => {
         by.forEach(([metal, chance]) => {
             crystalOut.push(CreateItem.of(Item.of(`kubejs:${metal}_crystal`), chance * 0.9))
         })
-        event.recipes.tfmg.vat_machine_recipe(crystalOut, [Fluid.of(purifiedSol, 90), 'kubejs:precipitant']).machines([]).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(160)
+        event.recipes.tfmg.vat_machine_recipe(crystalOut, [`90x ${purifiedSol}`, 'kubejs:precipitant']).machines([]).allowedVatTypes(['tfmg:steel']).minSize(1).processingTime(160)
 
         // Electrolytic Refining Placeholder.
         // TODO

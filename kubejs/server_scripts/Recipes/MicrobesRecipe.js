@@ -1,5 +1,4 @@
 // Fermentation Variants Retain Optional-Mod Guards And The Bulk Fermenter's Nine-Slot Limit
-
 function addFermentingRecipes(event, ingredients, results, processingTime, heatRequirement, types) {
     const unavailableMods = ['biomancy', 'geode_plus'].filter(mod => !Platform.isLoaded(mod))
     const ingredientIds = ingredients.map(ingredient => typeof ingredient === 'string' ? ingredient.replace(/^\d+x?\s+/, '') : String(ingredient.id || ''))
@@ -9,9 +8,10 @@ function addFermentingRecipes(event, ingredients, results, processingTime, heatR
         return !unavailableMods.some(mod => id.startsWith(mod + ':'))
     })
     if (results.length === 0) return
-
     const itemInputCount = ingredients.reduce((count, ingredient) => {
         if (typeof ingredient !== 'string') return count + (ingredient.count || 0)
+        const id = ingredient.replace(/^\d+x?\s+/, '')
+        if (!id.startsWith('#') && Fluid.exists(id)) return count
         const amount = /^(\d+)x?\s+/.exec(ingredient)
         return count + (amount ? Number(amount[1]) : 1)
     }, 0)
@@ -34,7 +34,7 @@ ServerEvents.recipes(function(event) {
             'tfmg:nitrate_dust',
             'minecraft:bone_meal',
             '#cwi:basic_materials',
-            Fluid.of('kubejs:distilled_water', 250)
+            '250x kubejs:distilled_water'
         ],
         [
             'minecraft:dirt'
@@ -45,10 +45,10 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:raw_soil',
-            Fluid.of('kubejs:nitrate_solution', 125),
+            '125x kubejs:nitrate_solution',
             'minecraft:bone_meal',
             '#cwi:basic_materials',
-            Fluid.of('kubejs:distilled_water', 125)
+            '125x kubejs:distilled_water'
         ],
         [
             'minecraft:dirt'
@@ -59,7 +59,7 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:raw_soil',
-            Fluid.of('kubejs:nitrogen_fertilizer', 100),
+            '100x kubejs:nitrogen_fertilizer',
             '#cwi:basic_materials'
         ],
         [
@@ -70,7 +70,7 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:raw_brine', 500)
+            '500x kubejs:raw_brine'
         ],
         [
             '3x ratatouille:salt',
@@ -81,7 +81,7 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:alkaline_brine', 500)
+            '500x kubejs:alkaline_brine'
         ],
         [
             '2x ratatouille:salt',
@@ -93,7 +93,7 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('minecraft:water', 500)
+            '500x minecraft:water'
         ],
         [
             CreateItem.of(Item.of('ratatouille:salt'), 0.13),
@@ -104,10 +104,10 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:steam', 500)
+            '500x kubejs:steam'
         ],
         [
-            Fluid.of('kubejs:distilled_water', 150)
+            '150x kubejs:distilled_water'
         ],
         1200, undefined, ['basin', 'bulk']
     )
@@ -115,12 +115,12 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'ratatouille:compost_mass',
-            Fluid.of('createdieselgenerators:plant_oil', 100)
+            '100x createdieselgenerators:plant_oil'
         ],
         [
             'ratatouille:compost_residue',
-            Fluid.of('ratatouille:bio_gas', 50),
-            Fluid.of('ratatouille:compost_tea', 100)
+            '50x ratatouille:bio_gas',
+            '100x ratatouille:compost_tea'
         ],
         2400, undefined, ['basin', 'bulk']
     )
@@ -132,8 +132,8 @@ ServerEvents.recipes(function(event) {
         ],
         [
             'kubejs:charcoal_powder',
-            Fluid.of('kubejs:wood_vinegar', 200),
-            Fluid.of('ratatouille:bio_gas', 75)
+            '200x kubejs:wood_vinegar',
+            '75x ratatouille:bio_gas'
         ],
         1800, 'heated', ['bulk']
     )
@@ -145,8 +145,8 @@ ServerEvents.recipes(function(event) {
         [
             'kubejs:dark_ash',
             CreateItem.of(Item.of('kubejs:dark_ash'), 0.5),
-            Fluid.of('kubejs:wood_vinegar', 60),
-            Fluid.of('ratatouille:bio_gas', 30)
+            '60x kubejs:wood_vinegar',
+            '30x ratatouille:bio_gas'
         ],
         1200, 'heated', ['bulk']
     )
@@ -157,8 +157,8 @@ ServerEvents.recipes(function(event) {
         ],
         [
             'kubejs:dark_ash',
-            Fluid.of('kubejs:wood_vinegar', 30),
-            Fluid.of('ratatouille:bio_gas', 15)
+            '30x kubejs:wood_vinegar',
+            '15x ratatouille:bio_gas'
         ],
         900, 'heated', ['bulk']
     )
@@ -168,7 +168,7 @@ ServerEvents.recipes(function(event) {
         [
             'kubejs:soaked_depleted_dirt',
             'minecraft:glow_lichen',
-            Fluid.of('kubejs:distilled_water', 250)
+            '250x kubejs:distilled_water'
         ],
         [
             'kubejs:raw_soil',
@@ -182,8 +182,8 @@ ServerEvents.recipes(function(event) {
         [
             'kubejs:powdered_fermento_mycetes',
             '3x #createdieselgenerators:fermentable',
-            Fluid.of('kubejs:syrup', 250),
-            Fluid.of('kubejs:distilled_water', 1000)
+            '250x kubejs:syrup',
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:fermento_mycetes'
@@ -196,7 +196,7 @@ ServerEvents.recipes(function(event) {
             'kubejs:powdered_fermento_mycetes',
             '3x #createdieselgenerators:fermentable',
             '2x minecraft:sugar',
-            Fluid.of('kubejs:distilled_water', 1000)
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:fermento_mycetes'
@@ -208,10 +208,10 @@ ServerEvents.recipes(function(event) {
         [
             '#createdieselgenerators:fermentable',
             'kubejs:fermento_mycetes',
-            Fluid.of('kubejs:distilled_water', 500)
+            '500x kubejs:distilled_water'
         ],
         [
-            Fluid.of('createdieselgenerators:ethanol', 500),
+            '500x createdieselgenerators:ethanol',
             'kubejs:fermento_mycetes'
         ],
         600, undefined, ['basin', 'bulk']
@@ -219,12 +219,12 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:syrup', 1),
+            '1x kubejs:syrup',
             'kubejs:fermento_mycetes',
-            Fluid.of('kubejs:distilled_water', 5)
+            '5x kubejs:distilled_water'
         ],
         [
-            Fluid.of('createdieselgenerators:ethanol', 5),
+            '5x createdieselgenerators:ethanol',
             'kubejs:fermento_mycetes'
         ],
         4, undefined, ['basin', 'bulk']
@@ -233,11 +233,11 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:fermento_mycetes',
-            Fluid.of('createdieselgenerators:ethanol', 10)
+            '10x createdieselgenerators:ethanol'
         ],
         [
-            Fluid.of('kubejs:acetic_acid', 10),
-            Fluid.of('minecraft:water', 2),
+            '10x kubejs:acetic_acid',
+            '2x minecraft:water',
             'kubejs:fermento_mycetes'
         ],
         50, undefined, ['basin', 'bulk']
@@ -752,8 +752,8 @@ ServerEvents.recipes(function(event) {
             'kubejs:powdered_carbofusor_spirillum',
             '2x kubejs:yeast_paste',
             '6x kubejs:coal_powder',
-            Fluid.of('kubejs:syrup', 250),
-            Fluid.of('kubejs:distilled_water', 1000)
+            '250x kubejs:syrup',
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:carbofusor_spirillum'
@@ -767,7 +767,7 @@ ServerEvents.recipes(function(event) {
             '2x kubejs:yeast_paste',
             '6x kubejs:coal_powder',
             '2x minecraft:sugar',
-            Fluid.of('kubejs:distilled_water', 1000)
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:carbofusor_spirillum'
@@ -779,11 +779,11 @@ ServerEvents.recipes(function(event) {
         [
             'kubejs:carbofusor_spirillum',
             'minecraft:coal',
-            Fluid.of('minecraft:water', 100)
+            '100x minecraft:water'
         ],
         [
-            Fluid.of('tfmg:crude_oil', 50),
-            Fluid.of('kubejs:carbon_dioxide', 100),
+            '50x tfmg:crude_oil',
+            '100x kubejs:carbon_dioxide',
             'kubejs:carbofusor_spirillum'
         ],
         150, undefined, ['basin', 'bulk']
@@ -797,7 +797,7 @@ ServerEvents.recipes(function(event) {
         [
             '2x kubejs:lignite_item',
             CreateItem.of(Item.of('kubejs:lignite_item'), 0.37),
-            Fluid.of('kubejs:methane', 50),
+            '50x kubejs:methane',
             'kubejs:carbofusor_spirillum'
         ],
         1200, 'heated', ['basin', 'bulk']
@@ -812,7 +812,7 @@ ServerEvents.recipes(function(event) {
         [
             '2x kubejs:lignite_item',
             CreateItem.of(Item.of('kubejs:lignite_item'), 0.75),
-            Fluid.of('kubejs:humic_acid_slurry', 100),
+            '100x kubejs:humic_acid_slurry',
             'minecraft:clay',
             'kubejs:carbofusor_spirillum'
         ],
@@ -828,7 +828,7 @@ ServerEvents.recipes(function(event) {
         [
             '2x kubejs:lignite_item',
             CreateItem.of(Item.of('kubejs:lignite_item'), 0.75),
-            Fluid.of('kubejs:humic_acid_slurry', 100),
+            '100x kubejs:humic_acid_slurry',
             'minecraft:clay',
             'kubejs:carbofusor_spirillum'
         ],
@@ -856,7 +856,7 @@ ServerEvents.recipes(function(event) {
         [
             '2x minecraft:coal',
             CreateItem.of(Item.of('minecraft:coal'), 0.75),
-            Fluid.of('kubejs:methane', 100),
+            '100x kubejs:methane',
             'kubejs:carbofusor_spirillum'
         ],
         1800, 'heated', ['basin', 'bulk']
@@ -864,12 +864,12 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:syngas', 5),
+            '5x kubejs:syngas',
             'kubejs:carbofusor_spirillum',
             'kubejs:iron_catalyst'
         ],
         [
-            Fluid.of('kubejs:methanol', 5),
+            '5x kubejs:methanol',
             'kubejs:carbofusor_spirillum',
             'kubejs:iron_catalyst'
         ],
@@ -878,13 +878,13 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:syngas', 5),
+            '5x kubejs:syngas',
             'kubejs:carbofusor_spirillum',
             'kubejs:sulfur_copper_catalyst',
             'kubejs:nickel_catalyst'
         ],
         [
-            Fluid.of('kubejs:methanol', 5),
+            '5x kubejs:methanol',
             'kubejs:carbofusor_spirillum',
             'kubejs:sulfur_copper_catalyst',
             'kubejs:nickel_catalyst'
@@ -895,11 +895,11 @@ ServerEvents.recipes(function(event) {
 // Nitrofix Rhizobium
     addFermentingRecipes(event,
         [
-            Fluid.of('minecraft:water', 4),
+            '4x minecraft:water',
             'kubejs:nitrofix_rhizobium'
         ],
         [
-            Fluid.of('kubejs:ammonia_solution', 1),
+            '1x kubejs:ammonia_solution',
             'kubejs:nitrofix_rhizobium'
         ],
         180, undefined, ['basin', 'bulk']
@@ -907,13 +907,13 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('minecraft:water', 6),
-            Fluid.of('kubejs:syrup', 1),
+            '6x minecraft:water',
+            '1x kubejs:syrup',
             'kubejs:nitrofix_rhizobium'
         ],
         [
-            Fluid.of('kubejs:ammonia_solution', 3),
-            Fluid.of('kubejs:carbon_dioxide', 1),
+            '3x kubejs:ammonia_solution',
+            '1x kubejs:carbon_dioxide',
             'kubejs:nitrofix_rhizobium'
         ],
         60, undefined, ['basin', 'bulk']
@@ -921,11 +921,11 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:ammonia_solution', 1),
+            '1x kubejs:ammonia_solution',
             'kubejs:nitrofix_rhizobium'
         ],
         [
-            Fluid.of('kubejs:nitrate_solution', 1),
+            '1x kubejs:nitrate_solution',
             'kubejs:nitrofix_rhizobium'
         ],
         20, undefined, ['basin', 'bulk']
@@ -934,8 +934,8 @@ ServerEvents.recipes(function(event) {
 // Crystallum Coccus
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:redstone_acid', 1000),
-            Fluid.of('kubejs:caustic_soda', 1000),
+            '1000x kubejs:redstone_acid',
+            '1000x kubejs:caustic_soda',
             'minecraft:budding_amethyst',
             'kubejs:crystallum_coccus'
         ],
@@ -947,8 +947,8 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:redstone_acid', 1000),
-            Fluid.of('kubejs:caustic_soda', 1000),
+            '1000x kubejs:redstone_acid',
+            '1000x kubejs:caustic_soda',
             'geode_plus:budding_nether_quartz',
             'kubejs:crystallum_coccus'
         ],
@@ -1064,7 +1064,7 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:raw_brine', 125),
+            '125x kubejs:raw_brine',
             'kubejs:crystallum_coccus'
         ],
         [
@@ -1080,8 +1080,8 @@ ServerEvents.recipes(function(event) {
             'kubejs:powdered_putrelys_sporogenes',
             '2x kubejs:yeast_paste',
             '3x ratatouille:compost_residue',
-            Fluid.of('kubejs:syrup', 250),
-            Fluid.of('kubejs:distilled_water', 1000)
+            '250x kubejs:syrup',
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:putrelys_sporogenes'
@@ -1095,7 +1095,7 @@ ServerEvents.recipes(function(event) {
             '2x kubejs:yeast_paste',
             '3x ratatouille:compost_residue',
             '2x minecraft:sugar',
-            Fluid.of('kubejs:distilled_water', 1000)
+            '1000x kubejs:distilled_water'
         ],
         [
             'kubejs:putrelys_sporogenes'
@@ -1106,13 +1106,13 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'ratatouille:compost_mass',
-            Fluid.of('createdieselgenerators:plant_oil', 100),
+            '100x createdieselgenerators:plant_oil',
             'kubejs:putrelys_sporogenes'
         ],
         [
             'ratatouille:compost_residue',
-            Fluid.of('ratatouille:bio_gas', 50),
-            Fluid.of('ratatouille:compost_tea', 100),
+            '50x ratatouille:bio_gas',
+            '100x ratatouille:compost_tea',
             'kubejs:putrelys_sporogenes'
         ],
         600, undefined, ['basin', 'bulk']
@@ -1125,7 +1125,7 @@ ServerEvents.recipes(function(event) {
         ],
         [
             'kubejs:peat',
-            Fluid.of('ratatouille:bio_gas', 25),
+            '25x ratatouille:bio_gas',
             'kubejs:putrelys_sporogenes'
         ],
         1200, undefined, ['basin', 'bulk']
@@ -1135,12 +1135,12 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:vulcan_thermus',
-            Fluid.of('createdieselgenerators:ethanol', 10),
-            Fluid.of('kubejs:oxygen', 10)
+            '10x createdieselgenerators:ethanol',
+            '10x kubejs:oxygen'
         ],
         [
-            Fluid.of('kubejs:acetic_acid', 10),
-            Fluid.of('minecraft:water', 10),
+            '10x kubejs:acetic_acid',
+            '10x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         5, 'heated', ['basin', 'bulk']
@@ -1149,11 +1149,11 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'minecraft:charcoal',
-            Fluid.of('minecraft:water', 100),
+            '100x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         [
-            Fluid.of('kubejs:syngas', 100),
+            '100x kubejs:syngas',
             'kubejs:vulcan_thermus'
         ],
         400, 'heated', ['basin', 'bulk']
@@ -1162,11 +1162,11 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:charcoal_powder',
-            Fluid.of('minecraft:water', 100),
+            '100x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         [
-            Fluid.of('kubejs:syngas', 100),
+            '100x kubejs:syngas',
             'kubejs:vulcan_thermus'
         ],
         300, 'heated', ['basin', 'bulk']
@@ -1175,11 +1175,11 @@ ServerEvents.recipes(function(event) {
     addFermentingRecipes(event,
         [
             'kubejs:sulfur_powder',
-            Fluid.of('kubejs:oxygen', 100),
+            '100x kubejs:oxygen',
             'kubejs:vulcan_thermus'
         ],
         [
-            Fluid.of('kubejs:sulfur_dioxide', 100),
+            '100x kubejs:sulfur_dioxide',
             'kubejs:vulcan_thermus'
         ],
         200, 'heated', ['basin', 'bulk']
@@ -1187,13 +1187,13 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:hydrogen_sulfide', 100),
-            Fluid.of('kubejs:oxygen', 150),
+            '100x kubejs:hydrogen_sulfide',
+            '150x kubejs:oxygen',
             'kubejs:vulcan_thermus'
         ],
         [
-            Fluid.of('kubejs:sulfur_dioxide', 100),
-            Fluid.of('minecraft:water', 100),
+            '100x kubejs:sulfur_dioxide',
+            '100x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         150, 'heated', ['basin', 'bulk']
@@ -1201,12 +1201,12 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:raw_brine', 500),
+            '500x kubejs:raw_brine',
             'kubejs:vulcan_thermus'
         ],
         [
             '4x ratatouille:salt',
-            Fluid.of('minecraft:water', 500),
+            '500x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         200, 'heated', ['basin', 'bulk']
@@ -1214,13 +1214,13 @@ ServerEvents.recipes(function(event) {
 
     addFermentingRecipes(event,
         [
-            Fluid.of('kubejs:alkaline_brine', 500),
+            '500x kubejs:alkaline_brine',
             'kubejs:vulcan_thermus'
         ],
         [
             '3x ratatouille:salt',
             'kubejs:soda_powder',
-            Fluid.of('minecraft:water', 500),
+            '500x minecraft:water',
             'kubejs:vulcan_thermus'
         ],
         200, 'heated', ['basin', 'bulk']

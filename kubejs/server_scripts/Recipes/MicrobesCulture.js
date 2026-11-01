@@ -31,11 +31,11 @@ ServerEvents.recipes(event => {
                     if (step.type === 'deploying') {
                         let ingredient = step.item
                         if (typeof ingredient === 'object' && ingredient.fluid) {
-                            ingredient = Fluid.of(ingredient.fluid, ingredient.amount)
+                            ingredient = `${ingredient.amount}x ${ingredient.fluid}`
                         }
                         steps.push(event.recipes.create.deploying(transition, [transition, ingredient]))
                     } else if (step.type === 'filling') {
-                        steps.push(event.recipes.create.filling(transition, [transition, Fluid.of(step.fluid, step.amount)]))
+                        steps.push(event.recipes.create.filling(transition, [transition, `${step.amount}x ${step.fluid}`]))
                     }
                 }
             })

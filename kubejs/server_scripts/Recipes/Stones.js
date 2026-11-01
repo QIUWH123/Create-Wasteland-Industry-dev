@@ -28,7 +28,7 @@ ServerEvents.recipes(event => {
 // Recipes
 
     event.shapeless(
-        Item.of('kubejs:granite_powder', 3),
+        '3x kubejs:granite_powder',
         [
             '2x kubejs:diorite_powder',
             '2x kubejs:quartz_powder'
@@ -38,7 +38,7 @@ ServerEvents.recipes(event => {
     event.recipes.create.mixing('2x kubejs:granite_powder', ['kubejs:quartz_powder', 'kubejs:diorite_powder']).processingTime(50)
 
     event.shapeless(
-        Item.of('kubejs:diorite_powder', 3),
+        '3x kubejs:diorite_powder',
         [
             '2x kubejs:stone_powder',
             '2x kubejs:quartz_powder'
@@ -48,7 +48,7 @@ ServerEvents.recipes(event => {
     event.recipes.create.mixing('2x kubejs:diorite_powder', ['kubejs:stone_powder', 'kubejs:quartz_powder']).processingTime(50)
 
     event.shapeless(
-        Item.of('kubejs:andesite_powder', 3),
+        '3x kubejs:andesite_powder',
         [
             '2x kubejs:stone_powder',
             '2x kubejs:diorite_powder'
@@ -57,12 +57,12 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.mixing('2x kubejs:andesite_powder', ['kubejs:stone_powder', 'kubejs:diorite_powder']).processingTime(50)
 
-    event.recipes.create.compacting(['kubejs:rhyolite_gravel', CreateItem.of(Item.of('kubejs:rhyolite_powder'), 0.37)], ['kubejs:granite_gravel', 'minecraft:flint', Fluid.of('minecraft:lava', 250)]).superheated()
+    event.recipes.create.compacting(['kubejs:rhyolite_gravel', CreateItem.of(Item.of('kubejs:rhyolite_powder'), 0.37)], ['kubejs:granite_gravel', 'minecraft:flint', '250x minecraft:lava']).superheated()
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('minecraft:deepslate'), 0.63),
-            CreateItem.of(Item.of('minecraft:stone'), 0.37)
+            Item('minecraft:deepslate').withWeight(0.63),
+            Item('minecraft:stone').withWeight(0.37)
         ],
         'minecraft:stone',
         [

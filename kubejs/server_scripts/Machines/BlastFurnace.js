@@ -134,8 +134,8 @@ ServerEvents.recipes(event => {
     blastFurnaceRecipes.forEach(recipe => {
         event.recipes.cwi.blast_furnace_processing()
             .itemInputs(recipe.inputs.filter(entry => entry.item).map(entry => ({ ingredient: entry.item, count: entry.count || 1 })))
-            .fluidInputs(recipe.inputs.filter(entry => entry.fluid).map(entry => Fluid.of(entry.fluid, entry.amount)))
-            .fluidOutputs(recipe.outputs.filter(entry => entry.fluid).map(entry => Fluid.of(entry.fluid, entry.amount)))
+            .fluidInputs(recipe.inputs.filter(entry => entry.fluid).map(entry => `${entry.amount}x ${entry.fluid}`))
+            .fluidOutputs(recipe.outputs.filter(entry => entry.fluid).map(entry => `${entry.amount}x ${entry.fluid}`))
             .processingTime(recipe.duration)
             .heatRequirement(recipe.heat)
             .id(`${recipe.id}_${recipe.heat}`)

@@ -21,62 +21,62 @@ ServerEvents.recipes(event => {
 
 // Caustic-soda Recovery: NaOH(aq) -> NaOH(s)
 // Solvent Evaporation Is Implicit
-    event.recipes.create.mixing('kubejs:caustic_soda_powder', Fluid.of('kubejs:caustic_soda', 125)).heated()
+    event.recipes.create.mixing('kubejs:caustic_soda_powder', '125x kubejs:caustic_soda').heated()
 
 // Salt Recovery: Na+(aq) + Cl-(aq) -> NaCl(s)
 // Solvent Evaporation Is Implicit
-    event.recipes.create.mixing('ratatouille:salt', Fluid.of('kubejs:salt_solution', 125)).heated()
+    event.recipes.create.mixing('ratatouille:salt', '125x kubejs:salt_solution').heated()
 
 // Soda Recovery: Na2CO3(aq) -> Na2CO3(s)
 // Solution Uses 1 mB Per Mol Of Na2CO3, Soda Powder Represents 125 Mol Per Item
 // Carrier Water And Solvent Evaporation Are Implicit
-    event.recipes.create.mixing('kubejs:soda_powder', Fluid.of('kubejs:sodium_carbonate_solution', 125))
+    event.recipes.create.mixing('kubejs:soda_powder', '125x kubejs:sodium_carbonate_solution')
         .heated()
         .id('cwi:mixing/soda_powder_from_sodium_carbonate_solution')
 
 // Sugar Recovery: C12H22O11(aq) -> C12H22O11(s)
 // Sucrose Reference Only, Sugar Composition Is Not Defined
-    event.recipes.create.mixing('minecraft:sugar', Fluid.of('kubejs:syrup', 125)).heated()
+    event.recipes.create.mixing('minecraft:sugar', '125x kubejs:syrup').heated()
 
 // Nitrate Recovery: Dissolved Nitrate Salt -> Solid Nitrate Salt
 // Nitrate Counter Ion Is Unspecified, No Unique Molecular Equation
-    event.recipes.create.mixing('tfmg:nitrate_dust', Fluid.of('kubejs:nitrate_solution', 125)).heated()
+    event.recipes.create.mixing('tfmg:nitrate_dust', '125x kubejs:nitrate_solution').heated()
 
 // Caustic-soda Dissolution: NaOH(s) -> Na+(aq) + OH-(aq)
-    event.recipes.create.mixing(Fluid.of('kubejs:caustic_soda', 125), [
+    event.recipes.create.mixing('125x kubejs:caustic_soda', [
         'kubejs:caustic_soda_powder',
-        Fluid.of('kubejs:distilled_water', 125)
+        '125x kubejs:distilled_water'
     ])
 
 // Syrup Preparation: C12H22O11(s) -> C12H22O11(aq)
 // Sucrose Reference Only, Sugar Composition Is Not Defined
-    event.recipes.create.mixing(Fluid.of('kubejs:syrup', 125), [
-        Fluid.of('kubejs:distilled_water', 125),
+    event.recipes.create.mixing('125x kubejs:syrup', [
+        '125x kubejs:distilled_water',
         'minecraft:sugar'
     ])
 
 // Salt-solution Preparation: NaCl(s) -> Na+(aq) + Cl-(aq)
-    event.recipes.create.mixing(Fluid.of('kubejs:salt_solution', 125), [
-        Fluid.of('kubejs:distilled_water', 125),
+    event.recipes.create.mixing('125x kubejs:salt_solution', [
+        '125x kubejs:distilled_water',
         'ratatouille:salt'
     ])
 
 // Halite Dissolution: NaCl(s) -> Na+(aq) + Cl-(aq)
-    event.recipes.create.mixing(Fluid.of('kubejs:raw_brine', 125), [
-        Fluid.sizedIngredientOf('#cwi:water', 125),
+    event.recipes.create.mixing('125x kubejs:raw_brine', [
+        '125x #cwi:water',
         'kubejs:halite_powder'
     ])
 
 // Ferric-chloride Synthesis: 2 Fe + 3 Cl2 -> 2 FeCl3
-    event.recipes.create.mixing(Fluid.of('kubejs:ferric_chloride', 125), [
-        Fluid.of('kubejs:chlorine', 375),
+    event.recipes.create.mixing('125x kubejs:ferric_chloride', [
+        '375x kubejs:chlorine',
         'kubejs:iron_powder'
     ])
 
 // Nitrate-solution Preparation: Solid Nitrate Salt -> Dissolved Nitrate Salt
 // Nitrate Counter Ion Is Unspecified, No Unique Molecular Equation
-    event.recipes.create.mixing(Fluid.of('kubejs:nitrate_solution', 125), [
-        Fluid.of('kubejs:distilled_water', 125),
+    event.recipes.create.mixing('125x kubejs:nitrate_solution', [
+        '125x kubejs:distilled_water',
         'tfmg:nitrate_dust'
     ])
 
@@ -84,7 +84,7 @@ ServerEvents.recipes(event => {
 // Reference If The Catalyst Represents Copper(II) Chloride
     event.recipes.create.mixing('kubejs:chlorine_copper_catalyst', [
         'kubejs:copper_powder',
-        Fluid.of('kubejs:chlorine', 250)
+        '250x kubejs:chlorine'
     ]).heated()
 
 // Nickel Catalyst Preparation: Nickel Powder + Alumina -> Supported Nickel Catalyst
@@ -149,7 +149,7 @@ ServerEvents.recipes(event => {
 // Reference Only If Phosphate Represents Ca3(PO4)2, Sulfate Byproduct Is Omitted
     event.recipes.create.mixing('kubejs:phosphoric_acid_catalyst', [
         'kubejs:phosphate_powder',
-        Fluid.of('kubejs:sulfuric_acid', 50)
+        '50x kubejs:sulfuric_acid'
     ]).heated()
 
 // Zeolite Catalyst Preparation: Zeolite Powder + Alumina -> Zeolite/alumina Catalyst
@@ -162,115 +162,115 @@ ServerEvents.recipes(event => {
 // Alumina Synthesis: 4 Al + 3 O2 -> 2 Al2O3
     event.recipes.create.mixing('kubejs:alumina_powder', [
         '2x kubejs:aluminum_powder',
-        Fluid.of('kubejs:oxygen', 375)
+        '375x kubejs:oxygen'
     ]).heated()
 
 // Water Boiling
 
 // Distilled-water Boiling, Heated: H2O(l) -> H2O(g)
-    event.recipes.createdieselgenerators.distillation([Fluid.of('kubejs:steam', 250)], [Fluid.of('kubejs:distilled_water', 125)], 150).heated()
+    event.recipes.createdieselgenerators.distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'], 150).heated()
 
 // Distilled-water Boiling, Superheated: H2O(l) -> H2O(g)
-    event.recipes.createdieselgenerators.distillation([Fluid.of('kubejs:steam', 250)], [Fluid.of('kubejs:distilled_water', 125)], 75).superheated()
+    event.recipes.createdieselgenerators.distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'], 75).superheated()
 
 // Water Boiling, Heated: H2O(l) -> H2O(g)
-    event.recipes.createdieselgenerators.distillation([Fluid.of('kubejs:steam', 250)], [Fluid.of('minecraft:water', 125)], 200).heated()
+    event.recipes.createdieselgenerators.distillation(['250x kubejs:steam'], ['125x minecraft:water'], 200).heated()
 
 // Water Boiling, Superheated: H2O(l) -> H2O(g)
-    event.recipes.createdieselgenerators.distillation([Fluid.of('kubejs:steam', 250)], [Fluid.of('minecraft:water', 125)], 100).superheated()
+    event.recipes.createdieselgenerators.distillation(['250x kubejs:steam'], ['125x minecraft:water'], 100).superheated()
 
 // Tower Physical Separation
 
 // Tower Water Boiling: H2O(l) -> H2O(g)
-    event.recipes.tfmg.distillation([Fluid.of('kubejs:steam', 4000)], [Fluid.of('minecraft:water', 2000)])
+    event.recipes.tfmg.distillation(['4000x kubejs:steam'], ['2000x minecraft:water'])
 
 // Tower Distilled-water Boiling: H2O(l) -> H2O(g)
-    event.recipes.tfmg.distillation([Fluid.of('kubejs:steam', 4000)], [Fluid.of('kubejs:distilled_water', 2000)])
+    event.recipes.tfmg.distillation(['4000x kubejs:steam'], ['2000x kubejs:distilled_water'])
 
 // Liquid-air Fractionation: Liquid Air Mixture -> O2(g) + Ar(g) + N2(g)
 // Physical Separation, Output Proportions Are Gameplay Values
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:oxygen', 800),
-        Fluid.of('kubejs:argon', 125),
-        Fluid.of('kubejs:nitrogen', 3075)
-    ], [Fluid.of('kubejs:condensed_air', 2000)])
+        '800x kubejs:oxygen',
+        '125x kubejs:argon',
+        '3075x kubejs:nitrogen'
+    ], ['2000x kubejs:condensed_air'])
 
 // Helium Recovery From Natural Gas: Natural Gas Containing Helium -> Helium-depleted Natural Gas + He
 // Physical Separation, Natural Gas Composition Is Unspecified
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:natural_gas_depleted', 1925),
-        Fluid.of('kubejs:helium', 75)
-    ], [Fluid.of('kubejs:natural_gas', 2000)])
+        '1925x kubejs:natural_gas_depleted',
+        '75x kubejs:helium'
+    ], ['2000x kubejs:natural_gas'])
 
 // Condensed Natural Gas Fractionation: Condensed Natural Gas Mixture -> C3H8(g) + C2H6(g) + CH4(g)
 // Physical Separation Of A Mixture, Not Molecular Synthesis
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:propane', 600),
-        Fluid.of('kubejs:ethane', 1000),
-        Fluid.of('kubejs:methane', 2400)
-    ], [Fluid.of('kubejs:condensed_natural_gas', 2000)])
+        '600x kubejs:propane',
+        '1000x kubejs:ethane',
+        '2400x kubejs:methane'
+    ], ['2000x kubejs:condensed_natural_gas'])
 
 // Crude-oil Fractionation: Crude Oil -> Residual Oil + Wax Oil + Diesel + Kerosene + Naphtha
 // Physical Separation, Petroleum Fractions Have No Single Formula
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:residual_oil', 950),
-        Fluid.of('kubejs:wax_oil', 500),
-        Fluid.of('kubejs:diesel', 250),
-        Fluid.of('kubejs:kerosene', 200),
-        Fluid.of('kubejs:naphtha', 100)
-    ], [Fluid.of('tfmg:crude_oil', 2000)])
+        '950x kubejs:residual_oil',
+        '500x kubejs:wax_oil',
+        '250x kubejs:diesel',
+        '200x kubejs:kerosene',
+        '100x kubejs:naphtha'
+    ], ['2000x tfmg:crude_oil'])
 
 // FCC-effluent Fractionation: FCC Effluent -> Slurry Oil + Diesel + Gasoline + LPG + Propylene + Dry Gas
 // Physical Separation, Petroleum Fractions Have No Single Formula
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:slurry_oil', 700),
-        Fluid.of('kubejs:diesel', 350),
-        Fluid.of('kubejs:gasoline', 700),
-        Fluid.of('kubejs:lpg', 150),
-        Fluid.of('kubejs:propylene', 100),
-        Fluid.of('kubejs:dry_gas', 250)
-    ], [Fluid.of('kubejs:fcc_effluent', 2000)])
+        '700x kubejs:slurry_oil',
+        '350x kubejs:diesel',
+        '700x kubejs:gasoline',
+        '150x kubejs:lpg',
+        '100x kubejs:propylene',
+        '250x kubejs:dry_gas'
+    ], ['2000x kubejs:fcc_effluent'])
 
 // Visbreaker-effluent Fractionation: Visbreaker Effluent -> Visbreaker Residue + Heavy Fuel Oil + Diesel + Naphtha + Cracked Gas
 // Physical Separation, Petroleum Fractions Have No Single Formula
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:visbreaker_residue', 1600),
-        Fluid.of('kubejs:heavy_fuel_oil', 50),
-        Fluid.of('kubejs:diesel', 200),
-        Fluid.of('kubejs:naphtha', 100),
-        Fluid.of('kubejs:cracked_gas', 100)
-    ], [Fluid.of('kubejs:visbreaker_effluent', 2000)])
+        '1600x kubejs:visbreaker_residue',
+        '50x kubejs:heavy_fuel_oil',
+        '200x kubejs:diesel',
+        '100x kubejs:naphtha',
+        '100x kubejs:cracked_gas'
+    ], ['2000x kubejs:visbreaker_effluent'])
 
 // Cracked Naphtha Fractionation: Condensed Cracked Naphtha -> Pyrolysis Gasoline + C3H8 + C3H6 + C2H6 + C2H4
 // Physical Separation, Feed And Pyrolysis Gasoline Are Mixtures
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:pyrolysis_gasoline', 250),
-        Fluid.of('kubejs:propane', 50),
-        Fluid.of('kubejs:propylene', 100),
-        Fluid.of('kubejs:ethane', 100),
-        Fluid.of('kubejs:ethylene', 250)
-    ], [Fluid.of('kubejs:condensed_cracked_naphtha', 500)])
+        '250x kubejs:pyrolysis_gasoline',
+        '50x kubejs:propane',
+        '100x kubejs:propylene',
+        '100x kubejs:ethane',
+        '250x kubejs:ethylene'
+    ], ['500x kubejs:condensed_cracked_naphtha'])
 
 // Aromatic Mixture Separation: Aromatic Mixture -> C8H10 (Xylenes) + C7H8 (Toluene) + C6H6 (Benzene)
 // Physical Separation Preserves 600 Mol: 200 Mol Of Each Aromatic Gas
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:xylene', 400),
-        Fluid.of('kubejs:toluene', 400),
-        Fluid.of('kubejs:benzene', 400)
-    ], [Fluid.of('kubejs:aromatic_mix', 600)])
+        '400x kubejs:xylene',
+        '400x kubejs:toluene',
+        '400x kubejs:benzene'
+    ], ['600x kubejs:aromatic_mix'])
 
 // Xylene Isomer Separation: Mixed C8H10 -> Separated o-C8H10 + m-C8H10 + p-C8H10 Fractions
 // Combined Isomer Separation Preserves 200 Mol Across Registered Gas And Liquid Forms
     event.recipes.tfmg.distillation([
-        Fluid.of('kubejs:orthoxylene', 75),
-        Fluid.of('kubejs:metaxylene', 50),
-        Fluid.of('kubejs:paraxylene', 75)
-    ], [Fluid.of('kubejs:xylene', 400)])
+        '75x kubejs:orthoxylene',
+        '50x kubejs:metaxylene',
+        '75x kubejs:paraxylene'
+    ], ['400x kubejs:xylene'])
 
 // Vat Processes And Reactions
 
 // Steam Condensation: H2O(g) -> H2O(l)
-    event.recipes.tfmg.vat_machine_recipe([Fluid.of('kubejs:distilled_water', 500)], [Fluid.of('kubejs:steam', 1000)], 400)
+    event.recipes.tfmg.vat_machine_recipe(['500x kubejs:distilled_water'], ['1000x kubejs:steam'], 400)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', [])
@@ -278,10 +278,10 @@ ServerEvents.recipes(event => {
 // Steam Condensation With Blue Ice: H2O(g) -> H2O(l)
 // Blue Ice To Ice Is A Cooling Item Conversion
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:distilled_water', 500),
+        '500x kubejs:distilled_water',
         'minecraft:ice'
     ], [
-        Fluid.of('kubejs:steam', 1000),
+        '1000x kubejs:steam',
         'minecraft:blue_ice'
     ], 150)
         .set('min_size', 1)
@@ -293,12 +293,12 @@ ServerEvents.recipes(event => {
 // Caustic Soda Uses 1 mB Per Mol Of NaOH, With Carrier Water Implicit
 // Sodium Carbonate Solution Uses 1 mB Per Mol Of Na2CO3, With Carrier Water Implicit
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:purified_natural_gas', 900),
-        Fluid.of('kubejs:sodium_carbonate_solution', 50),
-        Fluid.of('kubejs:distilled_water', 50)
+        '900x kubejs:purified_natural_gas',
+        '50x kubejs:sodium_carbonate_solution',
+        '50x kubejs:distilled_water'
     ], [
-        Fluid.of('kubejs:natural_gas', 1000),
-        Fluid.of('kubejs:caustic_soda', 100)
+        '1000x kubejs:natural_gas',
+        '100x kubejs:caustic_soda'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -308,11 +308,11 @@ ServerEvents.recipes(event => {
 // Natural-gas Liquefaction: Purified Natural Gas(g) -> Condensed Natural Gas(l)
 // Mixture Phase Change, Blue Ice Represents Fictional Cryogenic Cooling
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:condensed_natural_gas', 250),
+        '250x kubejs:condensed_natural_gas',
         'minecraft:ice'
     ], [
         'minecraft:blue_ice',
-        Fluid.of('kubejs:purified_natural_gas', 500)
+        '500x kubejs:purified_natural_gas'
     ], 100)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -320,11 +320,11 @@ ServerEvents.recipes(event => {
 
 // Hydrogen-chloride Preparation: NaCl + H2SO4 -> NaHSO4 + HCl
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:muriatic_acid', 125),
+        '125x kubejs:muriatic_acid',
         'kubejs:sodium_bisulfate_powder'
     ], [
         'ratatouille:salt',
-        Fluid.of('kubejs:sulfuric_acid', 125)
+        '125x kubejs:sulfuric_acid'
     ], 90)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -334,12 +334,12 @@ ServerEvents.recipes(event => {
 // Overall Deacon Reaction, Copper Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
         'kubejs:chlorine_copper_catalyst',
-        Fluid.of('kubejs:chlorine', 1000),
-        Fluid.of('minecraft:water', 500)
+        '1000x kubejs:chlorine',
+        '500x minecraft:water'
     ], [
         'kubejs:chlorine_copper_catalyst',
-        Fluid.of('kubejs:muriatic_acid', 1000),
-        Fluid.of('kubejs:oxygen', 500)
+        '1000x kubejs:muriatic_acid',
+        '500x kubejs:oxygen'
     ], 60)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -349,12 +349,12 @@ ServerEvents.recipes(event => {
 // Overall Deacon Reaction, Copper Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
         'kubejs:chlorine_copper_catalyst',
-        Fluid.of('kubejs:chlorine', 4000),
-        Fluid.of('minecraft:water', 2000)
+        '4000x kubejs:chlorine',
+        '2000x minecraft:water'
     ], [
         'kubejs:chlorine_copper_catalyst',
-        Fluid.of('kubejs:muriatic_acid', 4000),
-        Fluid.of('kubejs:oxygen', 2000)
+        '4000x kubejs:muriatic_acid',
+        '2000x kubejs:oxygen'
     ], 100)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -363,12 +363,12 @@ ServerEvents.recipes(event => {
 // Haber Ammonia Synthesis: N2 + 3 H2 <=> 2 NH3
 // Iron Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:ammonia', 400),
+        '400x kubejs:ammonia',
         'kubejs:iron_catalyst'
     ], [
         'kubejs:iron_catalyst',
-        Fluid.of('kubejs:nitrogen', 200),
-        Fluid.of('kubejs:hydrogen', 600)
+        '200x kubejs:nitrogen',
+        '600x kubejs:hydrogen'
     ], 240)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -377,14 +377,14 @@ ServerEvents.recipes(event => {
 // Haber Ammonia Synthesis, Two Catalyst Items: N2 + 3 H2 <=> 2 NH3
 // Extra Catalyst Changes Duration, Not Stoichiometry
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:ammonia', 400),
+        '400x kubejs:ammonia',
         'kubejs:iron_catalyst',
         'kubejs:iron_catalyst'
     ], [
         'kubejs:iron_catalyst',
         'kubejs:iron_catalyst',
-        Fluid.of('kubejs:nitrogen', 200),
-        Fluid.of('kubejs:hydrogen', 600)
+        '200x kubejs:nitrogen',
+        '600x kubejs:hydrogen'
     ], 120)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -393,12 +393,12 @@ ServerEvents.recipes(event => {
 // Ostwald Nitric-acid Synthesis: NH3 + 2 O2 -> HNO3 + H2O
 // Overall Ostwald Route, Oxidation And Absorption Stages Are Combined
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:nitric_acid', 50),
-        Fluid.of('minecraft:water', 50),
+        '50x kubejs:nitric_acid',
+        '50x minecraft:water',
         'kubejs:platinum_catalyst'
     ], [
-        Fluid.of('kubejs:ammonia', 100),
-        Fluid.of('kubejs:oxygen', 200),
+        '100x kubejs:ammonia',
+        '200x kubejs:oxygen',
         'kubejs:platinum_catalyst'
     ], 100)
         .set('min_size', 1)
@@ -408,12 +408,12 @@ ServerEvents.recipes(event => {
 // Kerosene/diesel Processing To Paraffin And Dewaxed Oil: Kerosene + Diesel -> Paraffin Oil + Dewaxed Oil
 // Mixture Processing, Feed And Product Compositions Are Unspecified
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:paraffin_oil', 150),
-        Fluid.of('kubejs:dewaxed_oil', 300),
+        '150x kubejs:paraffin_oil',
+        '300x kubejs:dewaxed_oil',
         'kubejs:zeolite_catalyst'
     ], [
-        Fluid.of('kubejs:kerosene', 200),
-        Fluid.of('kubejs:diesel', 250),
+        '200x kubejs:kerosene',
+        '250x kubejs:diesel',
         'kubejs:zeolite_catalyst'
     ], 200)
         .set('min_size', 1)
@@ -423,10 +423,10 @@ ServerEvents.recipes(event => {
 // Wax-oil Catalytic Cracking: Wax Oil -> FCC Effluent
 // Mixture Cracking, No Unique Balanced Molecular Equation
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:fcc_effluent', 2000),
+        '2000x kubejs:fcc_effluent',
         'kubejs:zeolite_catalyst'
     ], [
-        Fluid.of('kubejs:wax_oil', 1000),
+        '1000x kubejs:wax_oil',
         'kubejs:zeolite_catalyst'
     ], 240)
         .set('min_size', 1)
@@ -436,7 +436,7 @@ ServerEvents.recipes(event => {
 
 // Residual-oil Visbreaking: Residual Oil -> Visbreaker Effluent
 // Mixture Thermal Cracking, No Unique Balanced Molecular Equation
-    event.recipes.tfmg.vat_machine_recipe([Fluid.of('kubejs:visbreaker_effluent', 2000)], [Fluid.of('kubejs:residual_oil', 2000)], 200)
+    event.recipes.tfmg.vat_machine_recipe(['2000x kubejs:visbreaker_effluent'], ['2000x kubejs:residual_oil'], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -445,12 +445,12 @@ ServerEvents.recipes(event => {
 // Naphtha Catalytic Reforming: Naphtha -> Reformate + H2 + Coke Oil Cut
 // Mixture Reforming, No Unique Balanced Molecular Equation
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:reformate', 925),
-        Fluid.of('kubejs:hydrogen', 50),
-        Fluid.of('kubejs:coke_oil', 50),
+        '925x kubejs:reformate',
+        '50x kubejs:hydrogen',
+        '50x kubejs:coke_oil',
         'kubejs:platinum_catalyst'
     ], [
-        Fluid.of('kubejs:naphtha', 1000),
+        '1000x kubejs:naphtha',
         'kubejs:platinum_catalyst'
     ], 350)
         .set('min_size', 1)
@@ -461,12 +461,12 @@ ServerEvents.recipes(event => {
 // Aromatic Extraction: Reformate -> Aromatic Extract + Raffinate
 // Physical Solvent Extraction, Ethylene Glycol Is Returned
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:aromatic_mix', 600),
-        Fluid.of('kubejs:raffinate', 325),
-        Fluid.of('kubejs:ethylene_glycol', 100)
+        '600x kubejs:aromatic_mix',
+        '325x kubejs:raffinate',
+        '100x kubejs:ethylene_glycol'
     ], [
-        Fluid.of('kubejs:reformate', 925),
-        Fluid.of('kubejs:ethylene_glycol', 100)
+        '925x kubejs:reformate',
+        '100x kubejs:ethylene_glycol'
     ], 150)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -475,11 +475,11 @@ ServerEvents.recipes(event => {
 // Naphtha Steam Cracking: Naphtha -> Cracked Naphtha
 // Mixture Steam Cracking, Steam Is Returned As Diluent
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:cracked_naphtha', 1000),
-        Fluid.of('kubejs:steam', 200)
+        '1000x kubejs:cracked_naphtha',
+        '200x kubejs:steam'
     ], [
-        Fluid.of('kubejs:naphtha', 500),
-        Fluid.of('kubejs:steam', 200)
+        '500x kubejs:naphtha',
+        '200x kubejs:steam'
     ], 180)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -489,11 +489,11 @@ ServerEvents.recipes(event => {
 // Cracked-naphtha Condensation: Cracked Naphtha(g) -> Condensed Cracked Naphtha(l)
 // Mixture Phase Change, Blue Ice To Ice Is A Cooling Conversion
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:condensed_cracked_naphtha', 500),
+        '500x kubejs:condensed_cracked_naphtha',
         'minecraft:ice'
     ], [
         'minecraft:blue_ice',
-        Fluid.of('kubejs:cracked_naphtha', 1000)
+        '1000x kubejs:cracked_naphtha'
     ], 100)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -502,11 +502,11 @@ ServerEvents.recipes(event => {
 // Air Liquefaction: Air(g) -> Liquid Air
 // Mixture Phase Change, Blue Ice Represents Fictional Cryogenic Cooling
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:condensed_air', 500),
+        '500x kubejs:condensed_air',
         'minecraft:ice'
     ], [
         'minecraft:blue_ice',
-        Fluid.of('tfmg:air', 1000)
+        '1000x tfmg:air'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -515,11 +515,11 @@ ServerEvents.recipes(event => {
 // Benzene Hydrogenation: C6H6 + 3 H2 -> C6H12
 // Gas Benzene Uses 2 mB Per Mol And Liquid Cyclohexane Uses 1 mB Per Mol
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:cyclohexane', 250),
+        '250x kubejs:cyclohexane',
         'kubejs:nickel_catalyst'
     ], [
-        Fluid.of('kubejs:benzene', 500),
-        Fluid.of('kubejs:hydrogen', 1500),
+        '500x kubejs:benzene',
+        '1500x kubejs:hydrogen',
         'kubejs:nickel_catalyst'
     ], 250)
         .set('min_size', 1)
@@ -529,13 +529,13 @@ ServerEvents.recipes(event => {
 // Cyclohexane Oxidation To Alcohol/ketone Mixture: 4 C6H12 + 3 O2 -> 2 C6H12O + 2 C6H10O + 2 H2O
 // Combined Cyclohexanol And Cyclohexanone Branches, Cobalt Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:cyclohexanol', 500),
-        Fluid.of('kubejs:cyclohexanone', 500),
-        Fluid.of('minecraft:water', 500),
+        '500x kubejs:cyclohexanol',
+        '500x kubejs:cyclohexanone',
+        '500x minecraft:water',
         'kubejs:cobalt_catalyst'
     ], [
-        Fluid.of('kubejs:cyclohexane', 1000),
-        Fluid.of('kubejs:oxygen', 1500),
+        '1000x kubejs:cyclohexane',
+        '1500x kubejs:oxygen',
         'kubejs:cobalt_catalyst'
     ], 300)
         .set('min_size', 1)
@@ -545,12 +545,12 @@ ServerEvents.recipes(event => {
 // Cyclohexanol Oxidation To Adipic Acid: C6H12O + 2 HNO3 -> C6H10O4 + N2O + 2 H2O
 // Aggregate Oxidation Equation, Solution Carrier Water Is Unspecified
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:adipic_acid_solution', 500),
-        Fluid.of('kubejs:nitrous_oxide', 1000),
-        Fluid.of('minecraft:water', 1000)
+        '500x kubejs:adipic_acid_solution',
+        '1000x kubejs:nitrous_oxide',
+        '1000x minecraft:water'
     ], [
-        Fluid.of('kubejs:cyclohexanol', 500),
-        Fluid.of('kubejs:nitric_acid', 1000)
+        '500x kubejs:cyclohexanol',
+        '1000x kubejs:nitric_acid'
     ], 100)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -559,11 +559,11 @@ ServerEvents.recipes(event => {
 // Adiponitrile Formation: C6H10O4 + 2 NH3 -> C6H8N2 + 4 H2O
 // Aggregate Amidation And Dehydration Equation
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:adiponitrile', 500),
-        Fluid.of('minecraft:water', 2000)
+        '500x kubejs:adiponitrile',
+        '2000x minecraft:water'
     ], [
-        Fluid.of('kubejs:adipic_acid_solution', 500),
-        Fluid.of('kubejs:ammonia', 2000)
+        '500x kubejs:adipic_acid_solution',
+        '2000x kubejs:ammonia'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -573,11 +573,11 @@ ServerEvents.recipes(event => {
 // Adiponitrile Hydrogenation: C6H8N2 + 4 H2 -> C6H16N2
 // Nickel Catalyst Is Returned, Solution Carrier Water Is Unspecified
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:hexamethylenediamine_solution', 500),
+        '500x kubejs:hexamethylenediamine_solution',
         'kubejs:nickel_catalyst'
     ], [
-        Fluid.of('kubejs:adiponitrile', 500),
-        Fluid.of('kubejs:hydrogen', 4000),
+        '500x kubejs:adiponitrile',
+        '4000x kubejs:hydrogen',
         'kubejs:nickel_catalyst'
     ], 250)
         .set('min_size', 1)
@@ -588,8 +588,8 @@ ServerEvents.recipes(event => {
 // Nylon Salt Formation: C6H16N2 + C6H10O4 -> C12H26N2O4
 // Hexamethylenediammonium Adipate Salt, No Condensation Water Yet
     event.recipes.tfmg.vat_machine_recipe([ '4x kubejs:nylon_salt_crystal' ], [
-        Fluid.of('kubejs:hexamethylenediamine_solution', 500),
-        Fluid.of('kubejs:adipic_acid_solution', 500)
+        '500x kubejs:hexamethylenediamine_solution',
+        '500x kubejs:adipic_acid_solution'
     ], 120)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -599,14 +599,14 @@ ServerEvents.recipes(event => {
 // Cumene Route To Phenol And Acetone: C6H6 + C3H6 + O2 -> C6H6O + C3H6O
 // Gas Reactants Use 2 mB Per Mol And Liquid Products Use 1 mB Per Mol
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:phenol', 250),
-        Fluid.of('kubejs:acetone', 250),
-        Fluid.of('kubejs:sulfuric_acid', 50)
+        '250x kubejs:phenol',
+        '250x kubejs:acetone',
+        '50x kubejs:sulfuric_acid'
     ], [
-        Fluid.of('kubejs:benzene', 500),
-        Fluid.of('kubejs:propylene', 500),
-        Fluid.of('kubejs:oxygen', 500),
-        Fluid.of('kubejs:sulfuric_acid', 50)
+        '500x kubejs:benzene',
+        '500x kubejs:propylene',
+        '500x kubejs:oxygen',
+        '50x kubejs:sulfuric_acid'
     ], 240)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -616,12 +616,12 @@ ServerEvents.recipes(event => {
 // Acid Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
         '2x kubejs:bisphenol_a',
-        Fluid.of('minecraft:water', 250),
-        Fluid.of('kubejs:sulfuric_acid', 50)
+        '250x minecraft:water',
+        '50x kubejs:sulfuric_acid'
     ], [
-        Fluid.of('kubejs:phenol', 500),
-        Fluid.of('kubejs:acetone', 250),
-        Fluid.of('kubejs:sulfuric_acid', 50)
+        '500x kubejs:phenol',
+        '250x kubejs:acetone',
+        '50x kubejs:sulfuric_acid'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -630,13 +630,13 @@ ServerEvents.recipes(event => {
 // Epichlorohydrin Aggregate Route: C3H6 + 2 Cl2 + 3 NaOH -> C3H5ClO + 3 NaCl + 2 H2O
 // Aggregate Allyl Chloride And Dichlorohydrin Route Including HCl Neutralization
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:epichlorohydrin', 125),
-        Fluid.of('kubejs:salt_solution', 375),
-        Fluid.of('minecraft:water', 250)
+        '125x kubejs:epichlorohydrin',
+        '375x kubejs:salt_solution',
+        '250x minecraft:water'
     ], [
-        Fluid.of('kubejs:caustic_soda', 375),
-        Fluid.of('kubejs:chlorine', 500),
-        Fluid.of('kubejs:propylene', 250)
+        '375x kubejs:caustic_soda',
+        '500x kubejs:chlorine',
+        '250x kubejs:propylene'
     ], 280)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -645,13 +645,13 @@ ServerEvents.recipes(event => {
 // Epoxy-resin Production: n C15H16O2 + n C3H5ClO + n NaOH -> [C18H20O3]n + n NaCl + n H2O
 // Formal Repeat Unit Model Ignoring Chain Ends, Resin Grade Is Unspecified
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:epoxy_resin', 250),
-        Fluid.of('kubejs:salt_solution', 250),
-        Fluid.of('minecraft:water', 250)
+        '250x kubejs:epoxy_resin',
+        '250x kubejs:salt_solution',
+        '250x minecraft:water'
     ], [
         '2x kubejs:bisphenol_a',
-        Fluid.of('kubejs:epichlorohydrin', 250),
-        Fluid.of('kubejs:caustic_soda', 250)
+        '250x kubejs:epichlorohydrin',
+        '250x kubejs:caustic_soda'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -659,7 +659,7 @@ ServerEvents.recipes(event => {
 
 // Polyethylene Formation: n C2H4 -> [CH2-CH2]n
 // Addition Polymerization, Quantities Represent Repeat Units
-    event.recipes.tfmg.vat_machine_recipe([Fluid.of('kubejs:molten_polyethylene', 100)], [Fluid.of('kubejs:ethylene', 200)], 80)
+    event.recipes.tfmg.vat_machine_recipe(['100x kubejs:molten_polyethylene'], ['200x kubejs:ethylene'], 80)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -668,10 +668,10 @@ ServerEvents.recipes(event => {
 // Polyethylene Formation, Zinc Variant: n C2H4 -> [CH2-CH2]n
 // Same Repeat Equation, Returned Zinc Does Not Establish A Suitable Initiator
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:molten_polyethylene', 100),
+        '100x kubejs:molten_polyethylene',
         'kubejs:zinc_powder'
     ], [
-        Fluid.of('kubejs:ethylene', 200),
+        '200x kubejs:ethylene',
         'kubejs:zinc_powder'
     ], 50)
         .set('min_size', 1)
@@ -681,7 +681,7 @@ ServerEvents.recipes(event => {
 
 // Polypropylene Formation: n C3H6 -> [CH2-CH(CH3)]n
 // Addition Polymerization, Suitable Catalyst Conditions Are Implicit
-    event.recipes.tfmg.vat_machine_recipe([Fluid.of('kubejs:molten_polypropylene', 100)], [Fluid.of('kubejs:propylene', 200)], 120)
+    event.recipes.tfmg.vat_machine_recipe(['100x kubejs:molten_polypropylene'], ['200x kubejs:propylene'], 120)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -692,11 +692,11 @@ ServerEvents.recipes(event => {
 // Ethylene Dichlorination: C2H4 + Cl2 -> C2H4Cl2
 // EDC Is 1,2 Dichloroethane, Iron Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:edc', 500),
+        '500x kubejs:edc',
         'kubejs:iron_catalyst'
     ], [
-        Fluid.of('kubejs:ethylene', 1000),
-        Fluid.of('kubejs:chlorine', 1000),
+        '1000x kubejs:ethylene',
+        '1000x kubejs:chlorine',
         'kubejs:iron_catalyst'
     ], 120)
         .set('min_size', 1)
@@ -707,9 +707,9 @@ ServerEvents.recipes(event => {
 // EDC Cracking To Vinyl Chloride: C2H4Cl2 -> C2H3Cl + HCl
 // EDC Cracking Produces Vinyl Chloride And HCl
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:vinyl_chloride_monomer', 500),
-        Fluid.of('kubejs:muriatic_acid', 500)
-    ], [Fluid.of('kubejs:edc', 500)], 200)
+        '500x kubejs:vinyl_chloride_monomer',
+        '500x kubejs:muriatic_acid'
+    ], ['500x kubejs:edc'], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -718,10 +718,10 @@ ServerEvents.recipes(event => {
 // PVC Formation: n C2H3Cl -> [CH2-CHCl]n
 // Addition Polymerization, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:molten_polyvinyl_chloride', 1000),
+        '1000x kubejs:molten_polyvinyl_chloride',
         'kubejs:sulfur_copper_catalyst'
     ], [
-        Fluid.of('kubejs:vinyl_chloride_monomer', 1000),
+        '1000x kubejs:vinyl_chloride_monomer',
         'kubejs:sulfur_copper_catalyst'
     ], 150)
         .set('min_size', 1)
@@ -732,11 +732,11 @@ ServerEvents.recipes(event => {
 // PVC Formation, Zinc Variant: n C2H3Cl -> [CH2-CHCl]n
 // Same Repeat Equation, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:molten_polyvinyl_chloride', 1000),
+        '1000x kubejs:molten_polyvinyl_chloride',
         'kubejs:sulfur_copper_catalyst',
         'kubejs:zinc_powder'
     ], [
-        Fluid.of('kubejs:vinyl_chloride_monomer', 1000),
+        '1000x kubejs:vinyl_chloride_monomer',
         'kubejs:sulfur_copper_catalyst',
         'kubejs:zinc_powder'
     ], 90)
@@ -749,11 +749,11 @@ ServerEvents.recipes(event => {
 // Para Xylene Oxidation, Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
         'kubejs:terephthalic_acid',
-        Fluid.of('minecraft:water', 250),
+        '250x minecraft:water',
         'kubejs:oxidation_catalyst'
     ], [
-        Fluid.of('kubejs:paraxylene', 125),
-        Fluid.of('kubejs:oxygen', 750),
+        '125x kubejs:paraxylene',
+        '750x kubejs:oxygen',
         'kubejs:oxidation_catalyst'
     ], 200)
         .set('min_size', 1)
@@ -764,12 +764,12 @@ ServerEvents.recipes(event => {
 // Ethylene-glycol Aggregate Synthesis: 2 C2H4 + O2 + 2 H2O -> 2 C2H6O2
 // Aggregate Ethylene Oxide Formation And Hydration
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:ethylene_glycol', 500),
+        '500x kubejs:ethylene_glycol',
         'kubejs:silver_catalyst'
     ], [
-        Fluid.of('kubejs:ethylene', 1000),
-        Fluid.of('kubejs:oxygen', 500),
-        Fluid.of('minecraft:water', 500),
+        '1000x kubejs:ethylene',
+        '500x kubejs:oxygen',
+        '500x minecraft:water',
         'kubejs:silver_catalyst'
     ], 180)
         .set('min_size', 1)
@@ -780,11 +780,11 @@ ServerEvents.recipes(event => {
 // PET Formation: n C8H6O4 + n C2H6O2 -> [C10H8O4]n + 2n H2O
 // Bulk Condensation Equation Ignores Chain Ends
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:molten_pet', 250),
-        Fluid.of('minecraft:water', 500)
+        '250x kubejs:molten_pet',
+        '500x minecraft:water'
     ], [
         '2x kubejs:terephthalic_acid',
-        Fluid.of('kubejs:ethylene_glycol', 250)
+        '250x kubejs:ethylene_glycol'
     ], 350)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -794,11 +794,11 @@ ServerEvents.recipes(event => {
 // PET Formation, Larger Batch: n C8H6O4 + n C2H6O2 -> [C10H8O4]n + 2n H2O
 // Bulk Condensation Equation Ignores Chain Ends
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:molten_pet', 500),
-        Fluid.of('minecraft:water', 1000)
+        '500x kubejs:molten_pet',
+        '1000x minecraft:water'
     ], [
         '4x kubejs:terephthalic_acid',
-        Fluid.of('kubejs:ethylene_glycol', 500)
+        '500x kubejs:ethylene_glycol'
     ], 200)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -811,10 +811,10 @@ ServerEvents.recipes(event => {
 // Mixture Coking, Feed Composition Is Unspecified
     event.recipes.tfmg.vat_machine_recipe([
         'tfmg:coal_coke_dust',
-        Fluid.of('kubejs:diesel', 125),
-        Fluid.of('kubejs:naphtha', 125),
-        Fluid.of('kubejs:cracked_gas', 250)
-    ], [Fluid.of('kubejs:slurry_oil', 500)], 300)
+        '125x kubejs:diesel',
+        '125x kubejs:naphtha',
+        '250x kubejs:cracked_gas'
+    ], ['500x kubejs:slurry_oil'], 300)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -824,10 +824,10 @@ ServerEvents.recipes(event => {
 // Mixture Coking, Feed Composition Is Unspecified
     event.recipes.tfmg.vat_machine_recipe([
         'tfmg:coal_coke_dust',
-        Fluid.of('kubejs:diesel', 125),
-        Fluid.of('kubejs:naphtha', 125),
-        Fluid.of('kubejs:cracked_gas', 250)
-    ], [Fluid.of('kubejs:visbreaker_residue', 500)], 280)
+        '125x kubejs:diesel',
+        '125x kubejs:naphtha',
+        '250x kubejs:cracked_gas'
+    ], ['500x kubejs:visbreaker_residue'], 280)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -836,14 +836,14 @@ ServerEvents.recipes(event => {
 // Pyrolysis Gasoline Hydrogen Treatment And Aromatic Recovery: Pyrolysis Gasoline + H2 -> Benzene + Toluene + Xylenes + Raffinate
 // Combined Hydrogen Treatment And Separation, No Unique Molecular Equation
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:benzene', 150),
-        Fluid.of('kubejs:toluene', 100),
-        Fluid.of('kubejs:xylene', 100),
-        Fluid.of('kubejs:raffinate', 150),
+        '150x kubejs:benzene',
+        '100x kubejs:toluene',
+        '100x kubejs:xylene',
+        '150x kubejs:raffinate',
         'kubejs:nickel_catalyst'
     ], [
-        Fluid.of('kubejs:pyrolysis_gasoline', 450),
-        Fluid.of('kubejs:hydrogen', 100),
+        '450x kubejs:pyrolysis_gasoline',
+        '100x kubejs:hydrogen',
         'kubejs:nickel_catalyst'
     ], 200)
         .set('min_size', 1)
@@ -854,12 +854,12 @@ ServerEvents.recipes(event => {
 // Ethane Steam Cracking: C2H6 -> C2H4 + H2
 // Steam Is Returned As Diluent
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:ethylene', 500),
-        Fluid.of('kubejs:hydrogen', 500),
-        Fluid.of('kubejs:steam', 100)
+        '500x kubejs:ethylene',
+        '500x kubejs:hydrogen',
+        '100x kubejs:steam'
     ], [
-        Fluid.of('kubejs:ethane', 500),
-        Fluid.of('kubejs:steam', 100)
+        '500x kubejs:ethane',
+        '100x kubejs:steam'
     ], 120)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -869,12 +869,12 @@ ServerEvents.recipes(event => {
 // Toluene Hydrodealkylation: C7H8 + H2 -> C6H6 + CH4
 // All Four Reacting Fluids Are Registered Gases And Use Equal Mole Quantities
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:benzene', 200),
-        Fluid.of('kubejs:methane', 200),
+        '200x kubejs:benzene',
+        '200x kubejs:methane',
         'kubejs:dehydrogenation_catalyst'
     ], [
-        Fluid.of('kubejs:toluene', 200),
-        Fluid.of('kubejs:hydrogen', 200),
+        '200x kubejs:toluene',
+        '200x kubejs:hydrogen',
         'kubejs:dehydrogenation_catalyst'
     ], 200)
         .set('min_size', 1)
@@ -885,11 +885,11 @@ ServerEvents.recipes(event => {
 // Propane Dehydrogenation: C3H8 -> C3H6 + H2
 // Dehydrogenation Catalyst Is Returned
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:propylene', 500),
-        Fluid.of('kubejs:hydrogen', 500),
+        '500x kubejs:propylene',
+        '500x kubejs:hydrogen',
         'kubejs:dehydrogenation_catalyst'
     ], [
-        Fluid.of('kubejs:propane', 500),
+        '500x kubejs:propane',
         'kubejs:dehydrogenation_catalyst'
     ], 250)
         .set('min_size', 1)
@@ -900,12 +900,12 @@ ServerEvents.recipes(event => {
 // Diesel Hydrogen Processing: Diesel + H2 -> Aromatic Solvent + Naphtha
 // Mixture Hydrogen Processing, No Unique Balanced Molecular Equation
     event.recipes.tfmg.vat_machine_recipe([
-        Fluid.of('kubejs:aromatic_solvent', 300),
-        Fluid.of('kubejs:naphtha', 100),
+        '300x kubejs:aromatic_solvent',
+        '100x kubejs:naphtha',
         'kubejs:nickel_catalyst'
     ], [
-        Fluid.of('kubejs:diesel', 500),
-        Fluid.of('kubejs:hydrogen', 200),
+        '500x kubejs:diesel',
+        '200x kubejs:hydrogen',
         'kubejs:nickel_catalyst'
     ], 220)
         .set('min_size', 1)

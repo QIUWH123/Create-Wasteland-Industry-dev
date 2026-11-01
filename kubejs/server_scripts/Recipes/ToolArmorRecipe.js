@@ -18,7 +18,7 @@ ServerEvents.recipes(event => {
     function addTools(material, outputPrefix) {
         for (let tool in toolPatterns) {
             if (toolPatterns.hasOwnProperty(tool)) {
-                event.shaped(Item.of(outputPrefix + '_' + tool), toolPatterns[tool], {
+                event.shaped(outputPrefix + '_' + tool, toolPatterns[tool], {
                     A: material,
                     B:'minecraft:stick'
                 })
@@ -29,7 +29,7 @@ ServerEvents.recipes(event => {
     function addArmor(material, outputPrefix) {
         for (let piece in armorPatterns) {
             if (armorPatterns.hasOwnProperty(piece)) {
-                event.shaped(Item.of(outputPrefix + '_' + piece), armorPatterns[piece], {
+                event.shaped(outputPrefix + '_' + piece, armorPatterns[piece], {
                     A: material
                 })
             }

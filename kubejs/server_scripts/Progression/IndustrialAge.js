@@ -227,7 +227,7 @@ ServerEvents.recipes(event => {
 
 // Filling
 
-    event.recipes.create.filling('tfmg:rusted_blast_furnace_reinforcement', ['tfmg:blast_furnace_reinforcement', Fluid.sizedIngredientOf('#cwi:water', 250)])
+    event.recipes.create.filling('tfmg:rusted_blast_furnace_reinforcement', ['tfmg:blast_furnace_reinforcement', '250x #cwi:water'])
 
 // Compacting
 
@@ -399,7 +399,7 @@ ServerEvents.recipes(event => {
             event.recipes.createaddition.rolling('kubejs:incomplete_cast_iron_ingot', 'kubejs:incomplete_cast_iron_ingot'),
             event.recipes.create.pressing('kubejs:incomplete_cast_iron_ingot', 'kubejs:incomplete_cast_iron_ingot'),
             event.recipes.create.pressing('kubejs:incomplete_cast_iron_ingot', 'kubejs:incomplete_cast_iron_ingot'),
-            event.recipes.create.filling('kubejs:incomplete_cast_iron_ingot', ['kubejs:incomplete_cast_iron_ingot', Fluid.sizedIngredientOf('#cwi:water', 500)]),
+            event.recipes.create.filling('kubejs:incomplete_cast_iron_ingot', ['kubejs:incomplete_cast_iron_ingot', '500x #cwi:water']),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_cast_iron_ingot'], 'kubejs:incomplete_cast_iron_ingot').speedLimits(3).processingTime(20)
         ]
     )
@@ -410,7 +410,7 @@ ServerEvents.recipes(event => {
         'kubejs:harden_wood',
         'kubejs:quality_sealed_wood',
         [
-            event.recipes.create.filling('kubejs:incomplete_harden_wood', ['kubejs:incomplete_harden_wood', Fluid.of('kubejs:creosote', 250)]),
+            event.recipes.create.filling('kubejs:incomplete_harden_wood', ['kubejs:incomplete_harden_wood', '250x kubejs:creosote']),
             event.recipes.create.pressing('kubejs:incomplete_harden_wood', 'kubejs:incomplete_harden_wood'),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_harden_wood'], 'kubejs:incomplete_harden_wood').speedLimits(3).processingTime(20)
         ]
@@ -423,7 +423,7 @@ ServerEvents.recipes(event => {
         'tfmg:steel_casing',
         [
             event.recipes.create.deploying('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', 'tfmg:heavy_plate']),
-            event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', Fluid.of('kubejs:molten_steel', 100)]),
+            event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', '100x kubejs:molten_steel']),
             event.recipes.create.pressing('kubejs:incomplete_heavy_machinery_casing', 'kubejs:incomplete_heavy_machinery_casing'),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', 'tfmg:screwdriver']),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_heavy_machinery_casing'], 'kubejs:incomplete_heavy_machinery_casing').speedLimits(3).processingTime(20)
@@ -436,7 +436,7 @@ ServerEvents.recipes(event => {
         'tfmg:heavy_machinery_casing',
         'tfmg:steel_casing',
         [
-            event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', Fluid.of('kubejs:molten_steel', 500)]),
+            event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', '500x kubejs:molten_steel']),
             event.recipes.vintageimprovements.hammering(['kubejs:incomplete_heavy_machinery_casing'], ['kubejs:incomplete_heavy_machinery_casing']).hammerBlows(3),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machinery_casing', ['kubejs:incomplete_heavy_machinery_casing', 'tfmg:screwdriver']),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_heavy_machinery_casing'], 'kubejs:incomplete_heavy_machinery_casing').speedLimits(3).processingTime(20)
@@ -449,7 +449,7 @@ ServerEvents.recipes(event => {
         'kubejs:steel_drill_head',
         'kubejs:industrial_iron_drill_head',
         [
-            event.recipes.create.filling('kubejs:incomplete_steel_drill_head', ['kubejs:incomplete_steel_drill_head', Fluid.of('kubejs:molten_steel', 100)]),
+            event.recipes.create.filling('kubejs:incomplete_steel_drill_head', ['kubejs:incomplete_steel_drill_head', '100x kubejs:molten_steel']),
             event.recipes.create.deploying('kubejs:incomplete_steel_drill_head', ['kubejs:incomplete_steel_drill_head', 'tfmg:heavy_plate']),
             event.recipes.vintageimprovements.hammering(['kubejs:incomplete_steel_drill_head'], ['kubejs:incomplete_steel_drill_head']).hammerBlows(3),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_steel_drill_head'], 'kubejs:incomplete_steel_drill_head').speedLimits(3).processingTime(60)
@@ -463,7 +463,7 @@ ServerEvents.recipes(event => {
         'tfmg:fireproof_bricks',
         [
             event.recipes.create.deploying('kubejs:incomplete_blast_furnace_reinforcement', ['kubejs:incomplete_blast_furnace_reinforcement', 'tfmg:heavy_plate']),
-            event.recipes.create.filling('kubejs:incomplete_blast_furnace_reinforcement', ['kubejs:incomplete_blast_furnace_reinforcement', Fluid.of('kubejs:molten_steel', 250)]),
+            event.recipes.create.filling('kubejs:incomplete_blast_furnace_reinforcement', ['kubejs:incomplete_blast_furnace_reinforcement', '250x kubejs:molten_steel']),
             event.recipes.vintageimprovements.hammering(['kubejs:incomplete_blast_furnace_reinforcement'], ['kubejs:incomplete_blast_furnace_reinforcement']).hammerBlows(3),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_blast_furnace_reinforcement'], 'kubejs:incomplete_blast_furnace_reinforcement').speedLimits(3).processingTime(60)
         ]
@@ -519,7 +519,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_industrial_pump', ['kubejs:incomplete_industrial_pump', 'kubejs:steel_ring']),
             event.recipes.create.deploying('kubejs:incomplete_industrial_pump', ['kubejs:incomplete_industrial_pump', Ingredient.of('#cwi:rubbers')]),
             event.recipes.create.deploying('kubejs:incomplete_industrial_pump', ['kubejs:incomplete_industrial_pump', 'kubejs:steel_bearing']),
-            event.recipes.create.filling('kubejs:incomplete_industrial_pump', ['kubejs:incomplete_industrial_pump', Fluid.of('kubejs:molten_sticky_resin', 100)])
+            event.recipes.create.filling('kubejs:incomplete_industrial_pump', ['kubejs:incomplete_industrial_pump', '100x kubejs:molten_sticky_resin'])
         ]
     )
     .transitionalItem('kubejs:incomplete_industrial_pump')
@@ -532,7 +532,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.pressing('createmetallurgy:incomplete_industrial_crucible', 'createmetallurgy:incomplete_industrial_crucible'),
             event.recipes.vintageimprovements.turning('createmetallurgy:incomplete_industrial_crucible', 'createmetallurgy:incomplete_industrial_crucible'),
             event.recipes.vintageimprovements.curving(['createmetallurgy:incomplete_industrial_crucible'], 'createmetallurgy:incomplete_industrial_crucible').itemAsHead('tfmg:steel_block'),
-            event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', ['createmetallurgy:incomplete_industrial_crucible', Fluid.of('kubejs:molten_steel', 200)]),
+            event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', ['createmetallurgy:incomplete_industrial_crucible', '200x kubejs:molten_steel']),
             event.recipes.vintageimprovements.polishing(['createmetallurgy:incomplete_industrial_crucible'], 'createmetallurgy:incomplete_industrial_crucible').speedLimits(3).processingTime(60)
         ]
     )
@@ -546,7 +546,7 @@ ServerEvents.recipes(event => {
             event.recipes.vintageimprovements.hammering(['createmetallurgy:incomplete_industrial_crucible'], ['createmetallurgy:incomplete_industrial_crucible']).hammerBlows(3),
             event.recipes.vintageimprovements.turning('createmetallurgy:incomplete_industrial_crucible', 'createmetallurgy:incomplete_industrial_crucible'),
             event.recipes.vintageimprovements.curving(['createmetallurgy:incomplete_industrial_crucible'], 'createmetallurgy:incomplete_industrial_crucible').itemAsHead('tfmg:steel_block'),
-            event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', ['createmetallurgy:incomplete_industrial_crucible', Fluid.of('kubejs:molten_steel', 200)]),
+            event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', ['createmetallurgy:incomplete_industrial_crucible', '200x kubejs:molten_steel']),
             event.recipes.vintageimprovements.polishing(['createmetallurgy:incomplete_industrial_crucible'], 'createmetallurgy:incomplete_industrial_crucible').speedLimits(3).processingTime(60)
         ]
     )
@@ -557,7 +557,7 @@ ServerEvents.recipes(event => {
         'kubejs:heavy_machine',
         'tfmg:heavy_machinery_casing',
         [
-            event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', Fluid.of('createdieselgenerators:plant_oil', 1000)]),
+            event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', '1000x createdieselgenerators:plant_oil']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'tfmg:steel_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_bearing']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:industrial_pump']),
@@ -571,7 +571,7 @@ ServerEvents.recipes(event => {
         'kubejs:heavy_machine',
         'tfmg:heavy_machinery_casing',
         [
-            event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', Fluid.of('kubejs:lubrication_oil', 100)]),
+            event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', '100x kubejs:lubrication_oil']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'tfmg:steel_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_bearing']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:industrial_pump']),
@@ -583,8 +583,8 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:steel_armor_safe'), 0.5),
-            CreateItem.of(Item.of('kubejs:second_package'), 0.5)
+            Item('kubejs:steel_armor_safe').withWeight(0.5),
+            Item('kubejs:second_package').withWeight(0.5)
         ],
         'kubejs:steel_armor_safe',
         [
@@ -601,7 +601,7 @@ ServerEvents.recipes(event => {
         'minecraft:iron_ingot',
         [
             event.recipes.vintageimprovements.turning('kubejs:incomplete_engine_cylinder', 'kubejs:incomplete_engine_cylinder'),
-            event.recipes.create.filling('kubejs:incomplete_engine_cylinder', ['kubejs:incomplete_engine_cylinder', Fluid.of('kubejs:lubrication_oil', 25)]),
+            event.recipes.create.filling('kubejs:incomplete_engine_cylinder', ['kubejs:incomplete_engine_cylinder', '25x kubejs:lubrication_oil']),
             event.recipes.create.deploying('kubejs:incomplete_engine_cylinder', ['kubejs:incomplete_engine_cylinder', 'create:iron_sheet']),
             event.recipes.create.deploying('kubejs:incomplete_engine_cylinder', ['kubejs:incomplete_engine_cylinder', 'tfmg:screwdriver'])
         ]
@@ -614,7 +614,7 @@ ServerEvents.recipes(event => {
         'tfmg:steel_ingot',
         [
             event.recipes.vintageimprovements.turning('kubejs:incomplete_steel_fuel_injector', 'kubejs:incomplete_steel_fuel_injector'),
-            event.recipes.create.filling('kubejs:incomplete_steel_fuel_injector', ['kubejs:incomplete_steel_fuel_injector', Fluid.of('kubejs:lubrication_oil', 25)]),
+            event.recipes.create.filling('kubejs:incomplete_steel_fuel_injector', ['kubejs:incomplete_steel_fuel_injector', '25x kubejs:lubrication_oil']),
             event.recipes.create.deploying('kubejs:incomplete_steel_fuel_injector', ['kubejs:incomplete_steel_fuel_injector', 'tfmg:steel_pipe']),
             event.recipes.create.deploying('kubejs:incomplete_steel_fuel_injector', ['kubejs:incomplete_steel_fuel_injector', 'kubejs:steel_ring']),
             event.recipes.create.deploying('kubejs:incomplete_steel_fuel_injector', ['kubejs:incomplete_steel_fuel_injector', 'tfmg:screwdriver'])
@@ -631,7 +631,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', 'kubejs:steel_fuel_injector']),
             event.recipes.create.deploying('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', 'kubejs:engine_cylinder']),
             event.recipes.create.deploying('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', 'kubejs:engine_cylinder']),
-            event.recipes.create.filling('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', Fluid.of('kubejs:lubrication_oil', 50)]),
+            event.recipes.create.filling('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', '50x kubejs:lubrication_oil']),
             event.recipes.create.deploying('kubejs:incomplete_diesel_engine', ['kubejs:incomplete_diesel_engine', 'tfmg:screwdriver'])
         ]
     )
@@ -651,8 +651,8 @@ ServerEvents.recipes(event => {
 
 // Coking
 
-    event.recipes.tfmg.coking(['kubejs:dark_ash', Fluid.of('kubejs:creosote', 50), Fluid.of('kubejs:carbon_dioxide', 5)], 'createdieselgenerators:chip_wood_block', 300)
-    event.recipes.tfmg.coking(['minecraft:charcoal', Fluid.of('kubejs:creosote', 100), Fluid.of('kubejs:carbon_dioxide', 20)], '#minecraft:logs_that_burn', 600)
-    event.recipes.tfmg.coking(['tfmg:coal_coke', Fluid.of('kubejs:creosote', 25), Fluid.of('kubejs:carbon_dioxide', 30)], 'minecraft:coal', 900)
+    event.recipes.tfmg.coking(['kubejs:dark_ash', '50x kubejs:creosote', '5x kubejs:carbon_dioxide'], 'createdieselgenerators:chip_wood_block', 300)
+    event.recipes.tfmg.coking(['minecraft:charcoal', '100x kubejs:creosote', '20x kubejs:carbon_dioxide'], '#minecraft:logs_that_burn', 600)
+    event.recipes.tfmg.coking(['tfmg:coal_coke', '25x kubejs:creosote', '30x kubejs:carbon_dioxide'], 'minecraft:coal', 900)
 
 })

@@ -115,9 +115,9 @@ ServerEvents.recipes(event => {
     mixingVesselRecipes.forEach(recipe => {
         event.recipes.cwi.mixing_vessel_mixing()
             .itemInputs(recipe.inputs.filter(entry => entry.item).map(entry => ({ ingredient: entry.item, count: entry.count || 1 })))
-            .fluidInputs(recipe.inputs.filter(entry => entry.fluid).map(entry => Fluid.of(entry.fluid, entry.amount)))
+            .fluidInputs(recipe.inputs.filter(entry => entry.fluid).map(entry => `${entry.amount}x ${entry.fluid}`))
             .itemOutputs(recipe.outputs.filter(entry => entry.item))
-            .fluidOutputs(recipe.outputs.filter(entry => entry.fluid).map(entry => Fluid.of(entry.fluid, entry.amount)))
+            .fluidOutputs(recipe.outputs.filter(entry => entry.fluid).map(entry => `${entry.amount}x ${entry.fluid}`))
             .processingTime(recipe.duration)
             .id(recipe.id)
     })

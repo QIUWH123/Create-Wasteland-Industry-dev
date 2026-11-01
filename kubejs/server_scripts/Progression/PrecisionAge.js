@@ -399,14 +399,14 @@ ServerEvents.recipes(event => {
 
 // Filling
 
-    event.recipes.create.filling('create:rose_quartz', [Fluid.of('kubejs:redstone_acid', 500), 'minecraft:quartz'])
-    event.recipes.create.filling('create_connected:control_chip', [Fluid.of('kubejs:redstone_acid', 125), 'kubejs:unfinished_control_chip'])
+    event.recipes.create.filling('create:rose_quartz', ['500x kubejs:redstone_acid', 'minecraft:quartz'])
+    event.recipes.create.filling('create_connected:control_chip', ['125x kubejs:redstone_acid', 'kubejs:unfinished_control_chip'])
 
 // Mixing
 
-    event.recipes.create.mixing(Fluid.of('kubejs:redstone_acid', 500), [Fluid.sizedIngredientOf('#cwi:water', 500), '4x minecraft:redstone'])
-    event.recipes.create.mixing('kubejs:heated_powdered_obsidian', [Fluid.of('minecraft:lava', 500), 'create:powdered_obsidian']).superheated()
-    event.recipes.create.mixing('3x createmetallurgy:refractory_mortar_ball', [Fluid.sizedIngredientOf('#cwi:water', 100), 'minecraft:sand', 'kubejs:limestone_powder', 'minecraft:clay_ball']).heated()
+    event.recipes.create.mixing('500x kubejs:redstone_acid', ['500x #cwi:water', '4x minecraft:redstone'])
+    event.recipes.create.mixing('kubejs:heated_powdered_obsidian', ['500x minecraft:lava', 'create:powdered_obsidian']).superheated()
+    event.recipes.create.mixing('3x createmetallurgy:refractory_mortar_ball', ['100x #cwi:water', 'minecraft:sand', 'kubejs:limestone_powder', 'minecraft:clay_ball']).heated()
 
 // Compacting
 
@@ -733,7 +733,7 @@ ServerEvents.recipes(event => {
         [
             event.recipes.createaddition.rolling('create:unprocessed_obsidian_sheet', 'create:unprocessed_obsidian_sheet'),
             event.recipes.create.pressing('create:unprocessed_obsidian_sheet', 'create:unprocessed_obsidian_sheet'),
-            event.recipes.create.filling('create:unprocessed_obsidian_sheet', ['create:unprocessed_obsidian_sheet', Fluid.sizedIngredientOf('#cwi:water', 500)])
+            event.recipes.create.filling('create:unprocessed_obsidian_sheet', ['create:unprocessed_obsidian_sheet', '500x #cwi:water'])
         ]
     )
     .transitionalItem('create:unprocessed_obsidian_sheet')
@@ -757,8 +757,8 @@ ServerEvents.recipes(event => {
         [
             event.recipes.create.cutting('kubejs:incomplete_control_chip', 'kubejs:incomplete_control_chip'),
             event.recipes.create.deploying('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', 'create:electron_tube']),
-            event.recipes.create.filling('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', Fluid.of('kubejs:molten_sticky_resin', 25)]),
-            event.recipes.create.filling('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', Fluid.of('kubejs:redstone_acid', 100)])
+            event.recipes.create.filling('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', '25x kubejs:molten_sticky_resin']),
+            event.recipes.create.filling('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', '100x kubejs:redstone_acid'])
         ]
     )
     .transitionalItem('kubejs:incomplete_control_chip')
@@ -766,10 +766,10 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('create:precision_mechanism'), 0.9),
-            CreateItem.of(Item.of('create:brass_ingot'), 0.05),
-            CreateItem.of(Item.of('kubejs:brass_powder'), 0.02),
-            CreateItem.of(Item.of('create:brass_nugget'), 0.03)
+            Item('create:precision_mechanism').withWeight(0.9),
+            Item('create:brass_ingot').withWeight(0.05),
+            Item('kubejs:brass_powder').withWeight(0.02),
+            Item('create:brass_nugget').withWeight(0.03)
         ],
         'create:brass_sheet',
         [
@@ -783,10 +783,10 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:steam_apparatus'), 0.9),
-            CreateItem.of(Item.of('kubejs:bronze_ingot'), 0.05),
-            CreateItem.of(Item.of('kubejs:bronze_powder'), 0.02),
-            CreateItem.of(Item.of('kubejs:bronze_nugget'), 0.03)
+            Item('kubejs:steam_apparatus').withWeight(0.9),
+            Item('kubejs:bronze_ingot').withWeight(0.05),
+            Item('kubejs:bronze_powder').withWeight(0.02),
+            Item('kubejs:bronze_nugget').withWeight(0.03)
         ],
         'kubejs:bronze_sheet',
         [
@@ -804,7 +804,7 @@ ServerEvents.recipes(event => {
         'create:brass_casing',
         [
             event.recipes.create.deploying('kubejs:incomplete_precise_machine', ['kubejs:incomplete_precise_machine', 'create:precision_mechanism']),
-            event.recipes.create.filling('kubejs:incomplete_precise_machine', ['kubejs:incomplete_precise_machine', Fluid.of('kubejs:redstone_acid', 250)]),
+            event.recipes.create.filling('kubejs:incomplete_precise_machine', ['kubejs:incomplete_precise_machine', '250x kubejs:redstone_acid']),
             event.recipes.create.deploying('kubejs:incomplete_precise_machine', ['kubejs:incomplete_precise_machine', 'create:electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_precise_machine', ['kubejs:incomplete_precise_machine', 'tfmg:screwdriver'])
         ]
@@ -818,7 +818,7 @@ ServerEvents.recipes(event => {
         [
             event.recipes.create.pressing('kubejs:incomplete_industrial_iron_ingot', 'kubejs:incomplete_industrial_iron_ingot'),
             event.recipes.create.pressing('kubejs:incomplete_industrial_iron_ingot', 'kubejs:incomplete_industrial_iron_ingot'),
-            event.recipes.create.filling('kubejs:incomplete_industrial_iron_ingot', ['kubejs:incomplete_industrial_iron_ingot', Fluid.sizedIngredientOf('#cwi:water', 500)])
+            event.recipes.create.filling('kubejs:incomplete_industrial_iron_ingot', ['kubejs:incomplete_industrial_iron_ingot', '500x #cwi:water'])
         ]
     )
     .transitionalItem('kubejs:incomplete_industrial_iron_ingot')
@@ -831,7 +831,7 @@ ServerEvents.recipes(event => {
             event.recipes.createaddition.rolling('kubejs:incomplete_industrial_iron_blade', 'kubejs:incomplete_industrial_iron_blade'),
             event.recipes.create.cutting('kubejs:incomplete_industrial_iron_blade', 'kubejs:incomplete_industrial_iron_blade'),
             event.recipes.create.pressing('kubejs:incomplete_industrial_iron_blade', 'kubejs:incomplete_industrial_iron_blade'),
-            event.recipes.create.filling('kubejs:incomplete_industrial_iron_blade', ['kubejs:incomplete_industrial_iron_blade', Fluid.sizedIngredientOf('#cwi:water', 500)]),
+            event.recipes.create.filling('kubejs:incomplete_industrial_iron_blade', ['kubejs:incomplete_industrial_iron_blade', '500x #cwi:water']),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_industrial_iron_blade'], 'kubejs:incomplete_industrial_iron_blade').speedLimits(3).processingTime(60)
         ]
     )
@@ -845,7 +845,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_mechanical_arm_base', ['kubejs:incomplete_mechanical_arm_base', 'create_connected:control_chip']),
             event.recipes.create.deploying('kubejs:incomplete_mechanical_arm_base', ['kubejs:incomplete_mechanical_arm_base', 'kubejs:integrated_electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_mechanical_arm_base', ['kubejs:incomplete_mechanical_arm_base', 'tfmg:screwdriver']),
-            event.recipes.create.filling('kubejs:incomplete_mechanical_arm_base', ['kubejs:incomplete_mechanical_arm_base', Fluid.of('kubejs:molten_sticky_resin', 100)])
+            event.recipes.create.filling('kubejs:incomplete_mechanical_arm_base', ['kubejs:incomplete_mechanical_arm_base', '100x kubejs:molten_sticky_resin'])
         ]
     )
     .transitionalItem('kubejs:incomplete_mechanical_arm_base')
@@ -858,7 +858,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', 'create:electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', 'create:electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', 'tfmg:screwdriver']),
-            event.recipes.create.filling('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', Fluid.of('kubejs:molten_sticky_resin', 100)])
+            event.recipes.create.filling('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', '100x kubejs:molten_sticky_resin'])
         ]
     )
     .transitionalItem('kubejs:incomplete_integrated_electron_tube')
@@ -871,7 +871,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_distillation_controller', ['kubejs:incomplete_distillation_controller', 'kubejs:integrated_electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_distillation_controller', ['kubejs:incomplete_distillation_controller', 'minecraft:clock']),
             event.recipes.create.deploying('kubejs:incomplete_distillation_controller', ['kubejs:incomplete_distillation_controller', 'tfmg:screwdriver']),
-            event.recipes.create.filling('kubejs:incomplete_distillation_controller', ['kubejs:incomplete_distillation_controller', Fluid.of('kubejs:molten_sticky_resin', 100)])
+            event.recipes.create.filling('kubejs:incomplete_distillation_controller', ['kubejs:incomplete_distillation_controller', '100x kubejs:molten_sticky_resin'])
         ]
     )
     .transitionalItem('kubejs:incomplete_distillation_controller')
@@ -885,7 +885,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'create_connected:control_chip']),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'create:precision_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'tfmg:screwdriver']),
-            event.recipes.create.filling('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', Fluid.of('kubejs:molten_sticky_resin', 100)])
+            event.recipes.create.filling('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', '100x kubejs:molten_sticky_resin'])
         ]
     )
     .transitionalItem('kubejs:incomplete_fluid_combustion_module')

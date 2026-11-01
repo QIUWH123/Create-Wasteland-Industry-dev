@@ -2,7 +2,7 @@ if (Platform.isLoaded('constructionwand')) {
 ServerEvents.recipes(event => {
 
     event.shaped(
-        Item.of('constructionwand:infinity_wand'),
+        'constructionwand:infinity_wand',
         [
             ' DA',
             ' BD',
@@ -17,7 +17,7 @@ ServerEvents.recipes(event => {
     )
 
     event.shaped(
-        Item.of('constructionwand:diamond_wand'),
+        'constructionwand:diamond_wand',
         [
             ' DA',
             ' BD',
@@ -32,7 +32,7 @@ ServerEvents.recipes(event => {
     )
 
     event.shaped(
-        Item.of('constructionwand:core_destruction'),
+        'constructionwand:core_destruction',
         [
             'BAB',
             'ACA',
@@ -46,7 +46,7 @@ ServerEvents.recipes(event => {
     )
 
     event.shaped(
-        Item.of('constructionwand:core_angel'),
+        'constructionwand:core_angel',
         [
             'BAB',
             'ACA',

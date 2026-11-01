@@ -1,6 +1,6 @@
 ServerEvents.recipes(event => {
 
-    event.recipes.create.mixing(Fluid.of('create:tea', 500), [Ingredient.of('#minecraft:leaves'), Fluid.of('minecraft:milk', 100), Fluid.of('kubejs:distilled_water', 400)]).heated()
+    event.recipes.create.mixing('500x create:tea', [Ingredient.of('#minecraft:leaves'), '100x minecraft:milk', '400x kubejs:distilled_water']).heated()
 
     global.apples.forEach(([material]) => {
         const appleItem = `kubejs:${material}_apple`
@@ -25,7 +25,7 @@ ServerEvents.recipes(event => {
 
         addFermentingRecipes(event,
             [
-                Fluid.of('kubejs:redstone_acid', 250),
+                '250x kubejs:redstone_acid',
                 '2x kubejs:lapis_powder',
                 '3x kubejs:amethyst_powder',
                 chargedAppleItem
@@ -36,8 +36,8 @@ ServerEvents.recipes(event => {
             2400, 'superheated', ['basin', 'bulk']
         )
 
-        event.recipes.createmetallurgy.casting_in_table(appleItem, ['minecraft:apple', Fluid.of(fluid, 720)], 200).moldConsumed()
-        event.recipes.createmetallurgy.casting_in_basin(appleItem, ['minecraft:apple', Fluid.of(fluid, 720)], 200).moldConsumed()
+        event.recipes.createmetallurgy.casting_in_table(appleItem, ['minecraft:apple', `720x ${fluid}`], 200).moldConsumed()
+        event.recipes.createmetallurgy.casting_in_basin(appleItem, ['minecraft:apple', `720x ${fluid}`], 200).moldConsumed()
     })
 
 })

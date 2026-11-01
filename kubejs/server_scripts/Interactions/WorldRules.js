@@ -797,14 +797,14 @@ ServerEvents.recipes(event => {
             .id(`cwi:world/lock/${recipeId(tool)}`)
     })
 
-    event.recipes.cwi.block_spouting(['minecraft:mud'], 'minecraft:dirt', Fluid.of('minecraft:water', 1000))
+    event.recipes.cwi.block_spouting(['minecraft:mud'], 'minecraft:dirt', '1000x minecraft:water')
         .id('cwi:world/spouting/mud')
-    event.recipes.cwi.block_spouting(['minecraft:obsidian'], 'minecraft:magma_block', Fluid.of('minecraft:water', 1000))
+    event.recipes.cwi.block_spouting(['minecraft:obsidian'], 'minecraft:magma_block', '1000x minecraft:water')
         .id('cwi:world/spouting/obsidian')
     if (hasFluid('kubejs:nitrogen_fertilizer')) {
         for (const color of ['brown', 'red']) {
             event.recipes.cwi.block_spouting([`minecraft:${color}_mushroom_block`, 'minecraft:mushroom_stem'],
-                `minecraft:${color}_mushroom`, Fluid.of('kubejs:nitrogen_fertilizer', 10))
+                `minecraft:${color}_mushroom`, '10x kubejs:nitrogen_fertilizer')
                 .id(`cwi:world/spouting/${color}_mushroom`)
         }
     }
@@ -821,7 +821,7 @@ ServerEvents.recipes(event => {
             ['minecraft:water', 200, 0.5, 1], ['minecraft:lava', 50, 0.75, 2], ['kubejs:caustic_soda', 50, 1, 3]
         ]) {
             if (!hasFluid(fluid)) continue
-            event.recipes.cwi.budding_catalysis(block, Fluid.of(fluid, amount), stages)
+            event.recipes.cwi.budding_catalysis(block, `${amount}x ${fluid}`, stages)
                 .chance(chance).attempts(attempts * multiplier)
                 .id(`cwi:world/budding/${recipeId(block)}/${recipeId(fluid)}`)
         }

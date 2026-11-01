@@ -920,8 +920,8 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:brass_lockbox'), 0.5),
-            CreateItem.of(Item.of('kubejs:package'), 0.5)
+            Item('kubejs:brass_lockbox').withWeight(0.5),
+            Item('kubejs:package').withWeight(0.5)
         ],
         'kubejs:brass_lockbox',
         [

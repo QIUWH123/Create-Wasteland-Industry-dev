@@ -29,12 +29,12 @@ ServerEvents.recipes(event => {
                 const outputItem = mat.items[shape]
                 if (!outputItem) return
                 const amount = (shape === 'sheet' || shape === 'ingot') ? 90 : (shape === 'rod' ? 45 : 10)
-                event.recipes.createmetallurgy.casting_in_table(outputItem, [moldItem, Fluid.of(mat.fluid, amount)]).processingTime(calcTime(event, mat, shape)).set('mold_consumed', false)
+                event.recipes.createmetallurgy.casting_in_table(outputItem, [moldItem, `${amount}x ${mat.fluid}`]).processingTime(calcTime(event, mat, shape)).set('mold_consumed', false)
             })
         })
 
         if (mat.items.block) {
-            event.recipes.createmetallurgy.casting_in_basin(mat.items.block, [Fluid.of(mat.fluid, 810)]).processingTime(calcTime(event, mat, 'block')).set('mold_consumed', false)
+            event.recipes.createmetallurgy.casting_in_basin(mat.items.block, [`810x ${mat.fluid}`]).processingTime(calcTime(event, mat, 'block')).set('mold_consumed', false)
         }
 
         if (mat.mp > 2400) return
@@ -50,8 +50,8 @@ ServerEvents.recipes(event => {
                 (type === 'block') ? 810 :
                 (type === 'wire' || type === 'rod' || type === 'spring') ? 45 :
                 (type === 'nugget') ? 10 : 90
-            event.recipes.createmetallurgy.melting(Fluid.of(mat.fluid, amount), itemId).processingTime(calcTime(event, mat, type)).heatRequirement(heat)
-            event.recipes.createmetallurgy.bulk_melting(Fluid.of(mat.fluid, amount), itemId).processingTime(calcTime(event, mat, type)).minHeatRequirement(bulkMin).maxHeatRequirement(bulkMax)
+            event.recipes.createmetallurgy.melting(`${amount}x ${mat.fluid}`, itemId).processingTime(calcTime(event, mat, type)).heatRequirement(heat)
+            event.recipes.createmetallurgy.bulk_melting(`${amount}x ${mat.fluid}`, itemId).processingTime(calcTime(event, mat, type)).minHeatRequirement(bulkMin).maxHeatRequirement(bulkMax)
         })
     })
 

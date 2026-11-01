@@ -38,10 +38,10 @@ ServerEvents.recipes(function(event) {
         }
     )
 
-    event.recipes.create.mixing(Fluid.of('kubejs:pulp', 500), ['create:pulp', Fluid.sizedIngredientOf('#cwi:water', 500)]).processingTime(200)
-    event.recipes.create.mixing(Fluid.of('kubejs:fine_pulp', 500), Fluid.of('kubejs:pulp', 500)).processingTime(200)
+    event.recipes.create.mixing('500x kubejs:pulp', ['create:pulp', '500x #cwi:water']).processingTime(200)
+    event.recipes.create.mixing('500x kubejs:fine_pulp', '500x kubejs:pulp').processingTime(200)
 
-    event.recipes.create.filling('kubejs:wet_web', ['kubejs:forming_fabric', Fluid.of('kubejs:fine_pulp', 100)])
+    event.recipes.create.filling('kubejs:wet_web', ['kubejs:forming_fabric', '100x kubejs:fine_pulp'])
 
     event.recipes.create.pressing('kubejs:pressed_wet_web', 'kubejs:wet_web')
     event.recipes.create.pressing(['minecraft:paper', 'kubejs:forming_fabric'], 'kubejs:dried_web')

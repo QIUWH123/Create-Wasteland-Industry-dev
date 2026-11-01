@@ -21,11 +21,11 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.compacting('createdieselgenerators:chip_wood_beam', '2x createdieselgenerators:chip_wood_block')
     event.recipes.create.compacting('kubejs:rubber', 'kubejs:sticky_resin')
-    event.recipes.create.compacting('kubejs:sticky_resin', Fluid.of('kubejs:molten_sticky_resin', 100))
+    event.recipes.create.compacting('kubejs:sticky_resin', '100x kubejs:molten_sticky_resin')
 
 // Filling
 
-    event.recipes.create.filling('minecraft:wet_sponge', [Fluid.of('minecraft:water', 1000), 'minecraft:sponge'])
+    event.recipes.create.filling('minecraft:wet_sponge', ['1000x minecraft:water', 'minecraft:sponge'])
 
 // Cooking
 
@@ -35,37 +35,37 @@ ServerEvents.recipes(event => {
 
 // Mixing
 
-    event.recipes.create.mixing('minecraft:wheat_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_wheat_seeds']).processingTime(200)
-    event.recipes.create.mixing('minecraft:melon_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_melon_seeds']).processingTime(200)
-    event.recipes.create.mixing('minecraft:pumpkin_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_pumpkin_seeds']).processingTime(200)
-    event.recipes.create.mixing('minecraft:beetroot_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_beetroot_seeds']).processingTime(200)
-    event.recipes.create.mixing('farmersdelight:tomato_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_tomato_seeds']).processingTime(200)
-    event.recipes.create.mixing('farmersdelight:cabbage_seeds', [Fluid.sizedIngredientOf('#cwi:water', 50), 'kubejs:dry_cabbage_seeds']).processingTime(200)
+    event.recipes.create.mixing('minecraft:wheat_seeds', ['50x #cwi:water', 'kubejs:dry_wheat_seeds']).processingTime(200)
+    event.recipes.create.mixing('minecraft:melon_seeds', ['50x #cwi:water', 'kubejs:dry_melon_seeds']).processingTime(200)
+    event.recipes.create.mixing('minecraft:pumpkin_seeds', ['50x #cwi:water', 'kubejs:dry_pumpkin_seeds']).processingTime(200)
+    event.recipes.create.mixing('minecraft:beetroot_seeds', ['50x #cwi:water', 'kubejs:dry_beetroot_seeds']).processingTime(200)
+    event.recipes.create.mixing('farmersdelight:tomato_seeds', ['50x #cwi:water', 'kubejs:dry_tomato_seeds']).processingTime(200)
+    event.recipes.create.mixing('farmersdelight:cabbage_seeds', ['50x #cwi:water', 'kubejs:dry_cabbage_seeds']).processingTime(200)
 
-    event.recipes.create.mixing('farmersdelight:organic_compost', ['2x ratatouille:compost_residue', 'minecraft:dirt', Fluid.of('minecraft:water', 250)])
+    event.recipes.create.mixing('farmersdelight:organic_compost', ['2x ratatouille:compost_residue', 'minecraft:dirt', '250x minecraft:water'])
     if (hasBiomancy) event.recipes.create.mixing('3x minecraft:bone_meal', ['2x kubejs:bone_powder', 'biomancy:stone_powder'])
 
-    event.recipes.create.mixing(Fluid.of('kubejs:molten_sticky_resin', 100), 'kubejs:sticky_resin').heated().processingTime(600)
-    event.recipes.create.mixing(Fluid.of('createdieselgenerators:biodiesel', 100), [Fluid.of('createdieselgenerators:ethanol', 50), Fluid.of('createdieselgenerators:plant_oil', 50)])
-    event.recipes.create.mixing('minecraft:bamboo', ['kubejs:muddy_bamboo', Fluid.sizedIngredientOf('#cwi:water', 500)])
-    event.recipes.create.mixing('minecraft:sugar_cane', ['kubejs:muddy_sugar_cane', Fluid.sizedIngredientOf('#cwi:water', 500)])
-    event.recipes.create.mixing('createaddition:biomass', ['#createaddition:plants', Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:saplings', Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:flowers', Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:leaves', Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('2x createaddition:biomass', [Ingredient.of('#c:crops'), Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('2x createaddition:biomass', ['#createaddition:plant_foods', Fluid.of('createdieselgenerators:plant_oil', 100)]).heated()
-    event.recipes.create.mixing('kubejs:carbon-sealed_quartzite_base', ['kubejs:lapped_quartzite_base', 'kubejs:coal_powder', Fluid.sizedIngredientOf('#cwi:water', 100)]).heated().processingTime(1200)
+    event.recipes.create.mixing('100x kubejs:molten_sticky_resin', 'kubejs:sticky_resin').heated().processingTime(600)
+    event.recipes.create.mixing('100x createdieselgenerators:biodiesel', ['50x createdieselgenerators:ethanol', '50x createdieselgenerators:plant_oil'])
+    event.recipes.create.mixing('minecraft:bamboo', ['kubejs:muddy_bamboo', '500x #cwi:water'])
+    event.recipes.create.mixing('minecraft:sugar_cane', ['kubejs:muddy_sugar_cane', '500x #cwi:water'])
+    event.recipes.create.mixing('createaddition:biomass', ['#createaddition:plants', '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:saplings', '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:flowers', '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('createaddition:biomass', ['#minecraft:leaves', '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('2x createaddition:biomass', [Ingredient.of('#c:crops'), '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('2x createaddition:biomass', ['#createaddition:plant_foods', '100x createdieselgenerators:plant_oil']).heated()
+    event.recipes.create.mixing('kubejs:carbon-sealed_quartzite_base', ['kubejs:lapped_quartzite_base', 'kubejs:coal_powder', '100x #cwi:water']).heated().processingTime(1200)
 
-    event.recipes.create.mixing(Fluid.of('minecraft:lava', 100), '#cwi:cobbled_stones').superheated()
-    event.recipes.create.mixing(Fluid.of('createaddition:bioethanol', 250), ['minecraft:sugar', 'createaddition:biomass', Fluid.of('kubejs:distilled_water', 250)])
-    event.recipes.create.mixing(Fluid.of('createaddition:bioethanol', 250), [Fluid.of('kubejs:syrup', 125), 'createaddition:biomass', Fluid.of('kubejs:distilled_water', 125)])
-    event.recipes.create.mixing('createaddition:biomass', ['createaddition:biomass_pellet', Fluid.of('minecraft:water', 50)])
-    event.recipes.create.mixing('minecraft:clay_ball', ['kubejs:clay_powder', Fluid.of('minecraft:water', 50)])
+    event.recipes.create.mixing('100x minecraft:lava', '#cwi:cobbled_stones').superheated()
+    event.recipes.create.mixing('250x createaddition:bioethanol', ['minecraft:sugar', 'createaddition:biomass', '250x kubejs:distilled_water'])
+    event.recipes.create.mixing('250x createaddition:bioethanol', ['125x kubejs:syrup', 'createaddition:biomass', '125x kubejs:distilled_water'])
+    event.recipes.create.mixing('createaddition:biomass', ['createaddition:biomass_pellet', '50x minecraft:water'])
+    event.recipes.create.mixing('minecraft:clay_ball', ['kubejs:clay_powder', '50x minecraft:water'])
     event.recipes.create.mixing('3x minecraft:gunpowder', ['3x tfmg:nitrate_dust', '2x kubejs:sulfur_powder', 'kubejs:charcoal_powder'])
-    event.recipes.create.mixing('minecraft:sugar', Fluid.of('create:honey', 100)).heated()
+    event.recipes.create.mixing('minecraft:sugar', '100x create:honey').heated()
 
-    event.recipes.create.mixing('kubejs:yeast_paste', ['2x kubejs:fermento_mycetes', Fluid.of('createdieselgenerators:ethanol', 50), Fluid.of('kubejs:distilled_water', 250)]).heated()
+    event.recipes.create.mixing('kubejs:yeast_paste', ['2x kubejs:fermento_mycetes', '50x createdieselgenerators:ethanol', '250x kubejs:distilled_water']).heated()
 
 // Milling
 
@@ -103,22 +103,22 @@ ServerEvents.recipes(event => {
 
 // Rubberworks Sapping
 
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 25), ["minecraft:oak_log", "minecraft:oak_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 50), ["minecraft:spruce_log", "minecraft:spruce_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 40), ["minecraft:jungle_log", "minecraft:jungle_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 50), ["minecraft:dark_oak_log", "minecraft:dark_oak_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 60), ["minecraft:cherry_log", "minecraft:cherry_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 40), ["minecraft:birch_log", "minecraft:birch_leaves"])
-    event.recipes.rubberworksSapping(Fluid.of("kubejs:molten_sticky_resin", 40), ["minecraft:acacia_log", "minecraft:acacia_leaves"])
+    event.recipes.rubberworksSapping('25x kubejs:molten_sticky_resin', ["minecraft:oak_log", "minecraft:oak_leaves"])
+    event.recipes.rubberworksSapping('50x kubejs:molten_sticky_resin', ["minecraft:spruce_log", "minecraft:spruce_leaves"])
+    event.recipes.rubberworksSapping('40x kubejs:molten_sticky_resin', ["minecraft:jungle_log", "minecraft:jungle_leaves"])
+    event.recipes.rubberworksSapping('50x kubejs:molten_sticky_resin', ["minecraft:dark_oak_log", "minecraft:dark_oak_leaves"])
+    event.recipes.rubberworksSapping('60x kubejs:molten_sticky_resin', ["minecraft:cherry_log", "minecraft:cherry_leaves"])
+    event.recipes.rubberworksSapping('40x kubejs:molten_sticky_resin', ["minecraft:birch_log", "minecraft:birch_leaves"])
+    event.recipes.rubberworksSapping('40x kubejs:molten_sticky_resin', ["minecraft:acacia_log", "minecraft:acacia_leaves"])
 
 // Rubberworks Compressing
 
-    event.recipes.rubberworksCompressing([CreateItem.of(Item.of('kubejs:stone_powder'), 0.35), CreateItem.of(Item.of('kubejs:rhyolite_powder'), 0.13), CreateItem.of(Item.of('kubejs:diorite_powder'), 0.16), CreateItem.of(Item.of('kubejs:granite_powder'), 0.21)], Fluid.of("minecraft:lava", 100))
-    event.recipes.rubberworksCompressing([CreateItem.of(Item.of('minecraft:sugar'), 0.57), CreateItem.of(Item.of('minecraft:sugar'), 0.21)], Fluid.of("create:honey", 100))
+    event.recipes.rubberworksCompressing([CreateItem.of(Item.of('kubejs:stone_powder'), 0.35), CreateItem.of(Item.of('kubejs:rhyolite_powder'), 0.13), CreateItem.of(Item.of('kubejs:diorite_powder'), 0.16), CreateItem.of(Item.of('kubejs:granite_powder'), 0.21)], '100x minecraft:lava')
+    event.recipes.rubberworksCompressing([CreateItem.of(Item.of('minecraft:sugar'), 0.57), CreateItem.of(Item.of('minecraft:sugar'), 0.21)], '100x create:honey')
 
 // Distillation
 
-    event.recipes.createdieselgenerators.distillation([ Fluid.of('minecraft:water', 400), Fluid.of('kubejs:methanol', 100) ], [ Fluid.of('kubejs:wood_vinegar', 500) ]).processingTime(200).heated()
+    event.recipes.createdieselgenerators.distillation([ '400x minecraft:water', '100x kubejs:methanol' ], [ '500x kubejs:wood_vinegar' ]).processingTime(200).heated()
 
 // Threshing
 
@@ -145,7 +145,7 @@ ServerEvents.recipes(event => {
     event.recipes.vintageimprovements.centrifugation(['kubejs:stone_powder', 'kubejs:clay_powder'], ['kubejs:claystone_powder', 'kubejs:claystone_powder']).processingTime(80)
     event.recipes.vintageimprovements.centrifugation(['kubejs:quartz_powder', 'kubejs:stone_powder'], ['kubejs:diorite_powder', 'kubejs:diorite_powder']).processingTime(80)
     event.recipes.vintageimprovements.centrifugation(['kubejs:diorite_powder', 'kubejs:stone_powder'], ['kubejs:andesite_powder', 'kubejs:andesite_powder']).processingTime(80)
-    event.recipes.vintageimprovements.centrifugation(['kubejs:clay_powder', Fluid.of('minecraft:water', 50)], ['minecraft:clay_ball']).processingTime(300)
+    event.recipes.vintageimprovements.centrifugation(['kubejs:clay_powder', '50x minecraft:water'], ['minecraft:clay_ball']).processingTime(300)
 
 // Sequenced Assembly
 
@@ -177,8 +177,8 @@ ServerEvents.recipes(event => {
         'kubejs:carbon-sealed_quartzite_base',
         [
             event.recipes.create.pressing('kubejs:incomplete_fine_whetstone', 'kubejs:incomplete_fine_whetstone'),
-            event.recipes.create.filling('kubejs:incomplete_fine_whetstone', ['kubejs:incomplete_fine_whetstone', Fluid.sizedIngredientOf('#cwi:water', 100)]),
-            event.recipes.create.filling('kubejs:incomplete_fine_whetstone', ['kubejs:incomplete_fine_whetstone', Fluid.sizedIngredientOf('#cwi:water', 100)]),
+            event.recipes.create.filling('kubejs:incomplete_fine_whetstone', ['kubejs:incomplete_fine_whetstone', '100x #cwi:water']),
+            event.recipes.create.filling('kubejs:incomplete_fine_whetstone', ['kubejs:incomplete_fine_whetstone', '100x #cwi:water']),
             event.recipes.vintageimprovements.polishing(['kubejs:incomplete_fine_whetstone'], 'kubejs:incomplete_fine_whetstone').speedLimits(2).processingTime(60)
         ]
     )
@@ -189,9 +189,9 @@ ServerEvents.recipes(event => {
         'kubejs:soaked_depleted_dirt',
         'kubejs:depleted_dirt',
         [
-            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', Fluid.of('minecraft:water', 250)]),
-            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', Fluid.of('minecraft:water', 250)]),
-            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', Fluid.of('minecraft:water', 250)])
+            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', '250x minecraft:water']),
+            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', '250x minecraft:water']),
+            event.recipes.create.filling('kubejs:wet_depleted_dirt', ['kubejs:wet_depleted_dirt', '250x minecraft:water'])
         ]
     )
     .transitionalItem('kubejs:wet_depleted_dirt')
@@ -199,18 +199,18 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:dust-covered_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_beetroot_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_wheat_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_melon_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_pumpkin_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_tomato_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_cabbage_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:ash'), 3)
+            'kubejs:dust-covered_seeds',
+            'kubejs:dry_beetroot_seeds',
+            'kubejs:dry_wheat_seeds',
+            'kubejs:dry_melon_seeds',
+            'kubejs:dry_pumpkin_seeds',
+            'kubejs:dry_tomato_seeds',
+            'kubejs:dry_cabbage_seeds',
+            'kubejs:ash'
         ],
         'kubejs:dust-covered_seeds',
         [
-            event.recipes.create.filling('kubejs:dust-covered_seeds', ['kubejs:dust-covered_seeds', Fluid.of('minecraft:water', 50)])
+            event.recipes.create.filling('kubejs:dust-covered_seeds', ['kubejs:dust-covered_seeds', '50x minecraft:water'])
         ]
     )
     .transitionalItem('kubejs:dust-covered_seeds')
@@ -218,13 +218,13 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         [
-            CreateItem.of(Item.of('kubejs:dust-covered_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_beetroot_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_wheat_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_melon_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_pumpkin_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_tomato_seeds'), 1),
-            CreateItem.of(Item.of('kubejs:dry_cabbage_seeds'), 1)
+            'kubejs:dust-covered_seeds',
+            'kubejs:dry_beetroot_seeds',
+            'kubejs:dry_wheat_seeds',
+            'kubejs:dry_melon_seeds',
+            'kubejs:dry_pumpkin_seeds',
+            'kubejs:dry_tomato_seeds',
+            'kubejs:dry_cabbage_seeds'
         ],
         'kubejs:dust-covered_seeds',
         [
