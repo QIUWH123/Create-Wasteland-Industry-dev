@@ -172,27 +172,40 @@ resource/class presence where useful for auditing; presence is not endorsement.
 | `'minecraft:iron_ingot'` | Item ID where the receiving API accepts a string |
 | `'3x minecraft:iron_ingot'` | KubeJS counted-stack shorthand where supported |
 | `'#c:ingots/iron'` | Item ingredient tag; omit `#` when assigning a tag itself |
-| `Item.of('minecraft:iron_ingot', 3)` | Typed stack for native methods, components or chance wrappers |
-| `Ingredient.of('#c:ingots/iron')` | Typed ingredient; not an output stack |
-| `Fluid.of('minecraft:water', 250)` | Concrete fluid stack, normally in mB |
-| `Fluid.sizedIngredientOf('#cwi:water', 250)` | Sized fluid ingredient accepting a tag; not a concrete fluid output |
+| `Item('minecraft:flint').withChance(0.25)` | Chance item entry in a supported recipe field; ordinary items use strings |
+| `Item('minecraft:glass').withWeight(0.76)` | Weighted final result in supported sequenced assembly |
+| `Item.of('minecraft:iron_ingot', 3)` | Native stack for components, native methods or unsupported recipe contracts |
+| `Ingredient.of('#c:ingots/iron')` | Explicit item ingredient, especially for ambiguous tags in mixed item/fluid fields; not an output stack |
+| `'250x minecraft:water'` | Preferred ordinary fluid entry where the receiving schema accepts it; amount in mB |
+| `'250x #cwi:water'` | Fluid-tag input where the receiving schema accepts it; never an output |
+| `Fluid('250x minecraft:water').withChance(0.25)` | Fluid descriptor with chance in a supported Core field |
+| `Fluid('250x #cwi:water')` | Explicit fluid identity when a supported mixed field requires it |
+| `Fluid.of('minecraft:water', 250)` | Native concrete fluid stack for stack operations or an actual stack-only contract; tags are unsupported |
+| `Fluid.sizedIngredientOf('#cwi:water', 250)` | Native sized fluid ingredient when the receiver requires its type; not a concrete fluid output |
 | `{ item: 'minecraft:iron_ingot' }` | Common item ingredient JSON |
 | `{ id: 'minecraft:iron_ingot', count: 3 }` | Common 1.21.1 item stack JSON; wrappers vary by serializer |
-| `CreateItem.of(Item.of('minecraft:flint'), 0.25)` | Create probabilistic output; chance is a 0–1 fraction |
+| `CreateItem.of(Item.of('minecraft:flint'), 0.25)` | Native Create chance output for schemas outside callable support; chance is a 0–1 fraction |
 
 ### Callable Recipe Values
 
-The Core update inspected on 31 October 2026 includes callable `Item(...)` and
+The Core update inspected on 1 November 2026 includes callable `Item(...)` and
 `Fluid(...)` recipe descriptors (JAR SHA-256
-`860a511c738743577574fdb93c26ed7e063993a0437818cf3db54ccdaad6fd93`).
+`2cca0b832f6552e8473bd9e15c3674c2e65bf6b15140d46b8e1353ac6b27a792`).
 This is newer than the inventory snapshot above. These values describe recipe
 entries; `.of()` still returns native stacks for inventory, components and Java calls.
 
+Prefer ordinary item IDs/count strings and fluid amount strings wherever the
+receiver accepts them. Use `Item(...)` or `Fluid(...)` when entry metadata is
+needed, such as chance, assembly weight or Core per-tick timing, or when a
+mixed field needs explicit item/fluid identity. Use `Ingredient.of(...)` to
+disambiguate item tags in mixed Create fields.
+
 ```js
-Item('4x kubejs:flotation_reagent')
-Item('#minecraft:planks')
-Fluid('250x kubejs:creosote')
-Fluid('1000x #cwi:water')
+'4x kubejs:flotation_reagent'
+Ingredient.of('#minecraft:planks')
+Item('minecraft:flint').withChance(0.25)
+'250x kubejs:creosote'
+'1000x #cwi:water'
 Item('minecraft:glass').withWeight(0.76)
 ```
 
@@ -204,9 +217,36 @@ ordinary supported Create item results use `.withChance(...)`, while their
 fluid results remain deterministic. Core chances and `.perTick(...)` follow
 the native machine entry rules. Unsupported options fail rather than being ignored.
 
-The six pilot recipes in `IndustrialSupplies.js` and `ProcessingLine.js/Glass.js`
-demonstrate these forms. The remaining sections and API inventory retain their
-earlier native-value examples; descriptors are not a universal replacement.
+Do not replace ordinary strings with descriptors just because a schema supports
+them. The callable adapter list does not restrict native raw-string support:
+other schemas can also accept fluid amount strings through their native
+components. Native `.of()` APIs remain necessary for actual stack operations
+and stack-only contracts; do not add `.toStack()` merely to route those calls
+through a callable factory. The API inventory retains native-value examples
+for their respective contracts.
+
+Raw fluid strings and fluid-tag inputs were verified in the installed Core's
+explicit `.fluidInputs(...)` / `.fluidOutputs(...)` fields and Create mixing.
+Core's mixed `.inputs(...)` / `.outputs(...)` try raw strings as items first,
+so retain explicit fluid identity there or use the explicit fluid fields.
+Always include the fluid amount: a bare fluid ID defaults to 1000 mB.
+Core-backed addon mixed inputs using `cwi:create_fluid_ingredient`, including
+Diesel Generators fermenting and TFMG vat recipes, require
+`Fluid.sizedIngredientOf('#cwi:water', amount)` for fluid tags: raw amount/tag
+strings are intercepted as item ingredients there. Concrete fluid amount
+strings remain usable. Verify the exact component instead of assuming all
+mixed schemas parse tags alike.
+
+Compare native recipe payloads during migration. A bare tag in a mixed Create
+field may already represent a fluid tag, and an older output wrapper may clamp
+its numeric value. Six bare geology tags retain their old syntax: they resolve
+to empty 1000 mB fluid-tag inputs, which descriptors correctly reject. Switching
+them to item inputs would be a separate gameplay fix. The ash assembly result
+uses its original effective weight of 1. Preserve these semantics during migration.
+
+Schemas without unique ID keys can fall back to a hash that includes source
+location. Adding comment lines before Rubberworks calls changes their generated
+IDs even when native payloads match. Compare full ID sets as well as recipe data.
 
 ### Serializer Data
 
@@ -252,7 +292,7 @@ removed. Do not recreate a function that only forwards arguments to a schema.
 The [Recipe API](KUBEJS_RECIPE_API.md) documents constructor order, fields,
 defaults and serializer-specific constraints.
 
-### Native Recipe Values
+### Recipe Argument Style
 
 ```js
 ServerEvents.recipes(event => {
@@ -260,20 +300,22 @@ ServerEvents.recipes(event => {
         .id('cwi:example/copper_rod')
 
     event.recipes.create.mixing(
-        CreateItem.of(Item.of('minecraft:flint'), 0.25),
-        ['2x minecraft:gravel', Fluid.sizedIngredientOf('#cwi:water', 250)]
+        Item('minecraft:flint').withChance(0.25),
+        ['2x minecraft:gravel', '250x #cwi:water']
     ).processingTime(100)
 })
 ```
 
 These examples illustrate APIs, not approved gameplay additions. Use ordinary
-IDs or counted `Nx id` strings where the schema accepts them; `Item.of(...)`
-for components or native stack requirements; `CreateItem.of(...)` for Create
-chance outputs; and `Fluid.of(...)` or `Fluid.sizedIngredientOf(...)` for fluids.
-In the supported schemas listed under [Callable Recipe Values](#callable-recipe-values),
-use `Fluid('250x #cwi:water')` for a fluid-tag descriptor. `Fluid.of(...)` remains
-the concrete-stack API; other schemas retain their native fluid contracts,
-including `Fluid.sizedIngredientOf(...)` for supported tag inputs.
+IDs, counted `Nx id` item strings and `Nx fluid` amount strings where the schema
+accepts them. In the supported schemas listed under
+[Callable Recipe Values](#callable-recipe-values), use `Item(...)` and `Fluid(...)`
+only for needed metadata such as `.withChance(...)`, assembly `.withWeight(...)`
+or explicit kind identity. Keep `Item.of(...)` for components or native stack
+requirements. Other schemas retain their native contracts, including
+`CreateItem.of(...)` for Create chance outputs. Use `Fluid.of(...)` or
+`Fluid.sizedIngredientOf(...)` only when their native stack/ingredient type is
+required; ordinary fluid IDs and tag inputs can use raw amount strings.
 A fluid tag is an input choice, not a concrete output. In mixed Create schemas,
 use `Ingredient.of('#item:tag')` to identify an item tag explicitly; a bare
 `#tag` can be interpreted as a fluid ingredient.
@@ -291,7 +333,10 @@ fields or data contracts that cannot be represented by the installed builder.
 heatRequirement, types)` remains a pack function in
 [MicrobesRecipe.js](../kubejs/server_scripts/Recipes/MicrobesRecipe.js). It creates
 a recipe for each requested `basin` / `bulk` variant through the installed
-Diesel Generators schemas, using native item/fluid values. It returns no recipe.
+Diesel Generators schemas, using ordinary recipe strings, typed fluid-tag
+ingredients and native chance outputs. It returns no recipe. Its capacity
+calculation excludes registered raw fluid IDs and retains native fluid values,
+so mB quantities do not count as item slots.
 
 The generator skips item inputs from absent Biomancy or Geode Plus, removes
 their absent item outputs, and skips empty results. It also skips `bulk` variants
@@ -600,6 +645,17 @@ suffix-to-recipe assignments. Five fuel recipes explicitly retain their former
 hash IDs. One unchanged empty-hand Lychee recipe cannot be encoded by the
 installed recipe codec, so it is excluded from the payload comparison. This is
 recipe-data and load/reload verification, not a machine or client playtest.
+
+The later raw-string cleanup removed 528 unnecessary item/fluid wrappers from
+20 server scripts. Its isolated comparison preserved all **11,727 encodable
+recipes**, the exact recipe ID sets and native payload multisets between
+baseline startup/reload and two reloads with the simplified scripts. All 50
+Core machine recipes matched exactly.
+Two unchanged recipes could not be encoded: Frostworks liquid-nitrogen
+distilling and the empty-hand Lychee recipe. Existing missing-vanadium errors
+remained unchanged; no new script errors appeared. Native fluid-tag ingredients
+remain at 12 addon call sites, and the storage-pair helper retains eager native
+stack validation so missing registrations do not change callback behavior.
 
 ### Common Failure Lookups
 

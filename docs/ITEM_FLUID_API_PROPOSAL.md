@@ -4,8 +4,15 @@
 Targets CWI's Minecraft 1.21.1 / KubeJS 2101 environment. This document specifies
 the original design rather than promising support for every proposed field.
 See [Callable Recipe Values](kubejs.md#callable-recipe-values) for the installed
-build, supported schemas and the six-recipe pilot. The artifact table below
+build, supported schemas and current recipe adoption. The artifact table below
 records the earlier review, not the currently installed JAR.
+
+Current authoring policy prefers raw item/count strings and explicit fluid
+amount strings, including fluid-tag inputs, wherever the receiving schema
+accepts them. Keep descriptors for chance, assembly weight, other required
+metadata or explicit kind identity; keep native stacks for stack operations.
+The descriptor forms below document API capability, not a requirement to wrap
+ordinary recipe values.
 
 ## Version Boundary
 
@@ -255,10 +262,10 @@ item/fluid classes: do not redefine `stack instanceof Item`, or introduce
 Include ProbeJS definitions for callable signatures, delegated static methods
 and distinct descriptor/native-stack return types.
 
-The new tag spelling belongs to `Fluid(...)`. This proposal recommends leaving
-`Fluid.of(...)` as the native-stack API instead of making it sometimes return
-a tag ingredient. That supersedes the earlier planned fluid-tag overload only
-if this design is adopted; current guides still describe installed behavior.
+The descriptor tag spelling belongs to `Fluid(...)`; native fluid-ingredient
+components can also accept raw amount/tag strings such as `'250x #cwi:water'`.
+Leave `Fluid.of(...)` as the concrete-stack API instead of making it sometimes
+return a tag ingredient. See the current reference for installed behavior.
 
 Use explicit descriptor types and recipe-component adapters. Each adapter knows
 the component, recipe type, exact field, input/output role, nesting/spreading
