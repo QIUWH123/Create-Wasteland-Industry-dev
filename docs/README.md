@@ -24,6 +24,7 @@ external-game research has not been refreshed to newer releases.
 | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Mihono tutorial lessons, current 2101 schema registration, components, constructors and schema ownership. |
 | [Tag Reference](TAG_REFERENCE.md) | Current item, equipment, block, fluid and other-registry tags: assignments, native effects, ingredient uses, dormant integrations and groups without identified consumers. |
 | [Historical 2101 Port Plan](superpowers/plans/KUBEJS_2101_PORT_PLAN.md) | Earlier migration intent and constraints; not a current execution checklist or completion report. |
+| [Native Menu Port](CWI_MENU_PORT_DESIGN.md) | Legacy FancyMenu audit and native menu implementation in the separate `cwi-menu-1.21.1` IDEA project. Build/contracts and minimal-client smoke launch pass; full-pack acceptance remains pending. |
 
 ## Design And Production Research
 
