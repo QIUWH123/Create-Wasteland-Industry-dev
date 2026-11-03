@@ -45,8 +45,8 @@ ServerEvents.recipes(event => {
             'BBB'
         ],
         {
-            A: 'create:industrial_iron_block',
-            B: 'kubejs:industrial_iron_ingot'
+            A: block('industrial_iron'),
+            B: ingot('industrial_iron')
         }
     )
 
@@ -58,8 +58,8 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'minecraft:copper_ingot',
-            B: 'createaddition:copper_rod'
+            A: ingot('copper'),
+            B: rod('copper')
         }
     )
 

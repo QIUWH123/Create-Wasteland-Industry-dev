@@ -1,10 +1,10 @@
 // RecipeInputReplacements
 ServerEvents.recipes(event => {
-    event.replaceInput({input: 'createdeco:industrial_iron_ingot'}, 'createdeco:industrial_iron_ingot', 'kubejs:industrial_iron_ingot')
-    event.replaceInput({input: 'createdeco:industrial_iron_sheet'}, 'createdeco:industrial_iron_sheet', 'kubejs:industrial_iron_sheet')
-    event.replaceInput({input: 'createdeco:industrial_iron_nugget'}, 'createdeco:industrial_iron_nugget', 'kubejs:industrial_iron_nugget')
-    event.replaceInput({input: 'createdeco:andesite_sheet'}, 'createdeco:andesite_sheet', 'kubejs:andesite_alloy_sheet')
-    event.replaceInput({input: 'createdeco:zinc_sheet'}, 'createdeco:zinc_sheet', 'createaddition:zinc_sheet')
+    event.replaceInput({input: 'createdeco:industrial_iron_ingot'}, 'createdeco:industrial_iron_ingot', ingot('industrial_iron'))
+    event.replaceInput({input: 'createdeco:industrial_iron_sheet'}, 'createdeco:industrial_iron_sheet', sheet('industrial_iron'))
+    event.replaceInput({input: 'createdeco:industrial_iron_nugget'}, 'createdeco:industrial_iron_nugget', nugget('industrial_iron'))
+    event.replaceInput({input: 'createdeco:andesite_sheet'}, 'createdeco:andesite_sheet', sheet('andesite_alloy'))
+    event.replaceInput({input: 'createdeco:zinc_sheet'}, 'createdeco:zinc_sheet', sheet('zinc'))
     event.replaceInput({input: 'minecraft:string'}, 'minecraft:string', '#cwi:string')
     event.replaceInput({input: 'minecraft:leather'}, 'minecraft:leather', '#cwi:leathers')
     event.replaceInput({input: 'minecraft:feather'}, 'minecraft:feather', '#cwi:feathers')
@@ -96,27 +96,27 @@ if (hasAdAstra) {
 
 // MoltenHotFluids
 const moltenHotFluids = [
-    'kubejs:molten_aluminum',
-    'kubejs:molten_vanadium',
-    'kubejs:molten_tin',
-    'kubejs:molten_silver',
-    'kubejs:molten_andesite_alloy',
-    'kubejs:molten_zinc',
-    'kubejs:molten_gold',
-    'kubejs:molten_iron',
+    getMaterial('aluminum', 'fluid'),
+    getMaterial('vanadium', 'fluid'),
+    getMaterial('tin', 'fluid'),
+    getMaterial('silver', 'fluid'),
+    getMaterial('andesite_alloy', 'fluid'),
+    getMaterial('zinc', 'fluid'),
+    getMaterial('gold', 'fluid'),
+    getMaterial('iron', 'fluid'),
     'kubejs:molten_pig_iron',
     'kubejs:molten_undeoxidized_steel',
-    'kubejs:molten_cast_iron',
-    'kubejs:molten_copper',
-    'kubejs:molten_brass',
-    'kubejs:molten_lead',
-    'kubejs:molten_cobalt',
-    'kubejs:molten_nickel',
-    'kubejs:molten_constantan',
-    'kubejs:molten_bronze',
-    'kubejs:molten_electrum',
+    getMaterial('cast_iron', 'fluid'),
+    getMaterial('copper', 'fluid'),
+    getMaterial('brass', 'fluid'),
+    getMaterial('lead', 'fluid'),
+    getMaterial('cobalt', 'fluid'),
+    getMaterial('nickel', 'fluid'),
+    getMaterial('constantan', 'fluid'),
+    getMaterial('bronze', 'fluid'),
+    getMaterial('electrum', 'fluid'),
     'kubejs:molten_slag',
-    'kubejs:liquid_silicon',
+    getMaterial('silicon', 'fluid'),
     'kubejs:molten_glass'
 ]
 
@@ -196,9 +196,9 @@ ServerEvents.tags('item', event => {
 
 // DeoxidizerPowders
     event.add('cwi:deoxidizer', [
-        'kubejs:silicon_powder',
-        'kubejs:aluminum_powder',
-        'kubejs:magnesium_powder'
+        powder('silicon'),
+        powder('aluminum'),
+        powder('magnesium')
     ])
 
 // StickyMaterials
@@ -229,13 +229,13 @@ ServerEvents.tags('item', event => {
 // Neurotoxin
 
     event.add('cwi:neurotoxin', [
-        'tfmg:lead_ingot',
-        'tfmg:lead_sheet',
-        'tfmg:lead_nugget',
-        'kubejs:lead_rod',
-        'kubejs:lead_powder',
-        'kubejs:lead_spring',
-        'kubejs:lead_wire',
+        ingot('lead'),
+        sheet('lead'),
+        nugget('lead'),
+        rod('lead'),
+        powder('lead'),
+        spring('lead'),
+        wire('lead'),
         'kubejs:lead_sword',
         'kubejs:lead_axe',
         'kubejs:lead_pickaxe',
@@ -466,7 +466,7 @@ ServerEvents.tags('fluid', event => {
 
 // MoltenHotFluidTag
     event.add('kubejs:molten_hot', moltenHotFluids)
-    event.add('cwi:moltens', 'kubejs:liquid_silicon')
+    event.add('cwi:moltens', getMaterial('silicon', 'fluid'))
 
 // AcidFluids
     event.add('kubejs:acid', [
@@ -493,9 +493,9 @@ ServerEvents.tags('fluid', event => {
         'kubejs:hexamethylenediamine_solution', 'kubejs:adipic_acid_solution',
         'kubejs:condensed_natural_gas', 'kubejs:condensed_cracked_naphtha',
         'kubejs:condensed_cracked_ethane',
-        'kubejs:molten_polyethylene',
-        'kubejs:molten_polypropylene',
-        'kubejs:molten_polyvinyl_chloride'
+        getMaterial('polyethylene', 'fluid'),
+        getMaterial('polypropylene', 'fluid'),
+        getMaterial('polyvinyl_chloride', 'fluid')
     ])
 
 // NormalFluids

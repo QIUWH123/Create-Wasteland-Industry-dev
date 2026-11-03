@@ -1,43 +1,43 @@
 ServerEvents.recipes(event => {
 
     event.shapeless(
-        '3x kubejs:brass_powder',
+        powder('brass', 3),
         [
-            '2x kubejs:copper_powder',
-            '2x kubejs:zinc_powder'
+            powder('copper', 2),
+            powder('zinc', 2)
         ]
     ).id('cwi:crafting_table/brass_powder_mixing_manual_only')
 
-    event.recipes.create.mixing('2x kubejs:brass_powder', ['kubejs:copper_powder', 'kubejs:zinc_powder']).processingTime(50)
+    event.recipes.create.mixing(powder('brass', 2), [powder('copper'), powder('zinc')]).processingTime(50)
 
     event.shapeless(
-        '3x kubejs:bronze_powder',
+        powder('bronze', 3),
         [
-            '3x kubejs:copper_powder',
-            'kubejs:tin_powder'
+            powder('copper', 3),
+            powder('tin')
         ]
     ).id('cwi:crafting_table/bronze_powder_mixing_manual_only')
 
-    event.recipes.create.mixing('4x kubejs:bronze_powder', ['3x kubejs:copper_powder', 'kubejs:tin_powder']).processingTime(100)
+    event.recipes.create.mixing(powder('bronze', 4), [powder('copper', 3), powder('tin')]).processingTime(100)
 
     event.shapeless(
-        '3x kubejs:constantan_powder',
+        powder('constantan', 3),
         [
-            '3x kubejs:copper_powder',
-            'kubejs:nickel_powder'
+            powder('copper', 3),
+            powder('nickel')
         ]
     ).id('cwi:crafting_table/constantan_powder_mixing_manual_only')
 
-    event.recipes.create.mixing('4x kubejs:constantan_powder', ['3x kubejs:copper_powder', 'kubejs:nickel_powder']).processingTime(100)
+    event.recipes.create.mixing(powder('constantan', 4), [powder('copper', 3), powder('nickel')]).processingTime(100)
 
     event.shapeless(
-        '3x kubejs:electrum_powder',
+        powder('electrum', 3),
         [
-            '3x kubejs:gold_powder',
-            'kubejs:silver_powder'
+            powder('gold', 3),
+            powder('silver')
         ]
     ).id('cwi:crafting_table/electrum_powder_mixing_manual_only')
 
-    event.recipes.create.mixing('4x kubejs:electrum_powder', ['3x kubejs:gold_powder', 'kubejs:silver_powder']).processingTime(100)
+    event.recipes.create.mixing(powder('electrum', 4), [powder('gold', 3), powder('silver')]).processingTime(100)
 
 })

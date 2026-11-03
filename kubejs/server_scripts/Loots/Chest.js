@@ -1195,7 +1195,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_ingot')
+                pool.addEntry(ingot('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([3, 7])
                 })
@@ -1205,7 +1205,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })
@@ -1216,7 +1216,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.3)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_rod')
+                pool.addEntry(rod('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 3])
                 })
@@ -1227,7 +1227,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.3)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_wire')
+                pool.addEntry(wire('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 3])
                 })
@@ -1406,7 +1406,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_ingot')
+                pool.addEntry(ingot('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -1416,7 +1416,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 4])
                 })
@@ -1427,7 +1427,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_rod')
+                pool.addEntry(rod('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -1438,7 +1438,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_wire')
+                pool.addEntry(wire('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -1605,7 +1605,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_ingot')
+                pool.addEntry(ingot('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -1615,7 +1615,7 @@ LootJS.modifiers((event) => {
             group.rolls(1)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 5])
                 })
@@ -2047,7 +2047,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.7)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_ingot')
+                pool.addEntry(ingot('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 3])
                 })
@@ -2058,7 +2058,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.7)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 4])
                 })
@@ -2990,7 +2990,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.4)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 3])
                 })
@@ -3001,7 +3001,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.3)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_rod')
+                pool.addEntry(rod('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -3012,7 +3012,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.3)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_wire')
+                pool.addEntry(wire('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -3287,7 +3287,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.3)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 2])
                 })
@@ -3298,7 +3298,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_rod')
+                pool.addEntry(rod('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 1])
                 })
@@ -3309,7 +3309,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_wire')
+                pool.addEntry(wire('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 1])
                 })
@@ -3540,7 +3540,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_nugget')
+                pool.addEntry(nugget('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 1])
                 })
@@ -3551,7 +3551,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.15)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_rod')
+                pool.addEntry(rod('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 1])
                 })
@@ -3562,7 +3562,7 @@ LootJS.modifiers((event) => {
             group.randomChance(0.15)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry('kubejs:rusted_iron_wire')
+                pool.addEntry(wire('rusted_iron'))
                 pool.apply(functions => {
                     functions.setCount([1, 1])
                 })

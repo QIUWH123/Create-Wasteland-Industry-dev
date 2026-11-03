@@ -119,8 +119,8 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'kubejs:lithium_powder',
-            B: 'kubejs:aluminum_rod'
+            A: powder('lithium'),
+            B: rod('aluminum')
         }
     )
 
@@ -130,7 +130,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'kubejs:andesite_alloy_rod',
+            A: rod('andesite_alloy'),
             B: 'kubejs:net'
         }
     )
@@ -141,7 +141,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'createaddition:brass_rod',
+            A: rod('brass'),
             B: 'kubejs:net'
         }
     )
@@ -153,7 +153,7 @@ ServerEvents.recipes(event => {
                 'ABA'
             ],
             {
-                A: 'createaddition:copper_rod',
+                A: rod('copper'),
                 B: 'kubejs:net'
             }
         )
@@ -166,7 +166,7 @@ ServerEvents.recipes(event => {
                 'DCD'
             ],
             {
-                A: 'create:copper_sheet',
+                A: sheet('copper'),
                 B: '#cwi:rubber_blocks',
                 C: 'kubejs:andesite_machine',
                 D: 'minecraft:redstone'
@@ -181,7 +181,7 @@ ServerEvents.recipes(event => {
                 'C'
             ],
             {
-                A: 'create:brass_sheet',
+                A: sheet('brass'),
                 B: 'fluid:fluid_interface',
                 C: 'create_connected:control_chip'
             }
@@ -195,7 +195,7 @@ ServerEvents.recipes(event => {
                 'C'
             ],
             {
-                A: 'create:brass_sheet',
+                A: sheet('brass'),
                 B: 'fluid:gutter_outlet',
                 C: 'create_connected:control_chip'
             }
@@ -207,9 +207,9 @@ ServerEvents.recipes(event => {
                 'ABC'
             ],
             {
-                A: 'minecraft:copper_ingot',
+                A: ingot('copper'),
                 B: '#cwi:rubbers',
-                C: 'create:copper_sheet'
+                C: sheet('copper')
             }
         )
 
@@ -222,8 +222,8 @@ ServerEvents.recipes(event => {
             ],
             {
                 A: '#cwi:rubbers',
-                B: 'createaddition:iron_rod',
-                C: 'create:copper_sheet',
+                B: rod('iron'),
+                C: sheet('copper'),
                 D: 'create:fluid_pipe'
             }
         )
@@ -236,10 +236,10 @@ ServerEvents.recipes(event => {
                 ' E '
             ],
             {
-                A: 'minecraft:copper_ingot',
+                A: ingot('copper'),
                 B: '#cwi:rubbers',
-                C: 'create:copper_sheet',
-                D: 'create:brass_sheet',
+                C: sheet('copper'),
+                D: sheet('brass'),
                 E: 'create_connected:control_chip'
             }
         )
@@ -253,7 +253,7 @@ ServerEvents.recipes(event => {
             'EDE'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:basin',
             C: 'kubejs:andesite_machine',
             D: 'kubejs:andesite_bearing',
@@ -298,7 +298,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'tfmg:heavy_plate',
+            A: sheet('steel'),
             B: 'tfmg:steel_casing',
             C: 'kubejs:quality_tool_handle'
         }
@@ -312,7 +312,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'kubejs:stainless_steel_sheet',
+            A: sheet('stainless_steel'),
             B: 'kubejs:stainless_steel_casing',
             C: 'kubejs:quality_tool_handle'
         }

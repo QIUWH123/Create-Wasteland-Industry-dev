@@ -32,7 +32,7 @@ ServerEvents.recipes(function(event) {
             'ABA'
         ],
         {
-            A: 'kubejs:andesite_alloy_rod',
+            A: rod('andesite_alloy'),
             B: 'minecraft:stick',
             C: 'farmersdelight:canvas'
         }

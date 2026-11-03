@@ -4,7 +4,7 @@ ServerEvents.recipes(event => {
 
 // Petri Dish And Agar Plate Recipes
 
-    event.shaped( 'kubejs:empty_petri_dish', [ 'A A', 'BAB' ], { A: 'create:brass_sheet', B: 'create:brass_ingot' })
+    event.shaped( 'kubejs:empty_petri_dish', [ 'A A', 'BAB' ], { A: sheet('brass'), B: ingot('brass') })
     event.recipes.create.deploying('kubejs:petri_dish', ['kubejs:empty_petri_dish', 'minecraft:glass_pane'])
     if (hasCwiSterilizingRecipe) event.recipes.cwi.sterilzing('kubejs:sterile_petri_dish', 'kubejs:petri_dish')
 

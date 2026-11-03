@@ -67,7 +67,7 @@ global.microbes = [
                 "time": 4800,
                 "count": 3,
                 "steps": [
-                    { "type": "deploying", "item": "kubejs:iron_powder", "count": 1 },
+                    { "type": "deploying", "item": powder('iron'), "count": 1 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
                     { "type": "filling", "fluid": "kubejs:sulfuric_acid", "amount": 100 },
                     { "type": "filling", "fluid": "kubejs:oxygen", "amount": 200 },
@@ -79,9 +79,9 @@ global.microbes = [
                 "time": 3600,
                 "count": 4,
                 "steps": [
-                    { "type": "deploying", "item": "kubejs:iron_powder", "count": 1 },
+                    { "type": "deploying", "item": powder('iron'), "count": 1 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
-                    { "type": "deploying", "item": "kubejs:magnesium_powder" },
+                    { "type": "deploying", "item": powder('magnesium') },
                     { "type": "filling", "fluid": "kubejs:sulfuric_acid", "amount": 100 },
                     { "type": "filling", "fluid": "kubejs:oxygen", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
@@ -92,7 +92,7 @@ global.microbes = [
                 "time": 6000,
                 "count": 5,
                 "steps": [
-                    { "type": "deploying", "item": "kubejs:iron_powder", "count": 1 },
+                    { "type": "deploying", "item": powder('iron'), "count": 1 },
                     { "type": "deploying", "item": "kubejs:sulfur_powder", "count": 1 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
                     { "type": "filling", "fluid": "kubejs:sulfuric_acid", "amount": 100 },
@@ -134,7 +134,7 @@ global.microbes = [
                 "steps": [
                     { "type": "deploying", "item": "kubejs:sulfur_powder", "count": 2 },
                     { "type": "deploying", "item": "minecraft:sugar", "count": 2 },
-                    { "type": "deploying", "item": "kubejs:magnesium_powder" },
+                    { "type": "deploying", "item": powder('magnesium') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 500 }
                 ]
             },
@@ -146,7 +146,7 @@ global.microbes = [
                     { "type": "deploying", "item": "kubejs:yeast_paste" },
                     { "type": "deploying", "item": "kubejs:sulfur_powder", "count": 1 },
                     { "type": "deploying", "item": "minecraft:sugar", "count": 2 },
-                    { "type": "deploying", "item": "kubejs:magnesium_powder" },
+                    { "type": "deploying", "item": powder('magnesium') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 500 }
                 ]
             }
@@ -173,7 +173,7 @@ global.microbes = [
                 "steps": [
                     { "type": "filling", "fluid": "kubejs:syngas", "amount": 300 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
-                    { "type": "deploying", "item": "kubejs:iron_powder" },
+                    { "type": "deploying", "item": powder('iron') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
             },
@@ -185,7 +185,7 @@ global.microbes = [
                     { "type": "filling", "fluid": "kubejs:hydrogen", "amount": 300 },
                     { "type": "filling", "fluid": "kubejs:carbon_dioxide", "amount": 150 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
-                    { "type": "deploying", "item": "kubejs:platinum_powder" },
+                    { "type": "deploying", "item": powder('platinum') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
             },
@@ -197,7 +197,7 @@ global.microbes = [
                     { "type": "filling", "fluid": "kubejs:syngas", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:hydrogen", "amount": 200 },
                     { "type": "filling", "fluid": "kubejs:ammonium_solution", "amount": 100 },
-                    { "type": "deploying", "item": "kubejs:platinum_powder", "count": 1 },
+                    { "type": "deploying", "item": powder('platinum'), "count": 1 },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
             }
@@ -261,7 +261,7 @@ global.microbes = [
                 "count": 2,
                 "steps": [
                     { "type": "deploying", "item": "minecraft:sugar", "count": 2 },
-                    { "type": "deploying", "item": "kubejs:iron_powder" },
+                    { "type": "deploying", "item": powder('iron') },
                     { "type": "filling", "fluid": "kubejs:nitrogen", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 400 }
                 ]
@@ -273,7 +273,7 @@ global.microbes = [
                 "steps": [
                     { "type": "deploying", "item": "minecraft:sugar", "count": 2 },
                     { "type": "deploying", "item": "kubejs:phosphate_powder" },
-                    { "type": "deploying", "item": "kubejs:iron_powder" },
+                    { "type": "deploying", "item": powder('iron') },
                     { "type": "filling", "fluid": "kubejs:nitrogen", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
@@ -285,8 +285,8 @@ global.microbes = [
                 "steps": [
                     { "type": "deploying", "item": "minecraft:sugar", "count": 1 },
                     { "type": "deploying", "item": "kubejs:phosphate_powder" },
-                    { "type": "deploying", "item": "kubejs:iron_powder" },
-                    { "type": "deploying", "item": "kubejs:molybdenum_powder" },
+                    { "type": "deploying", "item": powder('iron') },
+                    { "type": "deploying", "item": powder('molybdenum') },
                     { "type": "filling", "fluid": "kubejs:nitrogen", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
@@ -298,8 +298,8 @@ global.microbes = [
                 "steps": [
                     { "type": "deploying", "item": "minecraft:sugar", "count": 1 },
                     { "type": "deploying", "item": "kubejs:phosphate_powder" },
-                    { "type": "deploying", "item": "kubejs:iron_powder" },
-                    { "type": "deploying", "item": "kubejs:molybdenum_powder" },
+                    { "type": "deploying", "item": powder('iron') },
+                    { "type": "deploying", "item": powder('molybdenum') },
                     { "type": "filling", "fluid": "kubejs:nitrogen", "amount": 300 }
                 ]
             }
@@ -338,7 +338,7 @@ global.microbes = [
                     { "type": "filling", "fluid": "kubejs:urea_solution", "amount": 400 },
                     { "type": "filling", "fluid": "kubejs:calcium_solution", "amount": 400 },
                     { "type": "deploying", "item": "kubejs:yeast_paste" },
-                    { "type": "deploying", "item": "kubejs:magnesium_powder" },
+                    { "type": "deploying", "item": powder('magnesium') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 300 }
                 ]
             },
@@ -350,7 +350,7 @@ global.microbes = [
                     { "type": "filling", "fluid": "kubejs:urea_solution", "amount": 500 },
                     { "type": "filling", "fluid": "kubejs:calcium_solution", "amount": 500 },
                     { "type": "deploying", "item": "kubejs:yeast_paste" },
-                    { "type": "deploying", "item": "kubejs:magnesium_powder" },
+                    { "type": "deploying", "item": powder('magnesium') },
                     { "type": "filling", "fluid": "kubejs:distilled_water", "amount": 200 }
                 ]
             }

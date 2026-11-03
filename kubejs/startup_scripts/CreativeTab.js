@@ -23,7 +23,7 @@ StartupEvents.registry("creative_mode_tab", (event) => {
 		.content(() => getItemsFromTags(["#cwi:containers"]))
 		
 	addCreativeTab("dusts")
-		.icon(() => Item.of("kubejs:gold_powder"))
+		.icon(() => Item.of(powder('gold')))
 		.content(() => getItemsFromTags(["#cwi:all_powders"]))
 		
 	addCreativeTab("tools")
@@ -31,7 +31,7 @@ StartupEvents.registry("creative_mode_tab", (event) => {
 		.content(() => getItemsFromTags(["#minecraft:tools"]))
 		
 	addCreativeTab("materials")
-		.icon(() => Item.of("kubejs:bronze_ingot"))
+		.icon(() => Item.of(ingot('bronze')))
 		.content(() => getItemsFromTags([
 			"#cwi:ingots",
 			"#cwi:sheets",

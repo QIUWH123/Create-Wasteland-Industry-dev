@@ -38,30 +38,30 @@ ServerEvents.recipes(event => {
 
     addTools('minecraft:cobblestone', 'minecraft:stone')
 
-    addTools('kubejs:rusted_iron_sheet', 'kubejs:rusted_iron')
+    addTools(sheet('rusted_iron'), 'kubejs:rusted_iron')
 
-    addTools('create:iron_sheet', 'minecraft:iron')
-    addArmor('create:iron_sheet', 'minecraft:iron')
+    addTools(sheet('iron'), 'minecraft:iron')
+    addArmor(sheet('iron'), 'minecraft:iron')
 
-    addTools('create:golden_sheet', 'minecraft:golden')
-    addArmor('create:golden_sheet', 'minecraft:golden')
+    addTools(sheet('gold'), 'minecraft:golden')
+    addArmor(sheet('gold'), 'minecraft:golden')
 
-    addTools('kubejs:bronze_sheet', 'kubejs:bronze')
-    addArmor('kubejs:bronze_sheet', 'kubejs:bronze')
+    addTools(sheet('bronze'), 'kubejs:bronze')
+    addArmor(sheet('bronze'), 'kubejs:bronze')
 
-    addTools('kubejs:industrial_iron_sheet', 'kubejs:industrial_iron')
+    addTools(sheet('industrial_iron'), 'kubejs:industrial_iron')
 
-    addTools('create:brass_sheet', 'kubejs:brass')
+    addTools(sheet('brass'), 'kubejs:brass')
 
-    addTools('create:copper_sheet', 'kubejs:copper')
+    addTools(sheet('copper'), 'kubejs:copper')
 
-    addTools('createaddition:zinc_sheet', 'kubejs:zinc')
+    addTools(sheet('zinc'), 'kubejs:zinc')
 
-    addTools('tfmg:heavy_plate', 'kubejs:steel')
-    addArmor('tfmg:heavy_plate', 'kubejs:steel')
+    addTools(sheet('steel'), 'kubejs:steel')
+    addArmor(sheet('steel'), 'kubejs:steel')
 
-    addTools('kubejs:stainless_steel_sheet', 'kubejs:stainless_steel')
-    addArmor('kubejs:stainless_steel_sheet', 'kubejs:stainless_steel')
+    addTools(sheet('stainless_steel'), 'kubejs:stainless_steel')
+    addArmor(sheet('stainless_steel'), 'kubejs:stainless_steel')
 
 })
 
@@ -74,7 +74,7 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'minecraft:stick'
         }
     )
@@ -86,7 +86,7 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'create:golden_sheet',
+            A: sheet('gold'),
             B: 'minecraft:stick'
         }
     )
@@ -99,8 +99,8 @@ ServerEvents.recipes(event => {
             'C  '
         ],
         {
-            A: 'minecraft:iron_ingot',
-            B: 'minecraft:iron_nugget',
+            A: ingot('iron'),
+            B: nugget('iron'),
             C: 'minecraft:stick'
         }
     )
@@ -113,7 +113,7 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: '#cwi:rubbers',
             C: 'minecraft:stick',
         }
@@ -126,7 +126,7 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
         }
     )
 
@@ -151,8 +151,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'kubejs:rusted_iron_sheet',
-            B: 'kubejs:rusted_iron_block',
+            A: sheet('rusted_iron'),
+            B: block('rusted_iron'),
             C: 'minecraft:stick',
         }
     )
@@ -165,8 +165,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'create:iron_sheet',
-            B: 'minecraft:iron_block',
+            A: sheet('iron'),
+            B: block('iron'),
             C: 'minecraft:stick',
         }
     )
@@ -179,8 +179,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'create:brass_sheet',
-            B: 'create:brass_block',
+            A: sheet('brass'),
+            B: block('brass'),
             C: 'minecraft:stick',
         }
     )
@@ -193,8 +193,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'createaddition:zinc_sheet',
-            B: 'create:zinc_block',
+            A: sheet('zinc'),
+            B: block('zinc'),
             C: 'minecraft:stick',
         }
     )
@@ -207,8 +207,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'create:copper_sheet',
-            B: 'minecraft:copper_block',
+            A: sheet('copper'),
+            B: block('copper'),
             C: 'minecraft:stick',
         }
     )
@@ -221,8 +221,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'tfmg:heavy_plate',
-            B: 'tfmg:steel_block',
+            A: sheet('steel'),
+            B: block('steel'),
             C: 'minecraft:stick',
         }
     )
@@ -235,8 +235,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'kubejs:bronze_sheet',
-            B: 'kubejs:bronze_block',
+            A: sheet('bronze'),
+            B: block('bronze'),
             C: 'minecraft:stick',
         }
     )
@@ -249,8 +249,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'create:golden_sheet',
-            B: 'minecraft:gold_block',
+            A: sheet('gold'),
+            B: block('gold'),
             C: 'minecraft:stick',
         }
     )
@@ -263,8 +263,8 @@ ServerEvents.recipes(event => {
             ' C '
         ],
         {
-            A: 'kubejs:netherite_sheet',
-            B: 'minecraft:netherite_block',
+            A: sheet('netherite'),
+            B: block('netherite'),
             C: 'minecraft:stick',
         }
     )

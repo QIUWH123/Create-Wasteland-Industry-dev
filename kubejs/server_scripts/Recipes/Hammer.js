@@ -108,10 +108,10 @@ ServerEvents.recipes(event => {
         .input('kubejs:small_scrap_block')
         .requireStage(1)
         .drops([
-            { item: 'kubejs:rusted_iron_rod', chance: 0.3, count: 1 },
-            { item: 'kubejs:rusted_iron_wire', chance: 0.3, count: 1 },
-            { item: 'kubejs:rusted_iron_ingot', chance: 0.3, count: 1 },
-            { item: 'kubejs:rusted_iron_sheet', chance: 0.3, count: 1 },
+            { item: rod('rusted_iron'), chance: 0.3, count: 1 },
+            { item: wire('rusted_iron'), chance: 0.3, count: 1 },
+            { item: ingot('rusted_iron'), chance: 0.3, count: 1 },
+            { item: sheet('rusted_iron'), chance: 0.3, count: 1 },
             { item: 'tfmg:rebar', chance: 0.25, count: 3 },
             { item: 'kubejs:ash', chance: 0.5, count: 2 }
         ])

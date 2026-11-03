@@ -25,9 +25,9 @@ function armorMaterial(event, name, defense, toughness, knockbackResistance, rep
 }
 
 StartupEvents.registry('armor_material', event => {
-    armorMaterial(event, 'bronze', armorDefense(3, 6, 8, 3), 1, 0.05, 'kubejs:bronze_ingot')
-    armorMaterial(event, 'steel', armorDefense(4, 8, 10, 4), 2, 0.15, 'tfmg:steel_ingot')
-    armorMaterial(event, 'stainless_steel', armorDefense(5, 9, 11, 5), 3, 0.2, 'kubejs:stainless_steel_ingot')
+    armorMaterial(event, 'bronze', armorDefense(3, 6, 8, 3), 1, 0.05, ingot('bronze'))
+    armorMaterial(event, 'steel', armorDefense(4, 8, 10, 4), 2, 0.15, ingot('steel'))
+    armorMaterial(event, 'stainless_steel', armorDefense(5, 9, 11, 5), 3, 0.2, ingot('stainless_steel'))
 })
 
 // Armors
@@ -86,15 +86,15 @@ StartupEvents.registry('item', event => {
 // ToolTiers
 ItemEvents.toolTierRegistry(event => {
     const tiers = {
-        steel:           [1257, 10, 3, 0, 'tfmg:steel_ingot'],
-        stainless_steel: [1593, 11, 4, 0, 'kubejs:stainless_steel_ingot'],
-        bronze:          [861,  8,  2, 0, 'kubejs:bronze_ingot'],
-        industrial_iron: [927,  9,  2, 0, 'kubejs:industrial_iron_ingot'],
-        brass:           [673,  7,  2, 0, 'create:brass_ingot'],
-        zinc:            [187,  5,  1, 0, 'create:zinc_ingot'],
-        copper:          [381,  5,  2, 0, 'minecraft:copper_ingot'],
-        lead:            [154,  1,  2, 0, 'tfmg:lead_ingot'],
-        rusted_iron:     [287,  4,  2, 0, 'kubejs:rusted_iron_ingot']
+        steel:           [1257, 10, 3, 0, ingot('steel')],
+        stainless_steel: [1593, 11, 4, 0, ingot('stainless_steel')],
+        bronze:          [861,  8,  2, 0, ingot('bronze')],
+        industrial_iron: [927,  9,  2, 0, ingot('industrial_iron')],
+        brass:           [673,  7,  2, 0, ingot('brass')],
+        zinc:            [187,  5,  1, 0, ingot('zinc')],
+        copper:          [381,  5,  2, 0, ingot('copper')],
+        lead:            [154,  1,  2, 0, ingot('lead')],
+        rusted_iron:     [287,  4,  2, 0, ingot('rusted_iron')]
     }
     Object.entries(tiers).forEach(([name,[uses,speed,level,bonus,repair]]) => {
         event.add(name, tier => {

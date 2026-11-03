@@ -26,7 +26,7 @@ ServerEvents.recipes(event => {
           {
             A: 'kubejs:andesite_bearing',
             B: 'kubejs:quality_tool_handle',
-            C: 'create:andesite_alloy',
+            C: ingot('andesite_alloy'),
             D: 'kubejs:andesite_machine'
         }
     )
@@ -39,8 +39,8 @@ ServerEvents.recipes(event => {
             'BAB'
         ],
         {
-            A: 'create:golden_sheet',
-            B: 'create:brass_sheet',
+            A: sheet('gold'),
+            B: sheet('brass'),
             C: 'create:polished_rose_quartz'
         }
     )
@@ -53,9 +53,9 @@ ServerEvents.recipes(event => {
             'BAB'
         ],
         {
-            A: 'create:golden_sheet',
-            B: 'create:brass_sheet',
-            C: 'minecraft:diamond'
+            A: sheet('gold'),
+            B: sheet('brass'),
+            C: ingot('diamond')
         }
     )
 

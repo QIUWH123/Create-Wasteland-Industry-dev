@@ -23,7 +23,7 @@ ServerEvents.recipes(event => {
     ]
 
     decals.forEach((item) => {
-        event.recipes.create.milling(CreateItem.of(Item.of('kubejs:iron_powder'), 0.75), item)
+        event.recipes.create.milling(CreateItem.of(Item.of(powder('iron')), 0.75), item)
     })
 
 })

@@ -323,19 +323,19 @@ LootJS.modifiers((event) => {
 
     event.addBlockModifier('kubejs:scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_sheet")
+        .addLoot(sheet('rusted_iron'))
 
     event.addBlockModifier('kubejs:scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_rod")
+        .addLoot(rod('rusted_iron'))
 
     event.addBlockModifier('kubejs:scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_ingot")
+        .addLoot(ingot('rusted_iron'))
 
     event.addBlockModifier('kubejs:scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_wire")
+        .addLoot(wire('rusted_iron'))
 
     event.addBlockModifier('kubejs:scrap_block')
         .matchCustomCondition(linearLootingChance(0.25))
@@ -400,19 +400,19 @@ LootJS.modifiers((event) => {
 
     event.addBlockModifier('kubejs:small_scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_sheet")
+        .addLoot(sheet('rusted_iron'))
 
     event.addBlockModifier('kubejs:small_scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_rod")
+        .addLoot(rod('rusted_iron'))
 
     event.addBlockModifier('kubejs:small_scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_ingot")
+        .addLoot(ingot('rusted_iron'))
 
     event.addBlockModifier('kubejs:small_scrap_block')
         .matchCustomCondition(linearLootingChance(0.3))
-        .addLoot("kubejs:rusted_iron_wire")
+        .addLoot(wire('rusted_iron'))
 
     event.addBlockModifier('kubejs:small_scrap_block')
         .matchCustomCondition(linearLootingChance(0.25))

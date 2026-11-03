@@ -177,10 +177,10 @@ ServerEvents.recipes(event => {
 
     global.outPutMaterial.forEach(([material, canProcess]) => {
         if (!canProcess) return
-        event.smelting(getMaterial(material, 'ingot'), `kubejs:refined_${material}`)
-        event.blasting(getMaterial(material, 'ingot'), `kubejs:refined_${material}`)
-        event.smelting(getMaterial(material, 'ingot'), `kubejs:${material}_crystal`)
-        event.blasting(getMaterial(material, 'ingot'), `kubejs:${material}_crystal`)
+        event.smelting(ingot(material), `kubejs:refined_${material}`)
+        event.blasting(ingot(material), `kubejs:refined_${material}`)
+        event.smelting(ingot(material), `kubejs:${material}_crystal`)
+        event.blasting(ingot(material), `kubejs:${material}_crystal`)
     })
 
     event.recipes.create.crushing(['2x kubejs:lignite_item', CreateItem.of(Item.of('kubejs:lignite_item'), 0.75), CreateItem.of(Item.of('kubejs:claystone_powder'), 0.63), CreateItem.of(Item.of('kubejs:shale_powder'), 0.37)], 'tfmg:lignite')

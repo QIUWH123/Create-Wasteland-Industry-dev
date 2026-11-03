@@ -29,8 +29,8 @@ ServerEvents.recipes(event => {
             A: '#cwi:string',
             B: '#cwi:leathers',
             C: 'minecraft:chest',
-            D: 'kubejs:andesite_alloy_sheet',
-            E: 'create:andesite_alloy'
+            D: sheet('andesite_alloy'),
+            E: ingot('andesite_alloy')
         }
     )
 
@@ -45,8 +45,8 @@ ServerEvents.recipes(event => {
             A: '#cwi:string',
             B: 'kubejs:backpack_extension',
             C: 'sophisticatedbackpacks:backpack',
-            D: 'create:brass_sheet',
-            E: 'create:brass_ingot',
+            D: sheet('brass'),
+            E: ingot('brass'),
             F: '#cwi:leathers'
         }
     )
@@ -62,8 +62,8 @@ ServerEvents.recipes(event => {
             A: '#cwi:string',
             B: 'kubejs:backpack_extension',
             C: 'sophisticatedbackpacks:copper_backpack',
-            D: 'tfmg:heavy_plate',
-            E: 'tfmg:steel_ingot',
+            D: sheet('steel'),
+            E: ingot('steel'),
             F: '#cwi:leathers'
         }
     )
@@ -79,7 +79,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: '#cwi:string',
-            B: 'create:andesite_alloy',
+            B: ingot('andesite_alloy'),
             C: '#cwi:leathers'
         }
     )
@@ -94,8 +94,8 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'create:filter',
-            C: 'kubejs:andesite_alloy_nugget',
-            D: 'create:andesite_alloy'
+            C: nugget('andesite_alloy'),
+            D: ingot('andesite_alloy')
         }
     )
 
@@ -109,8 +109,8 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:filter_upgrade',
             B: 'create:attribute_filter',
-            C: 'create:brass_nugget',
-            D: 'create:brass_sheet'
+            C: nugget('brass'),
+            D: sheet('brass')
         }
     )
 
@@ -124,8 +124,8 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'create:filter',
-            C: 'kubejs:andesite_alloy_sheet',
-            D: 'create:andesite_alloy',
+            C: sheet('andesite_alloy'),
+            D: ingot('andesite_alloy'),
             E: 'create:mechanical_arm'
         }
     )
@@ -140,8 +140,8 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:filter_upgrade',
             B: 'create:attribute_filter',
-            C: 'create:brass_sheet',
-            D: 'create:brass_ingot',
+            C: sheet('brass'),
+            D: ingot('brass'),
             E: 'create:mechanical_arm'
         }
     )
@@ -155,7 +155,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'create:copper_sheet',
+            B: sheet('copper'),
             C: '#cwi:rubbers',
             D: 'create:fluid_pipe'
         }
@@ -170,8 +170,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'kubejs:andesite_alloy_sheet',
-            C: 'create:andesite_alloy',
+            B: sheet('andesite_alloy'),
+            C: ingot('andesite_alloy'),
             D: 'kubejs:andesite_machine'
         }
     )
@@ -185,7 +185,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: 'create:electron_tube',
             D: 'kubejs:precise_machine'
         }
@@ -200,7 +200,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'tfmg:heavy_plate',
+            B: sheet('steel'),
             C: 'tfmg:steel_mechanism',
             D: 'kubejs:heavy_machine'
         }
@@ -215,8 +215,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'create:andesite_alloy',
-            C: 'kubejs:andesite_alloy_sheet',
+            B: ingot('andesite_alloy'),
+            C: sheet('andesite_alloy'),
             D: 'minecraft:jukebox',
             E: 'sophisticatedbackpacks:filter_upgrade'
         }
@@ -232,7 +232,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'create:electron_tube',
-            C: 'create:brass_sheet',
+            C: sheet('brass'),
             D: 'minecraft:jukebox',
             E: 'sophisticatedbackpacks:advanced_filter_upgrade'
         }
@@ -247,8 +247,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'create:andesite_alloy',
-            C: 'kubejs:andesite_alloy_sheet',
+            B: ingot('andesite_alloy'),
+            C: sheet('andesite_alloy'),
             D: 'create:chute',
             E: 'sophisticatedbackpacks:filter_upgrade'
         }
@@ -264,7 +264,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'create:electron_tube',
-            C: 'create:brass_sheet',
+            C: sheet('brass'),
             D: 'create:smart_chute',
             E: 'sophisticatedbackpacks:advanced_filter_upgrade'
         }
@@ -279,8 +279,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'create:andesite_alloy',
-            C: 'kubejs:andesite_alloy_sheet',
+            B: ingot('andesite_alloy'),
+            C: sheet('andesite_alloy'),
             D: 'create:chute',
             E: 'sophisticatedbackpacks:filter_upgrade'
         }
@@ -296,7 +296,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'create:electron_tube',
-            C: 'create:brass_sheet',
+            C: sheet('brass'),
             D: 'create:smart_chute',
             E: 'sophisticatedbackpacks:advanced_filter_upgrade'
         }
@@ -312,7 +312,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'kubejs:integrated_electron_tube',
-            C: 'kubejs:andesite_alloy_sheet',
+            C: sheet('andesite_alloy'),
             D: 'create:deployer',
             E: 'sophisticatedbackpacks:advanced_filter_upgrade'
         }
@@ -328,7 +328,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: 'kubejs:integrated_electron_tube',
-            C: 'create:brass_sheet',
+            C: sheet('brass'),
             D: 'create:deployer',
             E: 'sophisticatedbackpacks:advanced_filter_upgrade'
         }
@@ -379,7 +379,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:fluid_tank',
-            B: 'kubejs:industrial_iron_ingot'
+            B: ingot('industrial_iron')
         }
     )
 
@@ -394,7 +394,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:fluid_tank',
-            B: 'kubejs:industrial_iron_ingot'
+            B: ingot('industrial_iron')
         }
     )
 
@@ -409,7 +409,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:fluid_tank',
-            B: 'kubejs:industrial_iron_ingot'
+            B: ingot('industrial_iron')
         }
     )
 
@@ -455,7 +455,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'kubejs:precise_machine',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: 'create_connected:control_chip',
             D: 'create_connected:inventory_access_port',
             E: 'create:brass_casing'
@@ -473,10 +473,10 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:brass_casing',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: 'create_connected:control_chip',
             D: 'create_connected:inventory_access_port',
-            E: 'create:brass_ingot'
+            E: ingot('brass')
         }
     )
 
@@ -498,7 +498,7 @@ ServerEvents.recipes(event => {
         ['warped', 'minecraft:warped_planks'],
         ['mangrove', 'minecraft:mangrove_planks'],
         ['cherry', 'minecraft:cherry_planks'],
-        ['framed', 'kubejs:industrial_iron_wire']
+        ['framed', wire('industrial_iron')]
     ]
 
     const cores = ['create:item_vault', 'create_connected:item_silo']

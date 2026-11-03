@@ -22,23 +22,23 @@ ServerEvents.recipes(event => {
     event.recipes.create.deploying('vintageimprovements:recipe_card', ['minecraft:paper', Ingredient.of('#cwi:leathers')])
 
     // Curving
-    event.recipes.vintageimprovements.curving(['kubejs:clay_ingot_mold'], 'kubejs:clay_disk').itemAsHead('minecraft:iron_ingot')
-    event.recipes.vintageimprovements.curving(['kubejs:clay_nugget_mold'], 'kubejs:clay_disk').itemAsHead('minecraft:iron_nugget')
-    event.recipes.vintageimprovements.curving(['kubejs:clay_sheet_mold'], 'kubejs:clay_disk').itemAsHead('create:iron_sheet')
-    event.recipes.vintageimprovements.curving(['kubejs:clay_rod_mold'], 'kubejs:clay_disk').itemAsHead('createaddition:iron_rod')
+    event.recipes.vintageimprovements.curving(['kubejs:clay_ingot_mold'], 'kubejs:clay_disk').itemAsHead(ingot('iron'))
+    event.recipes.vintageimprovements.curving(['kubejs:clay_nugget_mold'], 'kubejs:clay_disk').itemAsHead(nugget('iron'))
+    event.recipes.vintageimprovements.curving(['kubejs:clay_sheet_mold'], 'kubejs:clay_disk').itemAsHead(sheet('iron'))
+    event.recipes.vintageimprovements.curving(['kubejs:clay_rod_mold'], 'kubejs:clay_disk').itemAsHead(rod('iron'))
 
     // Turning
-    event.recipes.vintageimprovements.turning('vintageimprovements:w_shaped_curving_head', 'create:industrial_iron_block')
-    event.recipes.vintageimprovements.turning('vintageimprovements:v_shaped_curving_head', 'create:industrial_iron_block')
-    event.recipes.vintageimprovements.turning('vintageimprovements:concave_curving_head', 'create:industrial_iron_block')
-    event.recipes.vintageimprovements.turning('vintageimprovements:convex_curving_head', 'create:industrial_iron_block')
-    event.recipes.vintageimprovements.turning('createdieselgenerators:engine_piston', 'kubejs:industrial_iron_ingot')
-    event.recipes.vintageimprovements.turning('kubejs:industrial_iron_blade', 'kubejs:industrial_iron_ingot')
-    event.recipes.vintageimprovements.turning('kubejs:industrial_iron_drill_head', 'kubejs:industrial_iron_ingot')
+    event.recipes.vintageimprovements.turning('vintageimprovements:w_shaped_curving_head', block('industrial_iron'))
+    event.recipes.vintageimprovements.turning('vintageimprovements:v_shaped_curving_head', block('industrial_iron'))
+    event.recipes.vintageimprovements.turning('vintageimprovements:concave_curving_head', block('industrial_iron'))
+    event.recipes.vintageimprovements.turning('vintageimprovements:convex_curving_head', block('industrial_iron'))
+    event.recipes.vintageimprovements.turning('createdieselgenerators:engine_piston', ingot('industrial_iron'))
+    event.recipes.vintageimprovements.turning('kubejs:industrial_iron_blade', ingot('industrial_iron'))
+    event.recipes.vintageimprovements.turning('kubejs:industrial_iron_drill_head', ingot('industrial_iron'))
     event.recipes.vintageimprovements.turning('createmetallurgy:sturdy_whisk', 'create:sturdy_sheet')
-    event.recipes.vintageimprovements.turning('create:whisk', 'minecraft:iron_ingot')
-    event.recipes.vintageimprovements.turning('create:propeller', 'minecraft:iron_ingot')
-    event.recipes.vintageimprovements.turning('kubejs:andesite_bearing', 'create:andesite_alloy')
+    event.recipes.vintageimprovements.turning('create:whisk', ingot('iron'))
+    event.recipes.vintageimprovements.turning('create:propeller', ingot('iron'))
+    event.recipes.vintageimprovements.turning('kubejs:andesite_bearing', ingot('andesite_alloy'))
     event.recipes.vintageimprovements.turning('kubejs:fireproof_brick_ingot_mold', 'kubejs:fireproof_brick_disk')
     event.recipes.vintageimprovements.turning('kubejs:fireproof_brick_nugget_mold', 'kubejs:fireproof_brick_disk')
     event.recipes.vintageimprovements.turning('kubejs:fireproof_brick_sheet_mold', 'kubejs:fireproof_brick_disk')
@@ -53,7 +53,7 @@ ServerEvents.recipes(event => {
     event.recipes.createdieselgenerators.wire_cutting(CreateItem.of(Item.of('2x createdieselgenerators:wood_chip'), 0.75), 'stick')
 
     // Chiseling
-    event.recipes.createdieselgenerators.hammering('kubejs:brass_circuit_board', 'create:brass_sheet')
+    event.recipes.createdieselgenerators.hammering('kubejs:brass_circuit_board', sheet('brass'))
     event.recipes.createdieselgenerators.hammering('minecraft:glass_pane', 'minecraft:glass')
 
     // Pressing
@@ -63,12 +63,12 @@ ServerEvents.recipes(event => {
     event.recipes.create.pressing('2x kubejs:stripped_broken_ash_log', 'kubejs:stripped_ash_log')
 
     // Item Application
-    event.recipes.create.item_application(['create:andesite_casing'], ['createdieselgenerators:chip_wood_block', 'kubejs:andesite_alloy_sheet'])
+    event.recipes.create.item_application(['create:andesite_casing'], ['createdieselgenerators:chip_wood_block', sheet('andesite_alloy')])
     event.recipes.create.item_application(['kubejs:sealed_wood'], ['createdieselgenerators:chip_wood_block', Ingredient.of('#cwi:rubbers')])
-    event.recipes.create.item_application(['create:copper_casing'], ['kubejs:sealed_wood', 'create:copper_sheet'])
-    event.recipes.create.item_application(['create:brass_casing'], ['kubejs:quality_sealed_wood', 'create:brass_sheet'])
-    event.recipes.create.item_application(['kubejs:industrial_casing'], ['create:brass_casing', 'kubejs:industrial_iron_sheet'])
-    event.recipes.create.item_application(['tfmg:steel_casing'], ['kubejs:harden_wood', 'tfmg:heavy_plate'])
+    event.recipes.create.item_application(['create:copper_casing'], ['kubejs:sealed_wood', sheet('copper')])
+    event.recipes.create.item_application(['create:brass_casing'], ['kubejs:quality_sealed_wood', sheet('brass')])
+    event.recipes.create.item_application(['kubejs:industrial_casing'], ['create:brass_casing', sheet('industrial_iron')])
+    event.recipes.create.item_application(['tfmg:steel_casing'], ['kubejs:harden_wood', sheet('steel')])
     event.recipes.create.item_application(['create:mechanical_arm'], ['kubejs:mechanical_arm_base', 'kubejs:robot_hand'])
     if (hasFluid) event.recipes.create.item_application(['fluid:pipette'], ['kubejs:mechanical_arm_base', 'kubejs:robot_pipette'])
     event.recipes.create.item_application(['createdieselgenerators:chemical_turret'], ['kubejs:mechanical_arm_base', Ingredient.of('#cwi:chemical_sprayer')])
@@ -97,7 +97,7 @@ ServerEvents.recipes(event => {
 
     // Special Melting And Casting
     event.recipes.createmetallurgy.alloying(
-        '300x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 300),
         [
             'kubejs:andesite_powder', 'kubejs:andesite_powder', 'kubejs:andesite_powder', 'kubejs:andesite_powder',
             'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder'
@@ -105,7 +105,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '300x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 300),
         [
             'kubejs:andesite_powder', 'kubejs:andesite_powder', 'kubejs:andesite_powder', 'kubejs:andesite_powder',
             'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball'
@@ -113,7 +113,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '350x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 350),
         [
             'kubejs:andesite_gravel',
             'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder'
@@ -121,7 +121,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '350x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 350),
         [
             'kubejs:andesite_gravel',
             'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball'
@@ -129,7 +129,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '400x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 400),
         [
             'kubejs:cobbled_andesite',
             'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder'
@@ -137,7 +137,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '400x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 400),
         [
             'kubejs:cobbled_andesite',
             'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball'
@@ -145,7 +145,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '400x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 400),
         [
             'minecraft:andesite',
             'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder', 'kubejs:clay_powder'
@@ -153,7 +153,7 @@ ServerEvents.recipes(event => {
     ).processingTime(360).superheated()
 
     event.recipes.createmetallurgy.alloying(
-        '400x kubejs:molten_andesite_alloy',
+        molten('andesite_alloy', 400),
         [
             'minecraft:andesite',
             'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball', 'minecraft:clay_ball'
@@ -164,18 +164,18 @@ ServerEvents.recipes(event => {
     event.recipes.createmetallurgy.casting_in_basin('tfmg:slag_block', ['1000x kubejs:molten_slag']).processingTime(1482).set('mold_consumed', false)
 
     // Alloying Recipes
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_electrum', ['30x kubejs:molten_gold', '10x kubejs:molten_silver']).processingTime(4)
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_constantan', ['30x kubejs:molten_copper', '10x kubejs:molten_nickel']).processingTime(4)
-    event.recipes.createmetallurgy.alloying('50x kubejs:molten_bronze', ['40x kubejs:molten_copper', '10x kubejs:molten_tin']).processingTime(5)
-    event.recipes.createmetallurgy.alloying('20x kubejs:molten_brass', ['10x kubejs:molten_copper', '10x kubejs:molten_zinc']).processingTime(2)
+    event.recipes.createmetallurgy.alloying(molten('electrum', 40), [molten('gold', 30), molten('silver', 10)]).processingTime(4)
+    event.recipes.createmetallurgy.alloying(molten('constantan', 40), [molten('copper', 30), molten('nickel', 10)]).processingTime(4)
+    event.recipes.createmetallurgy.alloying(molten('bronze', 50), [molten('copper', 40), molten('tin', 10)]).processingTime(5)
+    event.recipes.createmetallurgy.alloying(molten('brass', 20), [molten('copper', 10), molten('zinc', 10)]).processingTime(2)
 
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_electrum', ['30x kubejs:molten_gold', '10x kubejs:molten_silver']).processingTime(4).heated()
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_constantan', ['30x kubejs:molten_copper', '10x kubejs:molten_nickel']).processingTime(4).heated()
-    event.recipes.createmetallurgy.alloying('50x kubejs:molten_bronze', ['40x kubejs:molten_copper', '10x kubejs:molten_tin']).processingTime(5).heated()
-    event.recipes.createmetallurgy.alloying('20x kubejs:molten_brass', ['10x kubejs:molten_copper', '10x kubejs:molten_zinc']).processingTime(2).heated()
+    event.recipes.createmetallurgy.alloying(molten('electrum', 40), [molten('gold', 30), molten('silver', 10)]).processingTime(4).heated()
+    event.recipes.createmetallurgy.alloying(molten('constantan', 40), [molten('copper', 30), molten('nickel', 10)]).processingTime(4).heated()
+    event.recipes.createmetallurgy.alloying(molten('bronze', 50), [molten('copper', 40), molten('tin', 10)]).processingTime(5).heated()
+    event.recipes.createmetallurgy.alloying(molten('brass', 20), [molten('copper', 10), molten('zinc', 10)]).processingTime(2).heated()
 
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_electrum', ['30x kubejs:molten_gold', '10x kubejs:molten_silver']).processingTime(4).superheated()
-    event.recipes.createmetallurgy.alloying('40x kubejs:molten_constantan', ['30x kubejs:molten_copper', '10x kubejs:molten_nickel']).processingTime(4).superheated()
-    event.recipes.createmetallurgy.alloying('50x kubejs:molten_bronze', ['40x kubejs:molten_copper', '10x kubejs:molten_tin']).processingTime(5).superheated()
-    event.recipes.createmetallurgy.alloying('20x kubejs:molten_brass', ['10x kubejs:molten_copper', '10x kubejs:molten_zinc']).processingTime(2).superheated()
+    event.recipes.createmetallurgy.alloying(molten('electrum', 40), [molten('gold', 30), molten('silver', 10)]).processingTime(4).superheated()
+    event.recipes.createmetallurgy.alloying(molten('constantan', 40), [molten('copper', 30), molten('nickel', 10)]).processingTime(4).superheated()
+    event.recipes.createmetallurgy.alloying(molten('bronze', 50), [molten('copper', 40), molten('tin', 10)]).processingTime(5).superheated()
+    event.recipes.createmetallurgy.alloying(molten('brass', 20), [molten('copper', 10), molten('zinc', 10)]).processingTime(2).superheated()
 })

@@ -8,7 +8,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'minecraft:brick',
             C: 'minecraft:wooden_shovel'
         }
@@ -21,7 +21,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:copper_sheet',
+            A: sheet('copper'),
             B: 'minecraft:wooden_shovel'
         }
     )

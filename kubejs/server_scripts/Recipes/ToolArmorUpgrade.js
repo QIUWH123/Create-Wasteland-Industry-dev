@@ -34,25 +34,25 @@ ServerEvents.recipes(event => {
 
     const GLOBAL_MATERIAL_ALIASES = { golden: 'gold' }
 
-    function sheet(mat, synthetic) {
+    function upgradeSheet(mat, synthetic) {
         if (synthetic) return 'tfmg:synthetic_leather'
         if (MAT[mat].sheet) return MAT[mat].sheet
-        return getMaterial(GLOBAL_MATERIAL_ALIASES[mat] || mat, 'sheet')
+        return sheet(GLOBAL_MATERIAL_ALIASES[mat] || mat)
     }
-    function rod(mat) {
+    function upgradeRod(mat) {
         if (MAT[mat].rod) return MAT[mat].rod
-        return getMaterial(GLOBAL_MATERIAL_ALIASES[mat] || mat, 'rod')
+        return rod(GLOBAL_MATERIAL_ALIASES[mat] || mat)
     }
-    function ingot(mat, synthetic) {
+    function upgradeIngot(mat, synthetic) {
         if (synthetic) return 'tfmg:synthetic_leather'
         if (MAT[mat].ingot) return MAT[mat].ingot
-        return getMaterial(GLOBAL_MATERIAL_ALIASES[mat] || mat, 'ingot')
+        return ingot(GLOBAL_MATERIAL_ALIASES[mat] || mat)
     }
-    function block(mat) {
+    function upgradeBlock(mat) {
         if (MAT[mat].block) return MAT[mat].block
-        return getMaterial(GLOBAL_MATERIAL_ALIASES[mat] || mat, 'block')
+        return block(GLOBAL_MATERIAL_ALIASES[mat] || mat)
     }
-    function wire(mat) {
+    function upgradeWire(mat) {
         if (MAT[mat].wire) return MAT[mat].wire
         return getMaterial(GLOBAL_MATERIAL_ALIASES[mat] || mat, 'wire')
     }
@@ -74,13 +74,13 @@ ServerEvents.recipes(event => {
     ]
 
     const SWEEP_RECIPES = [
-        { max: 1, inc: 0.10, minTier: 2, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: rod(m), consume: true }, { item: sheet(m), consume: true }, { item: 'create:sand_paper', consume: false }] },
-        { max: 2, inc: 0.08, minTier: 3, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: rod(m), consume: true }, { item: sheet(m), consume: true }, { item: 'kubejs:fine_whetstone', consume: false }] }
+        { max: 1, inc: 0.10, minTier: 2, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: upgradeRod(m), consume: true }, { item: upgradeSheet(m), consume: true }, { item: 'create:sand_paper', consume: false }] },
+        { max: 2, inc: 0.08, minTier: 3, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: upgradeRod(m), consume: true }, { item: upgradeSheet(m), consume: true }, { item: 'kubejs:fine_whetstone', consume: false }] }
     ]
 
     const KNOCKBACK_RECIPES = [
-        { max: 1, inc: 0.06, ing: (m) => [{ item: block(m), consume: true }, { item: rod(m), consume: true }] },
-        { max: 2, inc: 0.04, minTier: 2, ing: (m) => [{ item: block(m), consume: true }, { item: rod(m), consume: true }, { item: 'kubejs:small_hammer', consume: false }, { item: 'create:sand_paper', consume: false }] }
+        { max: 1, inc: 0.06, ing: (m) => [{ item: upgradeBlock(m), consume: true }, { item: upgradeRod(m), consume: true }] },
+        { max: 2, inc: 0.04, minTier: 2, ing: (m) => [{ item: upgradeBlock(m), consume: true }, { item: upgradeRod(m), consume: true }, { item: 'kubejs:small_hammer', consume: false }, { item: 'create:sand_paper', consume: false }] }
     ]
 
     const SPECIAL_PROTECTION_RECIPES = [
@@ -95,15 +95,15 @@ ServerEvents.recipes(event => {
     ]
 
     const UNBREAKING_RECIPES = [
-        { max: 3, inc: 0.02, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: ingot(m, false), consume: true }] }
+        { max: 3, inc: 0.02, ing: (m) => [{ item: 'kubejs:small_hammer', consume: false }, { item: upgradeIngot(m, false), consume: true }] }
     ]
 
     const SMITE_RECIPES = [
-        { max: 1, inc: 0.03, ing: [{ item: 'kubejs:silver_sheet', consume: true, count: 2 }, { item: 'kubejs:silver_rod', consume: true }, { item: 'kubejs:small_hammer', consume: false }] }
+        { max: 1, inc: 0.03, ing: [{ item: sheet('silver'), consume: true, count: 2 }, { item: rod('silver'), consume: true }, { item: 'kubejs:small_hammer', consume: false }] }
     ]
 
     const FIRE_ASPECT_RECIPES = [
-        { max: 1, inc: 0.03, ing: [{ item: 'kubejs:lithium_powder', consume: true, count: 2 }, { item: 'kubejs:sticky_resin', consume: true }, { item: 'kubejs:small_hammer', consume: false }] }
+        { max: 1, inc: 0.03, ing: [{ item: powder('lithium'), consume: true, count: 2 }, { item: 'kubejs:sticky_resin', consume: true }, { item: 'kubejs:small_hammer', consume: false }] }
     ]
 
     const DEPTH_STRIDER_RECIPES = [
@@ -198,7 +198,7 @@ ServerEvents.recipes(event => {
         let d = MAT[entry.mat]
         event.recipes.cwi.equipment_upgrade(entry.item, [
             { item: 'kubejs:small_hammer', consume: false },
-            { item: ingot(entry.mat, false), consume: true }
+            { item: upgradeIngot(entry.mat, false), consume: true }
         ], 'minecraft:unbreaking', Math.min(3, d.tier), d.multiplier * 0.02)
     })
 
@@ -213,12 +213,12 @@ ServerEvents.recipes(event => {
         ARMOR.forEach(part => {
             let armorId = getArmorId(mat, part)
             if (mat !== 'leather') {
-                let w = wire(mat)
+                let w = upgradeWire(mat)
                 if (!w) return
                 let ing = [
                     { item: 'kubejs:small_hammer', consume: false },
-                    { item: rod(mat), consume: true, count: 2 },
-                    { item: sheet(mat, false), consume: true, count: 2 },
+                    { item: upgradeRod(mat), consume: true, count: 2 },
+                    { item: upgradeSheet(mat, false), consume: true, count: 2 },
                     { item: w, consume: true }
                 ]
                 event.recipes.cwi.equipment_upgrade(armorId, ing, 'minecraft:protection', maxProt, d.multiplier * 0.10)
@@ -226,15 +226,15 @@ ServerEvents.recipes(event => {
                 LEATHER_STRINGS.forEach(str => {
                     let ingNat = [
                         { item: 'kubejs:small_hammer', consume: false },
-                        { item: rod(mat), consume: true, count: 2 },
-                        { item: sheet(mat, false), consume: true, count: 2 },
+                        { item: upgradeRod(mat), consume: true, count: 2 },
+                        { item: upgradeSheet(mat, false), consume: true, count: 2 },
                         { item: str, consume: true }
                     ]
                     event.recipes.cwi.equipment_upgrade(armorId, ingNat, 'minecraft:protection', maxProt, d.multiplier * 0.10)
                     let ingSyn = [
                         { item: 'kubejs:small_hammer', consume: false },
-                        { item: rod(mat), consume: true, count: 2 },
-                        { item: sheet(mat, true), consume: true, count: 2 },
+                        { item: upgradeRod(mat), consume: true, count: 2 },
+                        { item: upgradeSheet(mat, true), consume: true, count: 2 },
                         { item: str, consume: true }
                     ]
                     event.recipes.cwi.equipment_upgrade(armorId, ingSyn, 'minecraft:protection', maxProt, d.multiplier * 0.10)

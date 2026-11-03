@@ -6,7 +6,7 @@ ServerEvents.recipes(event => {
         'kubejs:quality_tool_handle',
         [
             '2x farmersdelight:canvas',
-            'createaddition:iron_wire',
+            wire('iron'),
             'minecraft:stick'
         ]
     ).id('cwi:crafting_table/quality_tool_handle_manual_only')
@@ -60,7 +60,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
+            A: sheet('industrial_iron'),
             B: '#cwi:rubbers',
             C: 'create:shaft'
         }
@@ -84,8 +84,8 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'create:brass_nugget',
-            B: 'create:brass_sheet'
+            A: nugget('brass'),
+            B: sheet('brass')
         }
     )
 
@@ -97,8 +97,8 @@ ServerEvents.recipes(event => {
             'A  '
         ],
         {
-            A: 'create:brass_nugget',
-            B: 'create:brass_sheet'
+            A: nugget('brass'),
+            B: sheet('brass')
         }
     )
 
@@ -110,7 +110,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'kubejs:integrated_electron_tube',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: 'kubejs:precise_machine',
             D: 'create:brass_funnel'
         }
@@ -124,7 +124,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: '#cwi:rubbers',
-            B: 'create:andesite_alloy'
+            B: ingot('andesite_alloy')
         }
     )
 
@@ -151,7 +151,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create_connected:control_chip',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: '#cwi:rubbers'
         }
     )
@@ -165,7 +165,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create_connected:control_chip',
-            B: 'create:brass_sheet',
+            B: sheet('brass'),
             C: '#cwi:rubbers',
             D: 'create:electron_tube'
         }
@@ -193,7 +193,7 @@ ServerEvents.recipes(event => {
             'C'
         ],
         {
-            A: 'create:brass_sheet',
+            A: sheet('brass'),
             B: 'create:chute',
             C: 'create_connected:control_chip'
         }
@@ -220,7 +220,7 @@ ServerEvents.recipes(event => {
             'ACA'
         ],
         {
-            A: 'kubejs:iron_spring',
+            A: spring('iron'),
             B: 'kubejs:andesite_bearing',
             C: 'kubejs:andesite_machine'
         }
@@ -259,9 +259,9 @@ ServerEvents.recipes(event => {
             'CAC'
         ],
         {
-            A: 'create:andesite_alloy',
+            A: ingot('andesite_alloy'),
             B: 'create:fluid_tank',
-            C: 'create:iron_sheet'
+            C: sheet('iron')
         }
     )
 
@@ -273,7 +273,7 @@ ServerEvents.recipes(event => {
             'A'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'create:fluid_tank'
         }
     )
@@ -286,7 +286,7 @@ ServerEvents.recipes(event => {
             'A'
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
+            A: sheet('industrial_iron'),
             B: 'create:fluid_tank'
         }
     )
@@ -299,7 +299,7 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'kubejs:bronze_sheet',
+            A: sheet('bronze'),
             B: 'create:gearshift'
         }
     )
@@ -312,7 +312,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:polished_rose_quartz',
-            B: 'create:brass_sheet'
+            B: sheet('brass')
         }
     )
 
@@ -325,11 +325,11 @@ ServerEvents.recipes(event => {
                 'AEA'
             ],
             {
-                A: 'create:brass_sheet',
+                A: sheet('brass'),
                 B: 'create_connected:control_chip',
                 C: 'kubejs:integrated_electron_tube',
                 D: 'create:precision_mechanism',
-                E: 'create:brass_ingot'
+                E: ingot('brass')
             }
         )
     }
@@ -341,7 +341,7 @@ ServerEvents.recipes(event => {
             'A A'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet'
+            A: sheet('andesite_alloy')
         }
     )
 
@@ -352,7 +352,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:andesite_alloy',
+            A: ingot('andesite_alloy'),
             B: 'createmetallurgy:refractory_mortar'
         }
     )
@@ -377,9 +377,9 @@ ServerEvents.recipes(event => {
             'AEA'
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
+            A: sheet('industrial_iron'),
             B: 'create:fluid_pipe',
-            C: 'kubejs:industrial_iron_ingot',
+            C: ingot('industrial_iron'),
             D: 'create:crushing_wheel',
             E: 'kubejs:industrial_casing'
         }
@@ -392,8 +392,8 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
-            B: 'kubejs:industrial_iron_ingot'
+            A: sheet('industrial_iron'),
+            B: ingot('industrial_iron')
         }
     )
 
@@ -411,7 +411,7 @@ ServerEvents.recipes(event => {
 // Compacting
 
     event.recipes.create.compacting('kubejs:clay_disk', 'minecraft:clay_ball')
-    event.recipes.create.compacting('kubejs:heated_iron_ingot', 'minecraft:iron_ingot').superheated()
+    event.recipes.create.compacting('kubejs:heated_iron_ingot', ingot('iron')).superheated()
 
 // Mechanical Crafting
 
@@ -423,13 +423,13 @@ ServerEvents.recipes(event => {
             'GEG'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'minecraft:clock',
-            C: 'create:brass_sheet',
+            C: sheet('brass'),
             D: 'minecraft:glass_pane',
             E: 'kubejs:precise_machine',
             F: 'create_connected:control_chip',
-            G: 'kubejs:industrial_iron_spring'
+            G: spring('industrial_iron')
         }
     )
 
@@ -443,7 +443,7 @@ ServerEvents.recipes(event => {
         {
             A: 'create:whisk',
             B: '#cwi:rubbers',
-            C: 'create:copper_sheet',
+            C: sheet('copper'),
             D: 'kubejs:precise_machine',
             E: 'create:copper_casing'
         }
@@ -462,7 +462,7 @@ ServerEvents.recipes(event => {
                 B: 'naturescompass:naturescompass',
                 C: 'create:brass_casing',
                 D: 'kubejs:precise_machine',
-                E: 'create:brass_sheet'
+                E: sheet('brass')
             }
         )
     }
@@ -483,12 +483,12 @@ ServerEvents.recipes(event => {
             'DECBD',
             '  AF '
         ], {
-            A: 'kubejs:industrial_iron_spring',
+            A: spring('industrial_iron'),
             B: 'kubejs:industrial_casing',
             C: 'kubejs:precise_machine',
-            D: 'create:brass_sheet',
+            D: sheet('brass'),
             E: 'kubejs:industrial_iron_blade',
-            F: 'kubejs:industrial_iron_sheet',
+            F: sheet('industrial_iron'),
             G: 'create_connected:control_chip'
         }
     )
@@ -512,7 +512,7 @@ ServerEvents.recipes(event => {
         ], {
             A: 'kubejs:handle',
             B: 'create_sa:copper_magnet',
-            C: 'minecraft:copper_block',
+            C: block('copper'),
             D: 'create:copper_casing',
             E: 'kubejs:precise_machine'
         }
@@ -526,7 +526,7 @@ ServerEvents.recipes(event => {
             ' E '
         ], {
             A: 'kubejs:handle',
-            B: 'createaddition:zinc_sheet',
+            B: sheet('zinc'),
             C: 'create:precision_mechanism',
             D: 'create:minecart_coupling',
             E: 'create:whisk'
@@ -542,7 +542,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'kubejs:steam_apparatus',
-            B: 'kubejs:bronze_ingot',
+            B: ingot('bronze'),
             C: 'create_connected:control_chip',
             D: 'create:encased_fan',
             E: 'createdieselgenerators:engine_piston',
@@ -559,9 +559,9 @@ ServerEvents.recipes(event => {
             'GAFAG'
         ],
         {
-            A: 'kubejs:bronze_ingot',
+            A: ingot('bronze'),
             B: 'create:flywheel',
-            C: 'kubejs:industrial_iron_ingot',
+            C: ingot('industrial_iron'),
             D: 'kubejs:steam_apparatus',
             E: 'kubejs:precise_machine',
             F: 'kubejs:andesite_machine',
@@ -577,11 +577,11 @@ ServerEvents.recipes(event => {
             'DED'
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
+            A: sheet('industrial_iron'),
             B: 'createdieselgenerators:engine_piston',
             C: 'kubejs:steam_apparatus',
-            D: 'kubejs:industrial_iron_ingot',
-            E: 'minecraft:copper_block'
+            D: ingot('industrial_iron'),
+            E: block('copper')
         }
     )
 
@@ -594,7 +594,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create:sturdy_sheet',
-            B: 'kubejs:industrial_iron_ingot',
+            B: ingot('industrial_iron'),
             C: '#cwi:glass1'
         }
     )
@@ -607,12 +607,12 @@ ServerEvents.recipes(event => {
             'FEF'
         ],
         {
-            A: 'kubejs:industrial_iron_ingot',
+            A: ingot('industrial_iron'),
             B: 'kubejs:industrial_iron_blade',
             C: 'vintageimprovements:spring_coiling_machine_wheel',
             D: 'kubejs:precise_machine',
             E: 'kubejs:industrial_casing',
-            F: 'create:brass_sheet',
+            F: sheet('brass'),
             G: 'create_connected:control_chip'
         }
     )
@@ -625,9 +625,9 @@ ServerEvents.recipes(event => {
             'DB '
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
-            B: 'createaddition:brass_rod',
-            C: 'kubejs:industrial_iron_ingot',
+            A: sheet('industrial_iron'),
+            B: rod('brass'),
+            C: ingot('industrial_iron'),
             D: 'create_connected:control_chip'
         }
     )
@@ -641,7 +641,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'create_connected:control_chip',
-            B: 'create:copper_sheet',
+            B: sheet('copper'),
             C: '#cwi:rubbers',
             D: 'create:fluid_pipe'
         }
@@ -658,7 +658,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'tfmg:copper_frame',
-            B: 'kubejs:industrial_iron_ingot',
+            B: ingot('industrial_iron'),
             C: 'create:sturdy_sheet',
             D: 'create:fluid_tank',
             E: 'create:hose_pulley'
@@ -676,7 +676,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'kubejs:tempered_glass',
-            B: 'kubejs:industrial_iron_ingot',
+            B: ingot('industrial_iron'),
             C: '#cwi:rubbers',
             D: 'cwi:lava_extractor_pump_blade'
         }
@@ -692,8 +692,8 @@ ServerEvents.recipes(event => {
             ' BAB ',
         ],
         {
-            A: 'kubejs:industrial_iron_sheet',
-            B: 'kubejs:industrial_iron_ingot',
+            A: sheet('industrial_iron'),
+            B: ingot('industrial_iron'),
             C: '#cwi:rubbers',
             D: 'create:sturdy_sheet',
             E: 'create:shaft'
@@ -704,9 +704,9 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         '3x create:track',
-        'kubejs:industrial_iron_sheet',
+        sheet('industrial_iron'),
         [
-            event.recipes.create.deploying('create:incomplete_track', ['create:incomplete_track', 'kubejs:bronze_rod']),
+            event.recipes.create.deploying('create:incomplete_track', ['create:incomplete_track', rod('bronze')]),
             event.recipes.create.pressing('create:incomplete_track', 'create:incomplete_track'),
             event.recipes.create.pressing('create:incomplete_track', 'create:incomplete_track')
         ]
@@ -719,7 +719,7 @@ ServerEvents.recipes(event => {
         '3x create:track',
         'create:sturdy_sheet',
         [
-            event.recipes.create.deploying('create:incomplete_track', ['create:incomplete_track', 'kubejs:bronze_rod']),
+            event.recipes.create.deploying('create:incomplete_track', ['create:incomplete_track', rod('bronze')]),
             event.recipes.create.pressing('create:incomplete_track', 'create:incomplete_track'),
             event.recipes.create.pressing('create:incomplete_track', 'create:incomplete_track')
         ]
@@ -753,7 +753,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         'create_connected:control_chip',
-        'create:brass_sheet',
+        sheet('brass'),
         [
             event.recipes.create.cutting('kubejs:incomplete_control_chip', 'kubejs:incomplete_control_chip'),
             event.recipes.create.deploying('kubejs:incomplete_control_chip', ['kubejs:incomplete_control_chip', 'create:electron_tube']),
@@ -767,14 +767,14 @@ ServerEvents.recipes(event => {
     event.recipes.create.sequenced_assembly(
         [
             Item('create:precision_mechanism').withWeight(0.9),
-            Item('create:brass_ingot').withWeight(0.05),
-            Item('kubejs:brass_powder').withWeight(0.02),
-            Item('create:brass_nugget').withWeight(0.03)
+            Item(ingot('brass')).withWeight(0.05),
+            Item(powder('brass')).withWeight(0.02),
+            Item(nugget('brass')).withWeight(0.03)
         ],
-        'create:brass_sheet',
+        sheet('brass'),
         [
-            event.recipes.create.deploying('create:incomplete_precision_mechanism', ['create:incomplete_precision_mechanism', 'kubejs:brass_wire']),
-            event.recipes.create.deploying('create:incomplete_precision_mechanism', ['create:incomplete_precision_mechanism', 'create:brass_nugget']),
+            event.recipes.create.deploying('create:incomplete_precision_mechanism', ['create:incomplete_precision_mechanism', wire('brass')]),
+            event.recipes.create.deploying('create:incomplete_precision_mechanism', ['create:incomplete_precision_mechanism', nugget('brass')]),
             event.recipes.create.deploying('create:incomplete_precision_mechanism', ['create:incomplete_precision_mechanism', 'tfmg:screwdriver'])
         ]
     )
@@ -784,14 +784,14 @@ ServerEvents.recipes(event => {
     event.recipes.create.sequenced_assembly(
         [
             Item('kubejs:steam_apparatus').withWeight(0.9),
-            Item('kubejs:bronze_ingot').withWeight(0.05),
-            Item('kubejs:bronze_powder').withWeight(0.02),
-            Item('kubejs:bronze_nugget').withWeight(0.03)
+            Item(ingot('bronze')).withWeight(0.05),
+            Item(powder('bronze')).withWeight(0.02),
+            Item(nugget('bronze')).withWeight(0.03)
         ],
-        'kubejs:bronze_sheet',
+        sheet('bronze'),
         [
-            event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', 'kubejs:bronze_wire']),
-            event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', 'kubejs:bronze_rod']),
+            event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', wire('bronze')]),
+            event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', rod('bronze')]),
             event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', 'createdieselgenerators:engine_piston']),
             event.recipes.create.deploying('kubejs:incomplete_steam_apparatus', ['kubejs:incomplete_steam_apparatus', 'tfmg:screwdriver'])
         ]
@@ -813,7 +813,7 @@ ServerEvents.recipes(event => {
     .loops(1)
 
     event.recipes.create.sequenced_assembly(
-        'kubejs:industrial_iron_ingot',
+        ingot('industrial_iron'),
         'kubejs:heated_iron_ingot',
         [
             event.recipes.create.pressing('kubejs:incomplete_industrial_iron_ingot', 'kubejs:incomplete_industrial_iron_ingot'),
@@ -853,7 +853,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.sequenced_assembly(
         'kubejs:integrated_electron_tube',
-        'create:brass_sheet',
+        sheet('brass'),
         [
             event.recipes.create.deploying('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', 'create:electron_tube']),
             event.recipes.create.deploying('kubejs:incomplete_integrated_electron_tube', ['kubejs:incomplete_integrated_electron_tube', 'create:electron_tube']),
@@ -881,7 +881,7 @@ ServerEvents.recipes(event => {
         'createaddition:straw',
         'tfmg:brass_pipe',
         [
-            event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'create:brass_sheet']),
+            event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', sheet('brass')]),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'create_connected:control_chip']),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'create:precision_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', ['kubejs:incomplete_fluid_combustion_module', 'tfmg:screwdriver']),

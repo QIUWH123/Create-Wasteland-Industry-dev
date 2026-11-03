@@ -38,15 +38,15 @@ ServerEvents.recipes(event => {
 // PowderCrushingPairs
 
     const orePowders = [
-        ['minecraft:iron_ingot', 'kubejs:raw_iron_powder'],
-        ['minecraft:gold_ingot', 'kubejs:raw_gold_powder'],
-        ['minecraft:copper_ingot', 'kubejs:raw_copper_powder'],
-        ['tfmg:lithium_ingot', 'kubejs:raw_lithium_powder'],
-        ['tfmg:lead_ingot', 'kubejs:raw_lead_powder'],
-        ['tfmg:nickel_ingot', 'kubejs:raw_nickel_powder'],
-        ['create:zinc_ingot', 'kubejs:raw_zinc_powder'],
-        ['kubejs:tin_ingot', 'kubejs:raw_tin_powder'],
-        ['kubejs:silver_ingot', 'kubejs:raw_silver_powder']
+        [ingot('iron'), 'kubejs:raw_iron_powder'],
+        [ingot('gold'), 'kubejs:raw_gold_powder'],
+        [ingot('copper'), 'kubejs:raw_copper_powder'],
+        [ingot('lithium'), 'kubejs:raw_lithium_powder'],
+        [ingot('lead'), 'kubejs:raw_lead_powder'],
+        [ingot('nickel'), 'kubejs:raw_nickel_powder'],
+        [ingot('zinc'), 'kubejs:raw_zinc_powder'],
+        [ingot('tin'), 'kubejs:raw_tin_powder'],
+        [ingot('silver'), 'kubejs:raw_silver_powder']
     ]
 
     orePowders.forEach(([outputItem, inputItem]) => {

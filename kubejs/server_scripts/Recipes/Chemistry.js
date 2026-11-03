@@ -16,7 +16,7 @@ ServerEvents.recipes(event => {
 // Formal Composition Equation Only, Not Proof Of Selective Pyrite Formation
     event.recipes.create.mixing('kubejs:pyrite_powder', [
         '2x kubejs:sulfur_powder',
-        'kubejs:iron_powder'
+        powder('iron')
     ]).heated()
 
 // Caustic-soda Recovery: NaOH(aq) -> NaOH(s)
@@ -70,7 +70,7 @@ ServerEvents.recipes(event => {
 // Ferric-chloride Synthesis: 2 Fe + 3 Cl2 -> 2 FeCl3
     event.recipes.create.mixing('125x kubejs:ferric_chloride', [
         '375x kubejs:chlorine',
-        'kubejs:iron_powder'
+        powder('iron')
     ])
 
 // Nitrate-solution Preparation: Solid Nitrate Salt -> Dissolved Nitrate Salt
@@ -83,28 +83,28 @@ ServerEvents.recipes(event => {
 // Chlorine-copper Catalyst Preparation: Cu + Cl2 -> CuCl2
 // Reference If The Catalyst Represents Copper(II) Chloride
     event.recipes.create.mixing('kubejs:chlorine_copper_catalyst', [
-        'kubejs:copper_powder',
+        powder('copper'),
         '250x kubejs:chlorine'
     ]).heated()
 
 // Nickel Catalyst Preparation: Nickel Powder + Alumina -> Supported Nickel Catalyst
 // Supported Ni/Al2O3 Assembly, Not A New Molecular Compound
     event.recipes.create.mixing('kubejs:nickel_catalyst', [
-        'kubejs:nickel_powder',
+        powder('nickel'),
         'kubejs:alumina_powder'
     ]).heated()
 
 // Cobalt Catalyst Preparation: Cobalt Powder + Alumina -> Supported Cobalt Catalyst
 // Supported Co/Al2O3 Assembly, Activation Is Unspecified
     event.recipes.create.mixing('kubejs:cobalt_catalyst', [
-        'kubejs:cobalt_powder',
+        powder('cobalt'),
         'kubejs:alumina_powder'
     ]).heated()
 
 // Iron Catalyst Preparation: Iron Powder + Alumina + Potassium Powder -> Promoted Iron Catalyst
 // Supported Iron With Potassium Promoter, Active Phases Are Unspecified
     event.recipes.create.mixing('kubejs:iron_catalyst', [
-        'kubejs:iron_powder',
+        powder('iron'),
         'kubejs:alumina_powder',
         'kubejs:potassium_powder'
     ]).heated()
@@ -112,15 +112,15 @@ ServerEvents.recipes(event => {
 // Platinum Catalyst Preparation: Platinum Powder + Alumina -> Supported Platinum Catalyst
 // Supported Pt/Al2O3 Assembly, Not A New Molecular Compound
     event.recipes.create.mixing('kubejs:platinum_catalyst', [
-        'kubejs:platinum_powder',
+        powder('platinum'),
         'kubejs:alumina_powder'
     ]).heated()
 
 // Sulfur-copper Catalyst Preparation: Copper Powder + Zinc Powder + Sulfur Powder -> Sulfur-copper Catalyst
 // Catalyst Composition Is Unspecified, No Unique Molecular Equation
     event.recipes.create.mixing('kubejs:sulfur_copper_catalyst', [
-        'kubejs:copper_powder',
-        'kubejs:zinc_powder',
+        powder('copper'),
+        powder('zinc'),
         'kubejs:sulfur_powder'
     ]).heated()
 
@@ -134,14 +134,14 @@ ServerEvents.recipes(event => {
 // Oxidation Catalyst Preparation: Cobalt Powder + Manganese Powder -> Oxidation Catalyst
 // Catalyst Assembly, Active Oxidation States Are Unspecified
     event.recipes.create.mixing('kubejs:oxidation_catalyst', [
-        'kubejs:cobalt_powder',
+        powder('cobalt'),
         'kubejs:manganese_powder'
     ]).heated()
 
 // Silver Catalyst Preparation: Silver Powder + Alumina -> Supported Silver Catalyst
 // Supported Ag/Al2O3 Assembly, Not A New Molecular Compound
     event.recipes.create.mixing('kubejs:silver_catalyst', [
-        'kubejs:silver_powder',
+        powder('silver'),
         'kubejs:alumina_powder'
     ]).heated()
 
@@ -161,7 +161,7 @@ ServerEvents.recipes(event => {
 
 // Alumina Synthesis: 4 Al + 3 O2 -> 2 Al2O3
     event.recipes.create.mixing('kubejs:alumina_powder', [
-        '2x kubejs:aluminum_powder',
+        powder('aluminum', 2),
         '375x kubejs:oxygen'
     ]).heated()
 
@@ -659,7 +659,7 @@ ServerEvents.recipes(event => {
 
 // Polyethylene Formation: n C2H4 -> [CH2-CH2]n
 // Addition Polymerization, Quantities Represent Repeat Units
-    event.recipes.tfmg.vat_machine_recipe(['100x kubejs:molten_polyethylene'], ['200x kubejs:ethylene'], 80)
+    event.recipes.tfmg.vat_machine_recipe([molten('polyethylene', 100)], ['200x kubejs:ethylene'], 80)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -668,11 +668,11 @@ ServerEvents.recipes(event => {
 // Polyethylene Formation, Zinc Variant: n C2H4 -> [CH2-CH2]n
 // Same Repeat Equation, Returned Zinc Does Not Establish A Suitable Initiator
     event.recipes.tfmg.vat_machine_recipe([
-        '100x kubejs:molten_polyethylene',
-        'kubejs:zinc_powder'
+        molten('polyethylene', 100),
+        powder('zinc')
     ], [
         '200x kubejs:ethylene',
-        'kubejs:zinc_powder'
+        powder('zinc')
     ], 50)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
@@ -681,7 +681,7 @@ ServerEvents.recipes(event => {
 
 // Polypropylene Formation: n C3H6 -> [CH2-CH(CH3)]n
 // Addition Polymerization, Suitable Catalyst Conditions Are Implicit
-    event.recipes.tfmg.vat_machine_recipe(['100x kubejs:molten_polypropylene'], ['200x kubejs:propylene'], 120)
+    event.recipes.tfmg.vat_machine_recipe([molten('polypropylene', 100)], ['200x kubejs:propylene'], 120)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
         .set('machines', ['tfmg:mixing'])
@@ -718,7 +718,7 @@ ServerEvents.recipes(event => {
 // PVC Formation: n C2H3Cl -> [CH2-CHCl]n
 // Addition Polymerization, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg.vat_machine_recipe([
-        '1000x kubejs:molten_polyvinyl_chloride',
+        molten('polyvinyl_chloride', 1000),
         'kubejs:sulfur_copper_catalyst'
     ], [
         '1000x kubejs:vinyl_chloride_monomer',
@@ -732,13 +732,13 @@ ServerEvents.recipes(event => {
 // PVC Formation, Zinc Variant: n C2H3Cl -> [CH2-CHCl]n
 // Same Repeat Equation, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg.vat_machine_recipe([
-        '1000x kubejs:molten_polyvinyl_chloride',
+        molten('polyvinyl_chloride', 1000),
         'kubejs:sulfur_copper_catalyst',
-        'kubejs:zinc_powder'
+        powder('zinc')
     ], [
         '1000x kubejs:vinyl_chloride_monomer',
         'kubejs:sulfur_copper_catalyst',
-        'kubejs:zinc_powder'
+        powder('zinc')
     ], 90)
         .set('min_size', 1)
         .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])

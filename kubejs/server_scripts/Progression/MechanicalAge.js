@@ -132,9 +132,9 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'minecraft:furnace',
-            B: 'create:iron_sheet',
-            C: 'create:andesite_alloy',
-            D: 'kubejs:andesite_alloy_sheet'
+            B: sheet('iron'),
+            C: ingot('andesite_alloy'),
+            D: sheet('andesite_alloy')
         }
     )
 
@@ -180,7 +180,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:iron_sheet'
+            A: sheet('iron')
         }
     )
 
@@ -192,7 +192,7 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'create:filter'
         }
     )
@@ -205,8 +205,8 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'minecraft:iron_ingot',
-            B: 'create:iron_sheet'
+            A: ingot('iron'),
+            B: sheet('iron')
         }
     )
 
@@ -282,7 +282,7 @@ ServerEvents.recipes(event => {
             B: 'kubejs:andesite_bearing',
             C: 'create:andesite_casing',
             D: 'kubejs:andesite_machine',
-            E: 'kubejs:andesite_alloy_sheet'
+            E: sheet('andesite_alloy')
         }
     )
 
@@ -294,9 +294,9 @@ ServerEvents.recipes(event => {
             'CDC'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:shaft',
-            C: 'create:andesite_alloy',
+            C: ingot('andesite_alloy'),
             D: 'create:andesite_casing'
         }
     )
@@ -310,8 +310,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'minecraft:stick',
-            B: 'create:andesite_alloy',
-            C: 'create:andesite_alloy_block'
+            B: ingot('andesite_alloy'),
+            C: block('andesite_alloy')
         }
     )
 
@@ -322,7 +322,7 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:andesite_casing'
         }
     )
@@ -337,7 +337,7 @@ ServerEvents.recipes(event => {
         {
             A: 'create:cogwheel',
             B: '#minecraft:planks',
-            C: 'create:andesite_alloy_block'
+            C: block('andesite_alloy')
         }
     )
 
@@ -349,7 +349,7 @@ ServerEvents.recipes(event => {
             'A'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:fluid_tank'
         }
     )
@@ -361,7 +361,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'minecraft:clock'
         }
     )
@@ -374,9 +374,9 @@ ServerEvents.recipes(event => {
             'A A'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'minecraft:clock',
-            C: 'create:andesite_alloy'
+            C: ingot('andesite_alloy')
         }
     )
 
@@ -387,7 +387,7 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:andesite_alloy'
+            A: ingot('andesite_alloy')
         }
     )
 
@@ -399,8 +399,8 @@ ServerEvents.recipes(event => {
             'C  '
         ],
         {
-            A: 'create:iron_sheet',
-            B: 'createaddition:iron_rod',
+            A: sheet('iron'),
+            B: rod('iron'),
             C: 'minecraft:stick'
         }
     )
@@ -413,8 +413,8 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'create:iron_sheet',
-            B: 'minecraft:iron_ingot'
+            A: sheet('iron'),
+            B: ingot('iron')
         }
     )
 
@@ -426,8 +426,8 @@ ServerEvents.recipes(event => {
             'AAA'
         ],
         {
-            A: 'create:iron_sheet',
-            B: 'minecraft:iron_ingot'
+            A: sheet('iron'),
+            B: ingot('iron')
         }
     )
 
@@ -455,11 +455,11 @@ ServerEvents.recipes(event => {
             'EDE'
         ],
         {
-            A: 'createaddition:zinc_sheet',
+            A: sheet('zinc'),
             B: 'kubejs:andesite_machine',
             C: 'kubejs:andesite_bearing',
             D: 'create:shaft',
-            E: 'kubejs:andesite_alloy_sheet'
+            E: sheet('andesite_alloy')
         }
     )
 
@@ -484,7 +484,7 @@ ServerEvents.recipes(event => {
             ' A '
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:shaft'
         }
     )
@@ -511,7 +511,7 @@ ServerEvents.recipes(event => {
         {
             A: 'kubejs:andesite_machine',
             B: 'minecraft:chain',
-            C: 'create:iron_sheet'
+            C: sheet('iron')
         }
     )
 
@@ -525,7 +525,7 @@ ServerEvents.recipes(event => {
         {
             A: 'kubejs:andesite_machine',
             B: 'farmersdelight:rope',
-            C: 'create:iron_sheet'
+            C: sheet('iron')
         }
     )
 
@@ -539,7 +539,7 @@ ServerEvents.recipes(event => {
         {
             A: 'create:piston_extension_pole',
             B: 'kubejs:andesite_machine',
-            C: 'minecraft:iron_block'
+            C: block('iron')
         }
     )
 
@@ -593,7 +593,7 @@ ServerEvents.recipes(event => {
             'C'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:item_vault',
             C: 'kubejs:andesite_machine'
         }
@@ -607,7 +607,7 @@ ServerEvents.recipes(event => {
             'A'
         ],
         {
-            A: 'create:copper_sheet',
+            A: sheet('copper'),
             B: '#cwi:glass1'
         }
     )
@@ -618,7 +618,7 @@ ServerEvents.recipes(event => {
             'ABA'
         ],
         {
-            A: 'create:copper_sheet',
+            A: sheet('copper'),
             B: '#cwi:glass1'
         }
     )
@@ -631,7 +631,7 @@ ServerEvents.recipes(event => {
             'DCD'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'create:cardboard_block',
             C: 'kubejs:andesite_machine',
             D: 'minecraft:redstone'
@@ -649,8 +649,8 @@ ServerEvents.recipes(event => {
             A: 'create:cogwheel',
             B: 'kubejs:andesite_machine',
             C: 'create:fluid_pipe',
-            D: 'kubejs:andesite_alloy_sheet',
-            E: 'kubejs:andesite_alloy_rod'
+            D: sheet('andesite_alloy'),
+            E: rod('andesite_alloy')
         }
     )
 
@@ -662,10 +662,10 @@ ServerEvents.recipes(event => {
             'DCD'
         ],
         {
-            A: 'create:iron_sheet',
-            B: 'minecraft:iron_ingot',
+            A: sheet('iron'),
+            B: ingot('iron'),
             C: 'create:fluid_tank',
-            D: 'create:copper_sheet',
+            D: sheet('copper'),
             E: '#cwi:rubbers'
         }
     )
@@ -689,7 +689,7 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'minecraft:stone'
         }
     )
@@ -701,7 +701,7 @@ ServerEvents.recipes(event => {
             'B'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'kubejs:andesite_machine'
         }
     )
@@ -752,7 +752,7 @@ ServerEvents.recipes(event => {
         {
             A: 'create:copper_casing',
             B: '#cwi:rubber_blocks',
-            C: 'create:copper_sheet'
+            C: sheet('copper')
         }
     )
 
@@ -775,7 +775,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'createdieselgenerators:chip_wood_block',
-            B: 'create:andesite_alloy'
+            B: ingot('andesite_alloy')
         }
     )
 
@@ -788,7 +788,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'createdieselgenerators:chip_wood_block',
-            B: 'create:andesite_alloy'
+            B: ingot('andesite_alloy')
         }
     )
 
@@ -800,9 +800,9 @@ ServerEvents.recipes(event => {
             'A'
         ],
         {
-            A: 'kubejs:andesite_alloy_sheet',
+            A: sheet('andesite_alloy'),
             B: 'kubejs:net',
-            C: 'kubejs:andesite_alloy_wire'
+            C: wire('andesite_alloy')
         }
     )
 
@@ -814,8 +814,8 @@ ServerEvents.recipes(event => {
         ],
         {
             A: '#cwi:sticky_materials',
-            B: 'create:iron_sheet',
-            C: 'minecraft:iron_nugget'
+            B: sheet('iron'),
+            C: nugget('iron')
         }
     )
 
@@ -827,12 +827,12 @@ ServerEvents.recipes(event => {
             'DED'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: '#cwi:coal_powders',
-            C: 'createaddition:iron_rod',
-            D: 'create:iron_sheet',
+            C: rod('iron'),
+            D: sheet('iron'),
             E: '#cwi:cobbled_stones',
-            F: 'kubejs:andesite_alloy_sheet'
+            F: sheet('andesite_alloy')
         }
     )
 
@@ -844,12 +844,12 @@ ServerEvents.recipes(event => {
             'DED'
         ],
         {
-            A: 'create:iron_sheet',
+            A: sheet('iron'),
             B: 'minecraft:gunpowder',
-            C: 'createaddition:iron_rod',
-            D: 'create:iron_sheet',
+            C: rod('iron'),
+            D: sheet('iron'),
             E: '#cwi:cobbled_stones',
-            F: 'kubejs:andesite_alloy_sheet'
+            F: sheet('andesite_alloy')
         }
     )
 
@@ -860,7 +860,7 @@ ServerEvents.recipes(event => {
             'C'
         ],
         {
-            B: 'create:andesite_alloy',
+            B: ingot('andesite_alloy'),
             C: '#cwi:rubbers'
         }
     )
@@ -872,7 +872,7 @@ ServerEvents.recipes(event => {
             'CC'
         ],
         {
-            B: 'create:andesite_alloy',
+            B: ingot('andesite_alloy'),
             C: '#cwi:rubbers'
         }
     )
@@ -887,17 +887,17 @@ ServerEvents.recipes(event => {
 
 // Smelting And Blasting
 
-    event.smelting('kubejs:andesite_alloy_sheet', 'kubejs:filled_wood_sheet_mold')
-    event.blasting('kubejs:andesite_alloy_sheet', 'kubejs:filled_wood_sheet_mold')
+    event.smelting(sheet('andesite_alloy'), 'kubejs:filled_wood_sheet_mold')
+    event.blasting(sheet('andesite_alloy'), 'kubejs:filled_wood_sheet_mold')
 
-    event.smelting('create:andesite_alloy', 'kubejs:andesite_compound')
-    event.blasting('create:andesite_alloy', 'kubejs:andesite_compound')
+    event.smelting(ingot('andesite_alloy'), 'kubejs:andesite_compound')
+    event.blasting(ingot('andesite_alloy'), 'kubejs:andesite_compound')
 
-    event.smelting('kubejs:silver_ingot', 'kubejs:crushed_raw_silver')
-    event.blasting('kubejs:silver_ingot', 'kubejs:crushed_raw_silver')
+    event.smelting(ingot('silver'), 'kubejs:crushed_raw_silver')
+    event.blasting(ingot('silver'), 'kubejs:crushed_raw_silver')
 
-    event.smelting('kubejs:tin_ingot', 'kubejs:crushed_raw_tin')
-    event.blasting('kubejs:tin_ingot', 'kubejs:crushed_raw_tin')
+    event.smelting(ingot('tin'), 'kubejs:crushed_raw_tin')
+    event.blasting(ingot('tin'), 'kubejs:crushed_raw_tin')
 
     event.smelting('kubejs:terracotta_disk', 'kubejs:clay_disk')
     event.blasting('kubejs:terracotta_disk', 'kubejs:clay_disk')
