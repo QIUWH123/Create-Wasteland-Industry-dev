@@ -264,29 +264,6 @@ ServerEvents.recipes(event => {
 
     // Create New Age
 
-        'create_new_age:compacting/blank_circuit',
-        'create_new_age:crushing/radioactive_thorium',
-        'create_new_age:cutting/copper_wire',
-        'create_new_age:cutting/overcharged_golden_wire',
-        'create_new_age:cutting/overcharged_iron_wire',
-        'create_new_age:deploying/copper_circuit',
-        'create_new_age:energising/experience_bottle',
-        'create_new_age:energising/overcharged_diamond',
-        'create_new_age:energising/overcharged_gold',
-        'create_new_age:energising/overcharged_golden_sheet',
-        'create_new_age:energising/overcharged_iron',
-        'create_new_age:energising/overcharged_iron_sheet',
-        'create_new_age:mechanical_crafting/advanced_motor_extension',
-        'create_new_age:mechanical_crafting/reactor_rod',
-        'create_new_age:mechanical_crafting/reinforced_motor',
-        'create_new_age:mixing/thorium',
-        'create_new_age:pressing/overcharged_golden_sheet',
-        'create_new_age:pressing/overcharged_iron_sheet',
-        'create_new_age:sequenced_assembly/overcharged_diamond_wire',
-        'create_new_age:sequenced_assembly/enchanted_golden_apple',
-        'create_new_age:shaped/electrical_connector',
-        'create_new_age:shaped/electrical_connector_mirrored',
-
     // Create Chunk Loader
 
         'create_power_loader:crafting/empty_andesite_chunk_loader',

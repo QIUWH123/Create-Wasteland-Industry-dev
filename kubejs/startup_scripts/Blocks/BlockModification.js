@@ -32,21 +32,4 @@ BlockEvents.modification(event => {
         })
     })
 
-// Wire Block
-
-    const wireBlock = [
-        'create_new_age:copper_wire_block',
-        'create_new_age:overcharged_iron_wire_block',
-        'create_new_age:overcharged_golden_wire_block',
-        'create_new_age:overcharged_diamond_wire_block'
-    ]
-    wireBlock.forEach(id => {
-        event.modify(id, block => {
-            block.setRequiresTool(true)
-            block.setDestroySpeed(4)
-            block.setExplosionResistance(6)
-            block.setSoundType('metal')
-        })
-    })
-
 })
