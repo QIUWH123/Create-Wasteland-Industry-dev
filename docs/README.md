@@ -55,16 +55,18 @@ for that future port. They do not create quests or establish target gameplay.
 
 ## Retained Evidence
 
-Current API evidence: [KubeJS API inventory](audit/KUBEJS_API_INVENTORY.json)
-records 97 scripts, 31 distinct event-call paths, 51 direct recipe factory
-types, 75 embedded schema resources, supporting JAR fingerprints and a
-documentation coverage map. It is a static source/binary audit, not a live
-registry dump or a claim that guarded branches execute.
+Retained API evidence: [KubeJS API inventory](audit/KUBEJS_API_INVENTORY.json)
+contains the original source/binary audit and its documentation coverage map.
+Cleanup removes retired integrations from its retained projection without
+re-running the full audit. Its source counts, fingerprints and coverage do not
+constitute a complete current snapshot, live registry dump or proof that
+guarded branches execute.
 
-Current tag evidence: [Tag inventory](audit/TAG_INVENTORY.json) contains
-2,396 resolved server tags across 23 registries, exact memberships, inspected
-consumer notes and current input fingerprints. Its scope is explained in the
-[Tag Reference](TAG_REFERENCE.md).
+Retained tag evidence: [Tag inventory](audit/TAG_INVENTORY.json) contains
+the prior resolved server-tag audit, exact memberships, consumer notes and
+input fingerprints. Later cleanup may omit retired entries from this retained
+projection; its totals and fingerprints do not certify the current tree. Its
+scope is explained in the [Tag Reference](TAG_REFERENCE.md).
 
 The seven historical JSON files below retain original observations under their
 source-version scope. Hashes identify the original source snapshots; they do

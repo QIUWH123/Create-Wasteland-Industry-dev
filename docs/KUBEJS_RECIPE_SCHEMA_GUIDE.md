@@ -19,7 +19,7 @@ The current API descriptions were checked against these installed files:
 - `mods/rhino-2101.2.7-build.85.jar`
 - `mods/ProbeJS-8.0.3.jar`
 - Installed CWI Core, Vintage Improvements, Create Addition, Create Diesel
-  Generators, TFMG, Ratatouille, Lychee, Petrochem, Rubberworks and NeoEcoAE
+  Generators, TFMG, Ratatouille, Petrochem, Rubberworks and NeoEcoAE
   integrations catalogued in [Recipe API](KUBEJS_RECIPE_API.md)
 - Current `kubejs/server_scripts/Recipes/BasicRecipe.js` and its consumers
 
@@ -180,8 +180,8 @@ are not universal defaults for every serializer.
 The installed integration takes precedence over a copied historical example.
 Core's addon compatibility layer registers a fallback only when the target
 mod is loaded and that type's schema is unknown or missing. It supplies Create
-Addition, Create Diesel Generators, TFMG and Ratatouille processing schemas,
-plus native Lychee action/predicate components and four Lychee schemas.
+Addition, Create Diesel Generators, TFMG and Ratatouille processing schemas.
+It also augments Create item application with manual interaction data.
 Core also patches selected existing schemas: empty outputs for certain Vintage
 recipes, optional smithing templates, empty entity-melting inputs, and ID-or-tag
 Petrochem biome references. See [the exact catalogue](KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas)

@@ -4,6 +4,12 @@ This reference documents the script-facing API of the installed CWI Core for Min
 
 The reference was checked against `mods/cwi-0.1.0-dev+1.21.1.jar` on 30 October 2026. SHA-256: `aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825`. Its 182 Core class files matched the available compiled development classes byte for byte, allowing source inspection to supplement installed bytecode and resources. These checks establish the installed API; examples have not been exercised in a new Minecraft launch.
 
+The extended manual item-application contract was refreshed on 2 November
+against `mods/cwi-0.1.0-dev+1.21.1.build.20261102144815.jar` (SHA-256
+`34691d8aa0bf46af51ed61202954e125a94f958e2b044e510c8ed3532b22a38b`).
+The installed binary provides the Create application extension documented
+below. This scoped refresh does not revalidate every older integration entry.
+
 ## Contents
 
 - [Ownership and script placement](#ownership-and-script-placement)
@@ -18,6 +24,7 @@ The reference was checked against `mods/cwi-0.1.0-dev+1.21.1.jar` on 30 October 
 - [Material-based equipment upgrade event](#material-based-equipment-upgrade-event)
 - [Fan processing recipes](#fan-processing-recipes)
 - [Native blocks, sounds and tag readers](#native-blocks-sounds-and-tag-readers)
+- [Extended manual item application](#extended-manual-item-application)
 - [Addon compatibility supplied by Core](#addon-compatibility-supplied-by-core)
 - [Assets and migration boundaries](#assets-and-migration-boundaries)
 - [Evidence and update procedure](#evidence-and-update-procedure)
@@ -660,6 +667,43 @@ Only furnace, mixer and incubator machine recipe serializers are registered. The
 
 Tag membership does not grant a recipe or guarantee a complete machine structure. Core's shipped tag resources include optional legacy/third-party IDs so absent integrations do not force registration. The active pack may add or remove members later; inspect [the server tag scripts](../kubejs/server_scripts/Tags/) for final assignments.
 
+## Extended Manual Item Application
+
+Core augments `create:item_application`; it does not introduce a separate
+serializer for these recipes. The native constructor remains
+`event.recipes.create.item_application(results, [blockIngredient, heldIngredient])`.
+A no-argument constructor supports `.blockInput(...)` with `.heldItem(...)` or
+`.emptyHand()`. See [the full builder/action reference](KUBEJS_RECIPE_API.md#extended-item-application)
+and [the pack script](../kubejs/server_scripts/Recipes/ItemApplication.js).
+
+The extension writes synchronized `cwi_interaction` metadata. Recipes with
+this metadata are manual only and excluded from Deployer automation. Ordinary
+applications without it retain Create's native behavior. Selection uses highest
+`.priority(...)`, then recipe ID; one accepted click executes one recipe.
+Conditions and costs cannot be bypassed through the other hand or vanilla
+fallback while the selected recipe is cooling down or lacks sufficient items.
+
+Core supports block/state matching, empty hands, sneaking, keep/remove block
+modes, item damage or consumption, player damage, cooldowns, supplemental chance
+drops and ordered conditional actions. Item damage/consumption are mutually
+exclusive, and empty hands cannot pay an item cost. Without an explicit cost,
+`.keepHeldItem()` retains the item; otherwise a tool takes one durability or an
+ordinary item is consumed. Native crafting remainders are returned; creative
+players bypass item and player-damage costs.
+
+Each chance drop rolls its complete stack once. An `if` action groups one
+chance roll across all its `then` actions. `set_block` copies compatible
+properties by default; `copy_properties: false` resets them. Related block
+changes and drops must share a conditional group when they shared one roll
+before migration. Commands, arbitrary callbacks and environmental triggers are
+outside this action contract.
+
+The pack has 27 extended manual definitions: 24 progression/resource
+interactions and three examples. Their recipe IDs use descriptive
+`cwi:item_application/<name>` paths. The application extension handles player
+block interactions; it does not provide dropped-item, burning or dripstone
+triggers.
+
 ## Addon Compatibility Supplied By Core
 
 Core supplies conditional schema fallbacks or corrections when the corresponding addon is installed. A known dedicated schema is preserved rather than overwritten. These are addon recipe factories under their own namespaces, not additional `cwi:` serializers.
@@ -670,7 +714,7 @@ Core supplies conditional schema fallbacks or corrections when the corresponding
 | Create Diesel Generators | `hammering`, `wire_cutting`, `distillation`, `basin_fermenting`, `bulk_fermenting` |
 | TFMG | `coking`, `distillation`, `vat_machine_recipe` |
 | Ratatouille | `threshing`, `demolding` |
-| Lychee | Native codec-backed `item_inside`, `item_burning`, `block_interacting`, `dripstone_dripping`; empty-hand `{}` remains representable |
+| Create item application | Extended manual builder/actions under `create:item_application`; see [manual application](#extended-manual-item-application) |
 | Vintage Improvements | Schema corrections for `pressurizing`, `leaves_vibrating`, `auto_upgrade`, `auto_smithing` |
 | Create Metallurgy | Empty-input support for `entity_melting`; native foundry input-capacity extension |
 | Petrochem | Pumpjack biome selector accepts a biome ID or tag |
@@ -730,7 +774,8 @@ The installed JAR is the implementation authority. Relevant entries inside it ar
 | IO wrappers | `CwiMachineRecipeComponents.class`, `CwiHammerRecipeComponents.class`, `CwiUpgradeIngredientComponent.class`, `CwiProcessingOutputComponent.class` |
 | Native machine validity | `net/quiwh/cwi/machine/recipe/MachineRecipe.class`, `MachineRecipeValidation.class` and machine block entities |
 | Native upgrade semantics | `net/quiwh/cwi/equipment/EquipmentUpgradeRecipe.class`, `UpgradeIngredient.class`, `UpgradeEnchantmentOrder.class` |
-| Addon schema compatibility | `net/quiwh/cwi/compat/CwiAddonRecipeSchemas.class`, `CwiLycheeRecipeSchemas.class` |
+| Addon schema compatibility | `net/quiwh/cwi/compat/CwiAddonRecipeSchemas.class` |
+| Extended item application | `CwiApplicationRecipeSchemas`, `interaction/application/ApplicationOptions`, `ManualApplications`, application mixins |
 | Native data readers | `data/cwi/tags/`, `data/create/tags/`, corresponding block entities and fan types |
 
 After a Core update, compare its fingerprint, schema JSON, public plugin/builder/event methods and active script call sites. Then update this reference and inspect a fresh target-instance launch/reload for registry, recipe, interop and JEI errors. Static inspection and syntax checks alone cannot establish in-game recipe execution or rendering correctness. Documentation work does not authorize modifying or rebuilding Core.

@@ -181,7 +181,7 @@ The spring conversion cycle was corrected on 7 October 2026: Metallurgy.js:51 (1
 | Glass/paper | Glass, GlassFix, Paper | The nitrate-bath recovery and returned additives are accepted gameplay abstractions. Paper's refining, wet-web forming, pressing and drying have plausible roles; fermentation-based initial pulping is a simplified biological process rather than a fully specified industrial method. |
 | Biology/cultures | Entire MicrobesRecipe, MicrobesCulture, Incubator and culture registration | Ethanol treatment is retained as a gameplay disinfection abstraction. Engineered microbial abilities require lore/design interpretation. |
 | Machines/components | MechanicalAge, PrecisionAge, IndustrialAge, ElectricAge, native industrial construction | No blanket problem with gears. The bearing's alternate shaft recipe now avoids an unnecessary cogwheel dependency; passive-vat and chain-drive component meanings remain design abstractions. |
-| Other conversions | Geology, Stones, Lychee, HammerRecipe, recycle/compost, foods, tools/upgrades, mod integration scripts and relevant interactions | The resin reversal was removed; most remaining conversions are assembly, recycling or explicit gameplay/fantasy abstractions. |
+| Other conversions | Geology, Stones, ItemApplication, HammerRecipe, recycle/compost, foods, tools/upgrades, mod integration scripts and relevant interactions | The resin reversal was removed; most remaining conversions are assembly, recycling or explicit gameplay/fantasy abstractions. |
 
 ## Proposed early soda and carbonate supply
 

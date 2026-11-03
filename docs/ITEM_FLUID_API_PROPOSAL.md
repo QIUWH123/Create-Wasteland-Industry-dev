@@ -238,8 +238,8 @@ reject it or retain the native representation. Check the effective list/grid
 and machine limits before allocating or expanding repeated entries. A valid
 32-bit count must not trigger billions of allocations.
 
-Molds, tool damage, held-item conditions, equipment transmutation and Lychee
-actions retain their own recipe fields and APIs. They are not all variants of
+Molds, tool damage, held-item conditions, equipment transmutation and manual
+application actions retain their own recipe fields and APIs. They are not all variants of
 chance or consumption count.
 
 ## Core Implementation Boundary
@@ -337,10 +337,9 @@ other Create types, Create Metallurgy, Vintage, Core hammer/fan/upgrades and
 other addon schemas. This is a staged API release, not a promise that the first
 release can migrate every pack recipe.
 
-Lychee is deferred from the first release. Later support must target the
-installed 6.7.2 contract; Core's older private 6.5.3 test dependency cannot
-establish compatibility. Keep contextual conditions, empty-hand inputs and post
-actions native; a generic stack descriptor does not replace those APIs.
+Manual application conditions, empty hands and ordered actions retain their
+own Core recipe fields. A generic stack descriptor does not replace those
+APIs or authorize a new interaction trigger.
 
 `event.custom(...)` still follows its serializer's JSON contract. A descriptor
 is not universal JSON and must not produce an arbitrary `toJSON()` shape. Use

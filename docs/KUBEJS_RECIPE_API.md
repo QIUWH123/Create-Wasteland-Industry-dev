@@ -21,7 +21,7 @@ support for another serializer; a schema does not implement a machine.
 - [Create Metallurgy](#create-metallurgy)
 - [Vintage Improvements](#vintage-improvements)
 - [Core addon compatibility schemas](#core-addon-compatibility-schemas)
-- [Lychee](#lychee)
+- [Extended Item Application](#extended-item-application)
 - [Available installed extensions](#available-installed-extensions)
 - [Coverage and verification](#coverage-and-verification)
 
@@ -124,8 +124,8 @@ repeated entries into raw `{ item, count }` JSON unless the native input
 codec explicitly supports counted ingredients.
 
 Unless stated otherwise, duration is in ticks and fluid amount is in mB.
-Twenty ticks are one second at normal game speed. Lychee action `s` is in
-seconds. A schema accepting many inputs does not prove that a machine has
+Twenty ticks are one second at normal game speed. A schema accepting many
+inputs does not prove that a machine has
 enough physical slots, fluid tanks, output capacity or processing support.
 
 ## Vanilla Crafting And Cooking
@@ -208,7 +208,7 @@ no extra fields. Always-write does not mean a required positional argument.
 | `filling` | Shared processing | Direct builder calls |
 | `splashing` | Shared processing | Builder calls |
 | `deploying` | Item application parent | Builder calls |
-| `item_application` | Item application parent | Builder calls |
+| `item_application` | Item application parent, extended by Core for manual interactions | Builder calls; see [extended item application](#extended-item-application) |
 | `sandpaper_polishing` | Shared processing | Builder calls |
 | `emptying`, `haunting` | Shared processing | Available installed extensions |
 | `basin`, `conversion` | Shared processing | Installed schemas; do not infer a new machine or progression route from their names |
@@ -418,66 +418,92 @@ ID. Read [CWI Core API](CWI_CORE_API.md) for their exact schemas, constraints,
 chance output types, catalyst tags, effects and examples. Do not duplicate
 those native serializers with old MBD2 scripts or a second JS implementation.
 
-## Lychee
+## Extended Item Application
 
-Current scripts call the installed schema constructors directly in
-[Lychee.js](../kubejs/server_scripts/Recipes/Lychee.js). Core provides schemas
-for these four native Lychee recipe types and codecs for their native actions,
-block predicates and sized ingredients.
+Core extends `event.recipes.create.item_application` while retaining Create's
+ordinary `(results, [blockIngredient, heldIngredient])` constructor. Current
+manual recipes belong in
+[ItemApplication.js](../kubejs/server_scripts/Recipes/ItemApplication.js):
+24 progression/resource interactions and the three existing application examples.
+Write each recipe directly with its builder.
 
-| Factory under `event.recipes.lychee` | Ordered fields | Contract |
-| --- | --- | --- |
-| `item_inside` | `post, item_in, block_in?, time?` | Item input list or single value; block defaults to any; nonnegative integer `time` defaults to 0. |
-| `item_burning` | `post, item_in` | One sized item ingredient. |
-| `block_interacting` | `post, item_in, block_in?` | One or two optional sized ingredients, list or single value; block defaults to any. |
-| `dripstone_dripping` | `post, source_block, target_block` | Two required native block predicates. |
-
-`post` is an output-role action list or a single action and may be empty.
-Factories take actions first, not the item first. Native block predicates
-accept string IDs and structured objects; keep state restrictions such as
-water `level: '0'` where authored.
-
-Common optional fields are `hide_in_viewer = false`, `ghost = false`,
-`group = 'default'`, and default-optional `comment`, `if` (alias `contextual`)
-and `max_repeats`. Preserve the condition's native object/list shape rather
-than treating it as an arbitrary JavaScript callback.
-
-### Empty Hands And Actions
-
-For `block_interacting`, `item_in: {}` is a deliberate empty-hand ingredient.
-Core's optional native ingredient codec preserves it. Do not change it to
-`minecraft:air`, drop the key or substitute a tag. Native decode/network and
-interaction behavior are separate from Lychee's upstream JSON encoder, which
-cannot encode this empty ingredient for a native recipe dump.
-
-These `type` names inside `post` are actions, not recipe serializers:
-
-| Action used by CWI | Important fields |
-| --- | --- |
-| `drop_item` | Stack `id`, optional `count` and native stack components; action conditions can appear under `contextual`. |
-| `execute` | `command`; `hide` controls the action's viewer presentation. |
-| `place` | `block` |
-| `damage_item` | Optional `damage`; preserve authored defaults or explicit values. |
-| `add_item_cooldown` | `s` in seconds |
-| `delay` | `s` in seconds; its position in the action list matters. |
-| `if` | `contextual` condition and ordered `then` actions |
-
-`chance` and `is_sneaking` are contextual predicate types, not recipes.
-The action component also accepts an item ID/string or native `ItemStack` as
-a drop-item shortcut. Output matching and replacement inspect nested drop
-actions; other action properties remain native behavior. Do not reorder
-commands, damage, delays, chance checks or block changes as a style cleanup.
+Manual definitions use descriptive `cwi:item_application/<name>` IDs. A
+recipe ID's namespace does not select its serializer or change its inputs.
 
 ```js
 ServerEvents.recipes(event => {
-    event.custom({ "type": "lychee:item_inside", "item_in": { "item": "kubejs:dark_ash" }, "block_in": { "blocks": ["minecraft:water"], "state": { "level": "0" } }, "post": [{ "type": "drop_item", "id": "kubejs:ash", "contextual": { "type": "chance", "chance": 0.27 } }] })
-        .id('kubejs:example/ash_inside_water')
+    event.recipes.create.item_application()
+        .blockInput('minecraft:moss_block')
+        .emptyHand()
+        .sneaking()
+        .removeBlock()
+        .cooldown('0.75s')
+        .drops(['minecraft:wheat_seeds'])
+        .id('cwi:item_application/manual_scavenging')
 })
 ```
 
-This shortened shape omits the production recipe's particle and delay actions;
-use the production script for an exact migration fixture. It is an API example,
-not an equivalent replacement for that recipe.
+| Builder method | Contract |
+| --- | --- |
+| `.blockInput(idOrBlockTag, optionalStateMap)` | Match a block and optional property values; block tags remain symbolic on reload. |
+| `.heldItem(ingredient)` / `.emptyHand()` | Match an applied item or require the interacting hand to be empty. Use plain strings/tags unless metadata is needed. |
+| `.sneaking()` / `.sneaking(boolean)` | Require sneaking or standing. Omit for either posture. |
+| `.priority(integer)` | Highest priority wins; equal priorities sort by recipe ID. Default `0`. |
+| `.keepBlock()` / `.removeBlock()` | Retain or remove the target instead of the ordinary first-block-result transformation. |
+| `.damageHeldItem(integer)` / `.consumeHeldItem(integer)` | Explicit item cost; choose one. Empty-hand recipes cannot have either. Consumption returns native crafting remainders. |
+| `.keepHeldItem()` | Retain the applied item when no explicit item cost is set. |
+| `.cooldown(ticksOrTimeString)` | Per-player recipe cooldown; a nonempty hand also receives the native item cooldown. |
+| `.damagePlayer(integer)` | Generic damage; creative players bypass player and item costs. |
+| `.drops(array)` | Append supplemental drops, each rolling its whole stack once. Use `Item(...).withChance(...)` for a chance. |
+| `.sound(id)` / `.particle(idOrObject)` | Append a sound or supported particle action. |
+| `.actions(array)` | Append ordered data actions and conditional groups. |
+
+A no-argument recipe needs `.blockInput(...)` and `.heldItem(...)` or
+`.emptyHand()`. Ordinary recipes without `cwi_interaction` retain Create's
+runtime and Deployer support. Any Core extension method adds that metadata,
+so the recipe becomes **manual only**; a Deployer cannot bypass its conditions.
+The inherited `.keepHeldItem()` alone does not add this extension metadata.
+
+Without an explicit item cost, the extended runtime retains an item when
+`.keepHeldItem()` is set; otherwise it damages a damageable item by one or
+consumes one ordinary item. A damage cost on a nondamageable item rejects the
+attempt. Insufficient counts and cooldowns consume the interaction attempt
+without producing effects or falling through to the other hand/vanilla use.
+
+With the ordinary constructor, the first block-item result transforms the
+block and compatible properties are copied. A failed transformation roll
+retains the original. Other results drop, rolling each stack once. Use
+`.drops(...)` for supplemental block items that should drop as items.
+
+### Ordered And Conditional Actions
+
+| Action `type` | Fields |
+| --- | --- |
+| `set_block` | `block` state string; `copy_properties` defaults to `true`. Explicit target properties override copied values. |
+| `drop` | Concrete native `stack`, such as `{ id: 'minecraft:quartz', count: 2 }`; optional `chance`, default `1`. |
+| `sound` | Registered `id`; optional `volume` and `pitch`, default `1`. |
+| `particle` | Simple particle `id`; optional `count`, `dx`, `dy`, `dz`, `speed`. Block/falling-dust particles also need a `block` state string. |
+| `damage_player` | Numeric `amount`; creative players are exempt. |
+| `if` | Optional `chance` and `sneaking`; ordered `then` and optional `else` arrays. Both conditions must pass when both are supplied. |
+
+```js
+.actions([{ type: 'if', chance: 0.23, then: [
+    { type: 'set_block', block: 'kubejs:mossy_phyllite', copy_properties: false },
+    { type: 'drop', stack: { id: 'kubejs:crystallum_coccus', count: 1 } }
+] }])
+```
+
+One conditional group uses one roll for all its actions. Repeated drops stay
+separate for independent rolls. Use `copy_properties: false` when a block
+change must reset its state; the default copies compatible properties.
+Commands, delayed callbacks and arbitrary script functions are not action types. Limits are 128 results, 128 supplemental drops,
+128 actions per group, 256 actions total and nested depth 8.
+
+The runtime applies its block mode/native results, supplemental drops and item
+costs before the ordered `actions` list. Put related conditional changes in one
+`if` action rather than replacing one shared roll with separate result chances.
+See [Core API](CWI_CORE_API.md#extended-manual-item-application) for the installed
+artifact and runtime boundary.
 
 ## Available Installed Extensions
 
@@ -563,8 +589,6 @@ Search results that are not added recipe families are explicitly separated:
 | `minecraft:blasting` in `Experience.js` | Existing-recipe mutation filter; the installed cooking schema is documented above. |
 | `minecraft:linear` in loot data | Loot number provider, not a recipe type. |
 | `neoforge:single`, `neoforge:tag` | Fluid ingredient codec types, not recipe types. |
-| Lychee `execute`, `drop_item`, `place`, `damage_item`, `delay`, `if`, `add_item_cooldown` | Post actions. |
-| Lychee `chance`, `is_sneaking` | Contextual predicates. |
 | `create:base/...`, `vintageimprovements:base/...`, `minecraft:cooking` | Reusable schema parents, not a claim of a corresponding usable machine. |
 | Vanilla special-crafting schemas | Native special handling; unused specialist serializers are deliberately omitted from the detailed writing guide. |
 | Embedded Dank Storage / Extended Crafting schemas | KubeJS bundled support resources; not evidence that these mods are installed or used by CWI. |
@@ -572,7 +596,7 @@ Search results that are not added recipe families are explicitly separated:
 Schema resources were read from the installed KubeJS
 `2101.7.2-build.377`, KubeJS Create `2101.3.1-build.18` and Vintage
 Improvements `0.0.0.8` JARs. Programmatic contracts were inspected in installed
-Core, Create Metallurgy `1.0.3`, Lychee `6.7.2`, Petrochem `1.3.3`,
+Core, Create Metallurgy `1.0.3`, Petrochem `1.3.3`,
 Rubberworks `1.1.4` and NeoEcoAE `21.2.12`. Core fallback targets also include
 Create Addition `1.6.0`, Create Diesel Generators `1.3.15`, TFMG
 `1.3.2a-community` and the installed Ratatouille integration. The main

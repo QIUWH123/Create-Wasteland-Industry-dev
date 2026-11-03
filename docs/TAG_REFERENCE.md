@@ -1,11 +1,12 @@
 # CWI Tag Reference
 
-Current Minecraft 1.21.1 audit, 29 October 2026. This document explains the
-pack's assigned tags and relevant inherited tags. The accompanying
-[Tag Inventory](audit/TAG_INVENTORY.json) lists **all 2,396 resolved server tags
-and their exact members across 23 registries**. The tables below explain the
-pack-specific assignments and important native behavior; they are not an
-individual behavior review of every vanilla and third-party tag.
+This reference explains the pack's assigned tags and relevant inherited tags.
+Its original Minecraft 1.21.1 audit was recorded on 29 October 2026. The
+accompanying [Tag Inventory](audit/TAG_INVENTORY.json) retains resolved members
+and consumer evidence from that audit, with retired entries omitted by later
+cleanup. It is not a complete current registry snapshot. The tables below
+explain pack-specific assignments and important native behavior; they are not
+an individual review of every vanilla and third-party tag.
 
 ## How To Read The List
 
@@ -37,7 +38,8 @@ rather than leaving empty legacy tags. Startup and resource reload were checked.
 Live tool membership and relocation protection are preserved through common
 `c:` tags. The only membership change outside the removed namespace is adding
 the two AE2 cutting knives to `c:tools/knife`; `c:tools` remains at 193 members.
-Lychee interactions and the [backpack compatibility overrides](../kubejs/data/sophisticatedbackpacks/registry/compat/farmersdelight)
+The manual recipes in [ItemApplication.js](../kubejs/server_scripts/Recipes/ItemApplication.js)
+and the [backpack compatibility overrides](../kubejs/data/sophisticatedbackpacks/registry/compat/farmersdelight)
 use `c:tools/knife`; the backpack's cutting-board shear selection uses
 `c:tools/shear`. Previously empty recipe references now use the installed
 `c:crops`, `c:obsidians` and `c:ingots/gold` categories.
@@ -57,7 +59,7 @@ steel × four equipment slots.
 
 | Item tag(s) | Assigned items | Current use or effect |
 | --- | --- | --- |
-| `minecraft:swords`, `axes`, `pickaxes`, `shovels`, `hoes` | Corresponding nine custom tools per type | Standard tool classification, nested enchantment categories and mod compatibility. Axes also match the incomplete-crafting-table Lychee interaction. Attack damage and mining speed are separate properties. |
+| `minecraft:swords`, `axes`, `pickaxes`, `shovels`, `hoes` | Corresponding nine custom tools per type | Standard tool classification, nested enchantment categories and mod compatibility. Axes also match the incomplete-crafting-table item application. Attack damage and mining speed are separate properties. |
 | `minecraft:cluster_max_harvestables` | All nine custom pickaxes, plus native members; 18 total | Maximum amethyst-cluster harvest eligibility. Added automatically by the installed KubeJS pickaxe builder. |
 | `c:tools/mining_tool` | All nine custom pickaxes; 22 total | Common mining-tool grouping, also inherited from the KubeJS builder. |
 | `minecraft:head_armor`, `chest_armor`, `leg_armor`, `foot_armor` | Three custom armor pieces per corresponding slot | Nested armor, enchantment and trim classification. Added by the armor builders. Defense and toughness come from the armor material. |
@@ -67,7 +69,7 @@ steel × four equipment slots.
 | `minecraft:breaks_decorated_pots` | Ordinary tools through category nesting; hammers, pipe and two AE2 cutting knives explicitly | Enables decorated-pot shattering behavior. |
 | `c:tools`, `c:enchantables` | Relevant tools/equipment through nested tags; `c:tools` has 193 members | Common compatibility groups. Hammer, pipe and AE2-knife memberships are preserved without the former legacy bridge. |
 | `minecraft:hammers` | 13 material hammers | Core JEI hammer catalysts/icons. Hammer charging and conversions are implemented by the item class and recipes; tagging an ordinary item does not create those features. |
-| `c:tools/knife` | Five Farmer's Delight knives + two AE2 cutting knives; seven total | Pack Lychee dead-bush/dead-leaf interactions and backpack tool-swap compatibility. Both knife families now match these interactions. |
+| `c:tools/knife` | Five Farmer's Delight knives + two AE2 cutting knives; seven total | Pack manual dead-bush/dead-leaf item applications and backpack tool-swap compatibility. Both knife families now match these interactions. |
 | `c:tools/shear` | Vanilla shears | Backpack cutting-board tool-swap compatibility; replaces its obsolete shears-tag reference. |
 | `farmersdelight:tools/knives`, `farmersdelight:straw_harvesters` | Five native knives + two AE2 knives; seven each | Cutting-board tool matching, knife enchantment families and straw harvesting conditions. |
 | `functionalstorage:armory_cabinet_insertable`, `lodestone:enchantable/*` | Applicable custom tools/armor through native nesting | Storage acceptance and additional enchantment classification. Exact per-item memberships are in the inventory. |

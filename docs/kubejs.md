@@ -27,17 +27,18 @@ API usage; they do not authorize new recipes or changes to progression.
 
 The installed binary is the API authority. A source checkout or an older guide
 can describe methods that are absent from the installed mod. The inventory
-records relative input paths, SHA-256 fingerprints, actual embedded schemas,
-plugin declarations, event call sites and recipe factory call sites.
+records its audited input paths, SHA-256 fingerprints, embedded schemas, plugin
+declarations, event call sites and recipe factory call sites. It is a retained
+source/binary snapshot; later cleanup may omit retired integrations and recipe
+IDs from that projection. It is not a complete current-runtime dump.
 
-| Component | Installed version |
+| Component | Original audit version |
 | --- | --- |
 | KubeJS | 2101.7.2-build.377 |
 | Rhino | 2101.2.7-build.85 |
 | KubeJS Create | 2101.3.1-build.18 |
 | Create | 6.0.10 |
 | CWI Core | `cwi-0.1.0-dev+1.21.1.jar`; fingerprint below |
-| Lychee | **6.7.2**, superseding the old guide's 6.5.3 |
 | LootJS | 3.7.0 |
 | ProbeJS | 8.0.3 |
 | PonderJS | 2.4.0 |
@@ -53,23 +54,28 @@ plugin declarations, event call sites and recipe factory call sites.
 | FTB Quests / Teams / XMod Compat | 2101.1.37 / 2101.1.11 / 21.1.13 |
 | LDLib2 | 2.2.44 |
 
-Current Core SHA-256:
+30 October Core reference baseline SHA-256:
 
 ```text
 aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825
 ```
 
+The manual item-application sections were refreshed on 2 November against
+`cwi-0.1.0-dev+1.21.1.build.20261102144815.jar`; its fingerprint and the scoped
+runtime contract are in [Core API](CWI_CORE_API.md#extended-manual-item-application).
+This refresh does not turn the older full inventory into a new runtime audit.
+
 The earlier `891d70...` Core fingerprint identifies a previous artifact, not
-this baseline. This documentation refresh inspects signatures, schema resources,
-bytecode and source usage. It does **not** launch Minecraft or certify every
+this 30 October baseline. The reference inspects signatures, schema
+resources, bytecode and source usage. It does **not** launch Minecraft or certify every
 example in a world. Older runtime results belong to their original inputs.
 
-The source inventory contains **97 JavaScript files**: 34 startup, 61 server,
-and two client files. Eight are empty or comment-only. A call behind a mod guard
-is recorded as a source call, not proof that its callback currently executes.
-The 75 embedded schema JSON files include base schemas and optional-mod
-resources; they are not 75 active recipe types. Java plugins register additional
-schemas that have no JSON resource.
+The original inventory audited **97 JavaScript files** and 75 embedded schema
+JSON files. Later cleanup changes those inputs, so the retained projection is
+not a current file count. A call behind a mod guard is a source occurrence, not
+proof that its callback executes. Schema resources include reusable parents
+and optional integrations; their count is not a count of active recipe types.
+Java plugins can also register schemas without JSON resources.
 
 ## Script Side, Lifecycle And Reload
 
@@ -143,7 +149,7 @@ its optional dependency is installed or a production script uses its API.
 | Create Addition | Rolling, charging and liquid burning; [recipes](KUBEJS_RECIPE_API.md) |
 | TFMG | Distillation, coking and vat machines, including Core schema/compatibility support; [recipes](KUBEJS_RECIPE_API.md), [Core](CWI_CORE_API.md) |
 | Ratatouille | Demolding and threshing; [recipes](KUBEJS_RECIPE_API.md) |
-| Lychee | In-world recipes, conditions and post actions; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
+| Extended Create item application | Core-backed manual recipes, item costs, empty hands and conditional actions in `Recipes/ItemApplication.js`; [recipes](KUBEJS_RECIPE_API.md#extended-item-application), [Core](CWI_CORE_API.md#extended-manual-item-application) |
 | LootJS | Loot modifiers, independent groups/pools, count/damage/weight/conditions; [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](CWI_CORE_API.md) |
 | ShadowDrop | Item shadow behavior through Core's integration; [Core](CWI_CORE_API.md) |
@@ -251,7 +257,7 @@ IDs even when native payloads match. Compare full ID sets as well as recipe data
 ### Serializer Data
 
 There is no universal recipe JSON shape. Create mixed item/fluid arrays,
-Create Metallurgy casting results, Lychee post actions and Core machine IO have
+Create Metallurgy casting results, Core application actions and Core machine IO have
 different codecs. Use the exact [recipe contract](KUBEJS_RECIPE_API.md) or the
 receiving schema; do not replace every output with an `item` object.
 
@@ -642,18 +648,17 @@ fluid amounts, chances, time, heat, mold flags and coiling color.
 Generated numeric ID suffixes already permuted across baseline loads/reloads;
 this migration preserves the generated name families without claiming stable
 suffix-to-recipe assignments. Five fuel recipes explicitly retain their former
-hash IDs. One unchanged empty-hand Lychee recipe cannot be encoded by the
-installed recipe codec, so it is excluded from the payload comparison. This is
-recipe-data and load/reload verification, not a machine or client playtest.
+hash IDs. The historical comparison excluded a recipe that could not be
+encoded by its then-current codec. This is recipe-data and load/reload
+verification, not a machine or client playtest.
 
 The later raw-string cleanup removed 528 unnecessary item/fluid wrappers from
 20 server scripts. Its isolated comparison preserved all **11,727 encodable
 recipes**, the exact recipe ID sets and native payload multisets between
 baseline startup/reload and two reloads with the simplified scripts. All 50
 Core machine recipes matched exactly.
-Two unchanged recipes could not be encoded: Frostworks liquid-nitrogen
-distilling and the empty-hand Lychee recipe. Existing missing-vanadium errors
-remained unchanged; no new script errors appeared. Native fluid-tag ingredients
+At that historical baseline, two recipes could not be encoded. Existing
+missing-vanadium errors remained unchanged; no new script errors appeared. Native fluid-tag ingredients
 remain at 12 addon call sites, and the storage-pair helper retains eager native
 stack validation so missing registrations do not change callback behavior.
 

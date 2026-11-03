@@ -233,13 +233,6 @@
             "priority": 0
         },
         {
-            "path": "kubejs/server_scripts/Recipes/Lychee.js",
-            "sha256": "389a3902d032aa39e7aed91eec81cdf90f3db9f4432dc8558356be7ed3af3f44",
-            "script_type": "server",
-            "has_uncommented_code": true,
-            "priority": 0
-        },
-        {
             "path": "kubejs/server_scripts/Recipes/Metallurgy.js",
             "sha256": "b22a6db8273f80ea876fe57925dd3df2a2e1f16cd1ec2cb9ccf081e453df0ab0",
             "script_type": "server",
@@ -653,13 +646,6 @@
             "priority": 0
         },
         {
-            "path": "kubejs/startup_scripts/RecipeRegister/Lychee.js",
-            "sha256": "2b69c753854f44034f0998802bad778569789b2bc04d9bc5a78b7684283e6e1a",
-            "script_type": "startup",
-            "has_uncommented_code": true,
-            "priority": 0
-        },
-        {
             "path": "kubejs/startup_scripts/RecipeRegister/Radiating.js",
             "sha256": "4ec6d97c568c7c58095b63aac638751098023c9c12440638f9d03d06b5d35298",
             "script_type": "startup",
@@ -859,28 +845,6 @@
                 "line": 495
             }
         ],
-        "LycheeEvents.customCondition": [
-            {
-                "path": "kubejs/startup_scripts/RecipeRegister/Lychee.js",
-                "line": 1,
-                "first_argument": "can_see_sky"
-            },
-            {
-                "path": "kubejs/startup_scripts/RecipeRegister/Lychee.js",
-                "line": 7,
-                "first_argument": "is_noon"
-            },
-            {
-                "path": "kubejs/startup_scripts/RecipeRegister/Lychee.js",
-                "line": 16,
-                "first_argument": "is_midnight"
-            },
-            {
-                "path": "kubejs/startup_scripts/RecipeRegister/Lychee.js",
-                "line": 25,
-                "first_argument": "beacon_condition"
-            }
-        ],
         "NativeEvents.onEvent": [
             {
                 "path": "kubejs/startup_scripts/Events/PortalCancel.js",
@@ -1013,10 +977,6 @@
             },
             {
                 "path": "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-                "line": 1
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
                 "line": 1
             },
             {
@@ -3315,126 +3275,6 @@
                 "line": 9
             }
         ],
-        "lychee:block_interacting": [
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 22
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 31
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 40
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 59
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 68
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 77
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 96
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 105
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 114
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 133
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 140
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 147
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 157
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 176
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 197
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 221
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 242
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 257
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 271
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 285
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 300
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 315
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 329
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 343
-            }
-        ],
-        "lychee:dripstone_dripping": [
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 358
-            },
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 361
-            }
-        ],
-        "lychee:item_burning": [
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 13
-            }
-        ],
-        "lychee:item_inside": [
-            {
-                "path": "kubejs/server_scripts/Recipes/Lychee.js",
-                "line": 4
-            }
-        ],
         "minecraft:campfire_cooking": [
             {
                 "path": "kubejs/server_scripts/Recipes/Geology.js",
@@ -5129,7 +4969,6 @@
         ],
         "c": [
             "kubejs/server_scripts/Recipes/Geology.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/Mods/Storage.js",
             "kubejs/server_scripts/Tags/tags.js"
         ],
@@ -5245,7 +5084,6 @@
             "kubejs/server_scripts/Recipes/FanCatalyst.js",
             "kubejs/server_scripts/Recipes/Geology.js",
             "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
             "kubejs/server_scripts/Recipes/Mods/Storage.js",
             "kubejs/server_scripts/Recipes/RecipeDelete.js",
@@ -5280,7 +5118,6 @@
             "kubejs/server_scripts/Recipes/Geology.js",
             "kubejs/server_scripts/Recipes/Hammer.js",
             "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
             "kubejs/server_scripts/Recipes/Mods/Create.js",
             "kubejs/server_scripts/Recipes/Mods/Storage.js",
@@ -5308,7 +5145,6 @@
             "kubejs/server_scripts/Loots/Loots.js",
             "kubejs/server_scripts/Progression/MechanicalAge.js",
             "kubejs/server_scripts/Recipes/Geology.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/Mods/Delight.js",
             "kubejs/server_scripts/Recipes/ProcessingLine.js/Paper.js",
             "kubejs/server_scripts/Recipes/RecipeDelete.js",
@@ -5363,7 +5199,6 @@
             "kubejs/server_scripts/Recipes/Geology.js",
             "kubejs/server_scripts/Recipes/Hammer.js",
             "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/MicrobesCulture.js",
             "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
             "kubejs/server_scripts/Recipes/Misc.js",
@@ -5403,10 +5238,6 @@
             "kubejs/startup_scripts/RecipeRegister/BlockFilling.js",
             "kubejs/startup_scripts/RecipeRegister/BuddingCatalyze.js"
         ],
-        "lychee": [
-            "kubejs/server_scripts/Recipes/Lychee.js",
-            "kubejs/startup_scripts/RecipeRegister/Lychee.js"
-        ],
         "minecraft": [
             "kubejs/client_scripts/JEI/JEIHide.js",
             "kubejs/server_scripts/Interactions/BlockEvents.js",
@@ -5435,7 +5266,6 @@
             "kubejs/server_scripts/Recipes/Geology.js",
             "kubejs/server_scripts/Recipes/Hammer.js",
             "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/MicrobesCulture.js",
             "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
             "kubejs/server_scripts/Recipes/Misc.js",
@@ -5480,7 +5310,6 @@
             "kubejs/server_scripts/Loots/Chest.js",
             "kubejs/server_scripts/Loots/Loots.js",
             "kubejs/server_scripts/Recipes/Geology.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/Mods/Delight.js",
             "kubejs/server_scripts/Recipes/RecipeDelete.js"
         ],
@@ -5534,7 +5363,6 @@
             "kubejs/server_scripts/Recipes/Chemistry.js",
             "kubejs/server_scripts/Recipes/Hammer.js",
             "kubejs/server_scripts/Recipes/IndustrialSupplies.js",
-            "kubejs/server_scripts/Recipes/Lychee.js",
             "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
             "kubejs/server_scripts/Recipes/Mods/Create.js",
             "kubejs/server_scripts/Recipes/Mods/Storage.js",
@@ -5563,19 +5391,6 @@
         ]
     },
     "installed_integrations": [
-        {
-            "jar": "mods/Lychee-1.21.1-NeoForge-6.7.2.jar",
-            "sha256": "0644f4fa889c80b35f845a4dc541e762b800efcf91cb7d3579283136987afa83",
-            "plugins": [
-                "snownee.lychee.compat.kubejs.LycheeKubeJSPlugin"
-            ],
-            "schema_json": [],
-            "integration_class_candidates": [
-                "snownee.lychee.compat.kubejs.LycheeKubeJSEvents",
-                "snownee.lychee.compat.kubejs.LycheeKubeJSPlugin",
-                "snownee.lychee.compat.kubejs.LycheeKubeJSUtils"
-            ]
-        },
         {
             "jar": "mods/ProbeJS-8.0.3.jar",
             "sha256": "afb957ce00611cfc7de4bb33ac1ac8ea1d880c741ac14b9c67876b207b1377e7",
@@ -6137,10 +5952,6 @@
                 "net.quiwh.cwi.compat.CwiAddonRecipeSchemas",
                 "net.quiwh.cwi.compat.CwiKubeJSEvents",
                 "net.quiwh.cwi.compat.CwiKubeJSPlugin",
-                "net.quiwh.cwi.compat.CwiLycheeRecipeSchemas$Action",
-                "net.quiwh.cwi.compat.CwiLycheeRecipeSchemas$Input",
-                "net.quiwh.cwi.compat.CwiLycheeRecipeSchemas$NativeComponent",
-                "net.quiwh.cwi.compat.CwiLycheeRecipeSchemas",
                 "net.quiwh.cwi.compat.CwiMachineRecipeSchemas$1",
                 "net.quiwh.cwi.compat.CwiMachineRecipeSchemas$Side",
                 "net.quiwh.cwi.compat.CwiMachineRecipeSchemas",
@@ -7631,7 +7442,8 @@
         "Embedded schema resources include parents and optional-mod support; they are not a runtime schema registry dump.",
         "Programmatic schema catalogue is from installed plugin and serializer inspection, not solely JSON resource scanning.",
         "The lightweight source lexer excludes comments and does not parse template interpolation bodies.",
-        "This static inventory does not establish live callback, machine or client-render behavior."
+        "This static inventory does not establish live callback, machine or client-render behavior.",
+        "Retired integration records and source locations are omitted from this retained view. Counts, fingerprints, dates and validation statements describe the original reviewed snapshot, not the remaining records or current runtime."
     ],
     "recipe_event_alias_calls": {
         "event.blasting": [
@@ -8806,15 +8618,6 @@
             ],
             "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas"
         },
-        "cwi_lychee": {
-            "types": [
-                "lychee:item_inside",
-                "lychee:item_burning",
-                "lychee:block_interacting",
-                "lychee:dripstone_dripping"
-            ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#lychee"
-        },
         "petrochem": {
             "types": [
                 "electrolyzing",
@@ -8920,11 +8723,6 @@
             },
             "LootJS.modifiers": {
                 "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#lootjs",
-                "status": "documented_current_source",
-                "call_sites": 4
-            },
-            "LycheeEvents.customCondition": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#lychee-custom-conditions",
                 "status": "documented_current_source",
                 "call_sites": 4
             },
@@ -9157,26 +8955,6 @@
             },
             "cwi:sterilzing": {
                 "reference": "docs/CWI_CORE_API.md#fan-processing-recipes",
-                "status": "documented_current_source",
-                "call_sites": 1
-            },
-            "lychee:block_interacting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#lychee",
-                "status": "documented_current_source",
-                "call_sites": 24
-            },
-            "lychee:dripstone_dripping": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#lychee",
-                "status": "documented_current_source",
-                "call_sites": 2
-            },
-            "lychee:item_burning": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#lychee",
-                "status": "documented_current_source",
-                "call_sites": 1
-            },
-            "lychee:item_inside": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#lychee",
                 "status": "documented_current_source",
                 "call_sites": 1
             },

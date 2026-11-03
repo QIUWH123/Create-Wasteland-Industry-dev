@@ -29,7 +29,7 @@
             "Registry names omit the minecraft namespace for standard registries; mod registry names retain their namespace.",
             "Legacy cleanup did not remove third-party JAR bytecode strings or inactive obsolete resources. CSA exoskeleton repair still hardcodes an already-undefined legacy brass tag.",
             "Existing mod recipe and loot parse errors remain; KubeJS startup and server scripts loaded with zero errors and warnings.",
-            "One pre-existing empty-hand Lychee recipe cannot be encoded by its native map codec; this validation limitation is unchanged before and after cleanup."
+            "Retired integration records and source locations are omitted from this retained view. Counts, fingerprints, dates and validation statements describe the original reviewed snapshot, not the remaining records or current runtime."
         ]
     },
     "registry_counts": {
@@ -107,7 +107,6 @@
         "kubejs/server_scripts/Recipes/GlassFix.js": "23255586fc970b7db3ecae30a33cd23b3aac652198309d71c3c58698a257cb4b",
         "kubejs/server_scripts/Recipes/Hammer.js": "d842eb801e54ba5b68937465bf905147f5be4eef340be80aaf5378e6d079747d",
         "kubejs/server_scripts/Recipes/IndustrialSupplies.js": "f3b9fe92a7ff035f19ec9026e793e742f53479e317f5dafa50bba5d7bcbe31e3",
-        "kubejs/server_scripts/Recipes/Lychee.js": "5022724d46cf9e66e8a46fd5d048e58e5019f14ebc79063f992b8b4a315170ff",
         "kubejs/server_scripts/Recipes/Metallurgy.js": "8cb32d225b2496f8f25beda458f78fb6351e1e9654b1d09e4d070864940ac737",
         "kubejs/server_scripts/Recipes/MicrobesCulture.js": "3a55241d4e1cb89006de319d8f0477ff4bb5783db4fcebb75538d05e1b67144e",
         "kubejs/server_scripts/Recipes/MicrobesRecipe.js": "339ea8988ec63767d7f965fc1c66ca0118df533a47e333a2d2eeba4f36a8e1c8",
@@ -167,7 +166,6 @@
         "kubejs/startup_scripts/RecipeRegister/BlockFilling.js": "c0c16bc542a5f0481938a1d7296d4958c5ccb12ebb062d8cc0014d1cc1e96042",
         "kubejs/startup_scripts/RecipeRegister/BuddingCatalyze.js": "06004ef27a0ead2d3a5c48cc6d16fd7b53b72a96c0e7ce2d9720e4082f118f24",
         "kubejs/startup_scripts/RecipeRegister/FluidInteraction.js": "421205c97c6491a3f21beb75cdfb417788497381cb1af7408859b55e66d0fe39",
-        "kubejs/startup_scripts/RecipeRegister/Lychee.js": "2b69c753854f44034f0998802bad778569789b2bc04d9bc5a78b7684283e6e1a",
         "kubejs/startup_scripts/RecipeRegister/Radiating.js": "4ec6d97c568c7c58095b63aac638751098023c9c12440638f9d03d06b5d35298",
         "kubejs/startup_scripts/RecipeRegister/VoidConvert.js": "4a7736306e4f519f7e8ae7e37df7d22863c1285a30326a41e7228eadd46db398",
         "mods/AppliedFlux-1.21-2.1.7-neoforge.jar": "3fa19f02317a795334805d67318708c5025911b55c24ae273125f1a0652311b8",
@@ -189,7 +187,6 @@
         "mods/JadeAddons-1.21.1-NeoForge-6.1.2.jar": "1e7ce561f66c90446797e57f836c4459bb0dbc408b6bd551e5e18038774641ae",
         "mods/Kiwi-1.21.1-NeoForge-15.8.7.jar": "f1222ac3773b2814d40ee6e77129bb27a29d82ec76d7a878ba23d3f5f9f8a392",
         "mods/LivingWind-NeoForge-1.21.1-v1.3.5.jar": "8eb564f2eec2fd26d04836d633139627e7bb78ca846a2c7fcfb88c7da32c8d35",
-        "mods/Lychee-1.21.1-NeoForge-6.5.3.jar": "839b359158ff9414c45590ac5319a27688f741d4b252980aa75b58a32f8a2ef6",
         "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar": "68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b",
         "mods/Placebo-1.21.1-9.9.4.jar": "d8952c019d6e54befe37155bc9876985ec57bf73dd33872115c7a65ac6bceba0",
         "mods/PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar": "ded9ea8677f407cbf280b0ee33866ae70859a7c476ef0f60fd35a9be2ee9b91a",
@@ -15991,17 +15988,6 @@
                 "minecraft:snow_block"
             ],
             "member_count": 3
-        },
-        {
-            "registry": "block",
-            "tag": "lychee:extend_box",
-            "members": [
-                "minecraft:cauldron",
-                "minecraft:lava_cauldron",
-                "minecraft:powder_snow_cauldron",
-                "minecraft:water_cauldron"
-            ],
-            "member_count": 4
         },
         {
             "registry": "block",
@@ -39118,18 +39104,6 @@
         },
         {
             "registry": "entity_type",
-            "tag": "lychee:lightning_fire_immune",
-            "members": [],
-            "member_count": 0
-        },
-        {
-            "registry": "entity_type",
-            "tag": "lychee:lightning_immune",
-            "members": [],
-            "member_count": 0
-        },
-        {
-            "registry": "entity_type",
             "tag": "minecraft:aquatic",
             "members": [
                 "minecraft:axolotl",
@@ -50696,19 +50670,9 @@
             "member_count": 7,
             "review": {
                 "status": "live_recipe_and_native",
-                "effect": "Seven knives: five Farmer's Delight knives and two AE2 cutting knives. Lychee dead-bush/dead-leaf recipes and Sophisticated Backpacks tool matching use the modern common tag."
+                "effect": "Seven knives: five Farmer's Delight knives and two AE2 cutting knives. Dead-bush/dead-leaf interactions and Sophisticated Backpacks tool matching use the modern common tag."
             },
             "literal_script_mentions": [
-                {
-                    "file": "kubejs/server_scripts/Recipes/Lychee.js",
-                    "line": 216,
-                    "code": "\"item_in\": { \"tag\": \"c:tools/knife\" },"
-                },
-                {
-                    "file": "kubejs/server_scripts/Recipes/Lychee.js",
-                    "line": 264,
-                    "code": "\"item_in\": { \"tag\": \"c:tools/knife\" },"
-                },
                 {
                     "file": "kubejs/server_scripts/Tags/tags.js",
                     "line": 142,
@@ -54328,11 +54292,6 @@
                     "file": "kubejs/server_scripts/Recipes/BasicRecipe.js",
                     "line": 348,
                     "code": "event.recipes.create.deploying('vintageimprovements:recipe_card', [createRecipeInput(AddItem('minecraft:paper')), createRecipeInput(AddItem('#cwi:leathers'))])"
-                },
-                {
-                    "file": "kubejs/server_scripts/Recipes/Lychee.js",
-                    "line": 180,
-                    "code": "\"item_in\": { \"tag\": \"cwi:leathers\" },"
                 },
                 {
                     "file": "kubejs/server_scripts/Recipes/Mods/Storage.js",
@@ -58285,34 +58244,6 @@
                 "minecraft:enchanted_book"
             ],
             "member_count": 2
-        },
-        {
-            "registry": "item",
-            "tag": "lychee:block_exploding_catalysts",
-            "members": [
-                "minecraft:tnt"
-            ],
-            "member_count": 1
-        },
-        {
-            "registry": "item",
-            "tag": "lychee:dispenser_placement",
-            "members": [],
-            "member_count": 0
-        },
-        {
-            "registry": "item",
-            "tag": "lychee:fire_immune",
-            "members": [],
-            "member_count": 0
-        },
-        {
-            "registry": "item",
-            "tag": "lychee:item_exploding_catalysts",
-            "members": [
-                "minecraft:tnt"
-            ],
-            "member_count": 1
         },
         {
             "registry": "item",
@@ -67605,14 +67536,12 @@
                 "serialized_recipe_count": 11644,
                 "changed_recipe_contents": 5,
                 "unrelated_recipe_contents_unchanged": true,
-                "existing_empty_hand_lychee_encode_limitation_unchanged": true,
                 "legacy_recipe_tag_references": 0
             },
             "AFTER_RELOAD": {
                 "serialized_recipe_count": 11644,
                 "changed_recipe_contents": 5,
                 "unrelated_recipe_contents_unchanged": true,
-                "existing_empty_hand_lychee_encode_limitation_unchanged": true,
                 "legacy_recipe_tag_references": 0
             }
         },

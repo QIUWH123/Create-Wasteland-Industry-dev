@@ -24,7 +24,6 @@ Examples illustrate API shapes; they are not additional pack registrations.
 | KubeJS Create | `2101.3.1-build.18` | Create recipes, spout handlers, pipe effects and boiler heat handlers |
 | Create | `6.0.10` | Native processing and scene objects used by integrations |
 | LootJS | `3.7.0` | Loot modifiers, conditions, pools, entries and functions |
-| Lychee | `6.7.2` | In-world recipes and scripted contextual conditions |
 | PonderJS | `2.4.0` | Client scene registration; installed, with no current pack scenes |
 | ProbeJS | `8.0.3` | Definitions and inspection workflow |
 
@@ -46,7 +45,7 @@ not evidence that CWI already uses them.
 - [Runtime events and world state](#runtime-events-and-world-state)
 - [Create event integration](#create-event-integration)
 - [LootJS](#lootjs)
-- [Lychee custom conditions](#lychee-custom-conditions)
+- [Manual Item Applications](#manual-item-applications)
 - [Client tooltips and recipe viewers](#client-tooltips-and-recipe-viewers)
 - [PonderJS and ProbeJS](#ponderjs-and-probejs)
 - [Migration traps and source map](#migration-traps-and-source-map)
@@ -133,7 +132,6 @@ does not prove that the handler executed in a running game.
 | `ItemEvents.toolTierRegistry` | Startup | Custom tool tiers |
 | `BlockEvents.modification` | Startup | Existing block properties and Core shadow properties |
 | `CreateEvents.spoutHandler` | Startup | Block filling and budding catalysts |
-| `LycheeEvents.customCondition` | Startup | Sky, time and beacon predicates |
 | `NativeEvents.onEvent` | Startup | NeoForge portal-spawn cancellation |
 | `CwiEvents.blockRegistration` | Startup | Native block registration filters; see [Core API](CWI_CORE_API.md) |
 | `ServerEvents.recipes` | Server resources | All recipe families; see [Recipe API](KUBEJS_RECIPE_API.md) |
@@ -1020,43 +1018,20 @@ guaranteed drop and a conditional later bonus should remain in separate
 groups when the authored logic requires that. See `Loots/Loots.js`,
 `Loots/Chest.js` and `Loots/Archaeology.js` before changing rolls.
 
-## Lychee Custom Conditions
+## Manual Item Applications
 
-Lychee's recipe JSON/factories are covered in [Recipe API](KUBEJS_RECIPE_API.md).
-Its scripted condition extension is a startup API:
+Use Core's extended `event.recipes.create.item_application` inside
+`ServerEvents.recipes` for the pack's manual block interactions. These
+are data-driven manual recipes, not a new KubeJS event or an additional
+`BlockEvents.rightClicked` implementation. Core selects one matching recipe
+and executes it server-side. See
+[the recipe methods and actions](KUBEJS_RECIPE_API.md#extended-item-application)
+and [Core runtime boundaries](CWI_CORE_API.md#extended-manual-item-application).
 
-```js
-LycheeEvents.customCondition('can_see_sky', event => {
-    event.condition.testFunc = (recipe, ctx, times) => {
-        const block = ctx.level.getBlock(ctx.getParam('lychee:block_pos'))
-        return block.canSeeSky ? times : 0
-    }
-})
-```
-
-The payload contains `id`, `condition` and JSON `data`. It also exposes
-`setTestFunc(predicate)` and `setTestInTooltipsFunc(callback)`; assigning
-`event.condition.testFunc` is the current pack's native-condition path.
-
-The test receives `(recipe, context, times)` and returns the permitted integer
-execution count. Return `times` to pass all offered executions or `0` to
-reject; do not replace this batching contract with an assumed Boolean result.
-Use only context parameters supplied by that recipe type. For example,
-`lychee:block_pos` is a block-position parameter, whereas `this_entity` is
-used by the pack's item-entity beacon condition.
-
-Current conditions in `RecipeRegister/Lychee.js` are:
-
-| ID | Behavior |
-| --- | --- |
-| `can_see_sky` | Tests sky visibility at Lychee's block position |
-| `is_noon` | Day-time range `5500..6500`, modulo `24000` |
-| `is_midnight` | Day-time range `17500..18500`, modulo `24000` |
-| `beacon_condition` | Searches downward from the context entity for a beacon with a nonempty beam section list |
-
-These are CWI's chosen conditions, not claims about every Lychee recipe's
-context. The beacon scan is an explicit pack abstraction; it should not be
-described as a full native beacon-effect test.
+Core's `sneaking` and `chance` fields are validated recipe data. They do not
+require startup condition registration or retained script callbacks. Item
+contact, burning and dripstone triggers are outside manual application; do not
+implement unrelated environmental handlers as part of a block recipe.
 
 ## Client Tooltips And Recipe Viewers
 
@@ -1199,7 +1174,8 @@ Useful current sources, all under `kubejs/`:
 | `startup_scripts/Fluids/fluid.js` | Fluid families and their nested builders |
 | `startup_scripts/CreativeTab.js`, `Effects.js` | Tabs and mob effects |
 | `startup_scripts/RegistrationBlock.js`, `ShadowDrop.js` | Core registration/shadow extensions |
-| `startup_scripts/RecipeRegister/BlockFilling.js`, `BuddingCatalyze.js`, `Lychee.js` | Addon startup handlers |
+| `startup_scripts/RecipeRegister/BlockFilling.js`, `BuddingCatalyze.js` | Addon startup handlers |
+| `server_scripts/Recipes/ItemApplication.js` | Extended Create manual recipes, costs and ordered conditional actions |
 | `startup_scripts/Events/PortalCancel.js` | Native NeoForge subscription |
 | `server_scripts/Tags/`, `Items/ItemFuel.js` | Tags and data maps |
 | `server_scripts/Starter.js`, `Interactions/`, `Utils/` | Runtime event payloads and state |
