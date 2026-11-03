@@ -1,0 +1,36 @@
+{
+  "name": "cwi:forsaken_land/mid",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/mid_1",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/mid_2",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/mid_3",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    }
+  ]
+}

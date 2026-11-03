@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "cwi:forsaken_land/mid",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 8,
+    "salt": 59477306,
+    "exclusion_zone": {
+      "other_set": "cwi:forsaken_land/lrg",
+      "chunk_count": 4
+    }
+  }
+}

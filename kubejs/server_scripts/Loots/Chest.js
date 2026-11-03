@@ -2633,7 +2633,7 @@ LootJS.modifiers((event) => {
         })
 
     event.addTableModifier('cwi:chests/sealed/electronics')
-        .group(group => {
+        /*.group(group => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
@@ -2675,7 +2675,7 @@ LootJS.modifiers((event) => {
                     functions.setCount([1, 1])
                 })
             })
-        })
+        })*/
         .group(group => {
             group.rolls(1)
             group.randomChance(0.6)

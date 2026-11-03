@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "cwi:smoldering_barren/mid",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 8,
+    "salt": 60477309,
+    "exclusion_zone": {
+      "other_set": "cwi:smoldering_barren/lrg",
+      "chunk_count": 4
+    }
+  }
+}

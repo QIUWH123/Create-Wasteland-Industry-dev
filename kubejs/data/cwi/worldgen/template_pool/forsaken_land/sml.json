@@ -1,0 +1,116 @@
+{
+  "name": "cwi:forsaken_land/sml",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_1",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_2",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_3",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_4",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_5",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_6",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_7",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_8",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_9",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_10",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:fl/sml_11",
+        "processors": "cwi:forsaken_land_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    }
+  ]
+}

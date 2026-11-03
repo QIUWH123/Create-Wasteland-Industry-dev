@@ -1,0 +1,56 @@
+{
+  "name": "cwi:smoldering_barren/mid",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:sb/mid_1",
+        "processors": "cwi:smoldering_barren_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:sb/mid_2",
+        "processors": "cwi:smoldering_barren_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:sb/mid_3",
+        "processors": "cwi:smoldering_barren_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:sb/mid_4",
+        "processors": "cwi:smoldering_barren_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "cwi:sb/mid_5",
+        "processors": "cwi:smoldering_barren_weathering",
+        "override_liquid_settings": "apply_waterlogging"
+      }
+    }
+  ]
+}
