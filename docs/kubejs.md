@@ -14,6 +14,7 @@ API usage; they do not authorize new recipes or changes to progression.
 | Work | Reference |
 | --- | --- |
 | Decide where a script belongs, choose a schema, extend a generated family | This document |
+| Use `ingot('steel')`, `sheet('copper', 2)` or `molten('silicon', 90)` | [Material Lookups](#material-lookups) |
 | Register or modify items, blocks, fluids, food, armor, effects or creative tabs | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Handle player, block, entity, server or native events; edit loot; add tooltips | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Write vanilla, Create or addon recipes; inspect fields, defaults and constructors | [Recipe API](KUBEJS_RECIPE_API.md) |
@@ -108,7 +109,7 @@ Priority comments belong on the first line and are parsed as metadata:
 
 Higher-priority scripts load earlier within their script manager. Current shared
 imports use priority 10000; startup data and server utility helpers use 1000;
-`Recipes/BasicRecipe.js` uses 5; the legacy tag cleanup uses -10000. Preserve
+material lookup entrypoints use 900; `Recipes/BasicRecipe.js` uses 5; the legacy tag cleanup uses -10000. Preserve
 existing order rather than assuming filename order is the dependency contract.
 
 Top-level variables/functions are shared within their script manager. The
@@ -141,7 +142,7 @@ its optional dependency is installed or a production script uses its API.
 | --- | --- |
 | KubeJS / NeoForge / Minecraft | Events, builders, wrappers, components, tags, generated data and vanilla recipes; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [recipes](KUBEJS_RECIPE_API.md) |
 | Rhino | Java interop, collections, overloads and callback behavior; [interop](#rhino-and-java-interop) |
-| CWI Core | Eight native JSON schemas, additional schema constructors/components, three event hooks, machine/hammer/upgrade behavior, shadow settings, registration prevention; [Core](CWI_CORE_API.md) |
+| CWI Core | Native recipe schemas and additional constructors/components, three event hooks, machine/hammer/upgrade behavior, shadow settings, registration prevention; [Core](CWI_CORE_API.md) |
 | Create + KubeJS Create | Native processing factories, typed chance outputs, sequenced assembly and spout handlers; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Create Metallurgy | Melting, bulk melting, alloying, table/basin casting and specialized output wrappers; [recipes](KUBEJS_RECIPE_API.md) |
 | Vintage Improvements | Centrifugation, polishing, hammering, curving, coiling, turning, vibrating and additional installed schemas; [recipes](KUBEJS_RECIPE_API.md) |
@@ -231,10 +232,13 @@ and stack-only contracts; do not add `.toStack()` merely to route those calls
 through a callable factory. The API inventory retains native-value examples
 for their respective contracts.
 
-Raw fluid strings and fluid-tag inputs were verified in the installed Core's
-explicit `.fluidInputs(...)` / `.fluidOutputs(...)` fields and Create mixing.
-Core's mixed `.inputs(...)` / `.outputs(...)` try raw strings as items first,
-so retain explicit fluid identity there or use the explicit fluid fields.
+Raw fluid strings and fluid-tag inputs work in Create mixing. The Core machine
+schema update uses `(results, ingredients)` or `.results(...)` /
+`.ingredients(...)`; the former separate item/fluid setters are removed.
+Its mixed fields still try raw strings as items first, so use `Fluid(...)`
+there, including around `molten(...)` material strings. Blast-furnace results
+are fluid-only and accept raw fluid strings directly. See the
+[current machine schemas](CWI_CORE_API.md#native-machine-recipes).
 Always include the fluid amount: a bare fluid ID defaults to 1000 mB.
 Core-backed addon mixed inputs using `cwi:create_fluid_ingredient`, including
 Diesel Generators fermenting and TFMG vat recipes, require
@@ -377,6 +381,69 @@ The utility's return does not prove the registry ID exists. Helpers local to
 interaction handlers—particle resolvers, pipe toggles, lockpicking state and
 loot-table construction—remain implementation details; their source paths and
 named functions are indexed in the machine-readable inventory.
+
+### Material Lookups
+
+Use material keys from `global.materialTypes` directly in **startup, server
+and client scripts**. No import or per-file destructuring is needed.
+
+```js
+ingot('steel')
+ingot('steel', 3)
+sheet('steel')
+powder('copper', 2)
+molten('silicon', 90)
+```
+
+| Functions | Quantity | Result |
+| --- | --- | --- |
+| `ingot`, `nugget`, `sheet`, `rod`, `wire`, `spring`, `powder`, `block` | Optional positive integer count, default 1 | ID for one item; `Nx namespace:id` for larger counts |
+| `molten(material, amount)` | Required positive integer mB | `Nx namespace:fluid`, including `1x` |
+
+Every lookup reads the existing mapping; it does not construct an ID from a
+name or query a registry during registration. Nonstandard mappings work as
+defined: gold sheets are `create:golden_sheet`, silicon fluid is
+`kubejs:liquid_silicon`, and the diamond entry's `ingot` form is
+`minecraft:diamond`. Unknown keys, missing forms and invalid quantities throw
+an error identifying the lookup. There are no implicit aliases or tag outputs.
+
+These functions return strings, so the receiving API's normal constraints still
+apply. A field that needs a real stack, metadata, a bare ID or an optional form
+must receive that value explicitly:
+
+```js
+Item(powder('copper', 2)).withChance(0.25)
+Fluid(molten('steel', 90)).perTick(true)
+Item.of(ingot('steel'))
+getMaterial('silicon', 'fluid')
+```
+
+Keep nullable `getMaterial` checks and guarded material-family generators when
+forms are optional. Existing loops using `material.items` and `material.fluid`
+already follow the same map and need no extra wrapper. `getMaterial` is an
+existing server utility; startup and client code can read the map directly for
+optional forms or unsized fluid IDs.
+
+Implementation: [startup lookup](../kubejs/startup_scripts/Preload/MaterialLookup.js)
+owns validation and resolution on startup `global`; the startup functions and
+thin [server](../kubejs/server_scripts/Utils/Materials.js) and
+[client](../kubejs/client_scripts/Materials.js) entrypoints expose the names in
+each script manager. Keep their priority ahead of consumers and avoid local
+variables named after a helper when calling it in that scope. Keep literal
+mappings in the priority-1000 material table; the shorthand entrypoints load at
+priority 900 and are available to subsequent scripts.
+
+Edit `global.materialTypes` and restart to change a mapping. This redirects
+migrated consumers; it does not rename saved items or update static datapack
+JSON, assets, translation keys or quests. Some registrations follow the map,
+while powders, blocks and fluids also have explicit registration lists. Review
+those definitions and repair tags when changing material ownership. Recipe IDs,
+retired-mod removal targets and distinct source-mod alternatives deliberately
+retain their explicit identities.
+
+Check lookup behavior for available forms, quantities and invalid inputs.
+Native startup/reload comparisons remain necessary when migrating consumers
+or changing the map.
 
 ## Extend The Pack's Data Systems
 

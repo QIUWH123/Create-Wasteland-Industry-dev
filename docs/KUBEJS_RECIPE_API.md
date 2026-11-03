@@ -410,13 +410,29 @@ construction method; schema defaults alone do not prove equivalence.
 
 ### Native CWI Recipe Families
 
-The current pack calls all eight native families:
+The native families summarized here are:
 `cwi:blast_furnace_processing`, `cwi:mixing_vessel_mixing`, `cwi:incubating`,
 `cwi:block_conversion`, `cwi:depot_conversion`, `cwi:equipment_upgrade`,
 `cwi:corroding` and `cwi:sterilzing`. The last spelling is the actual installed
 ID. Read [CWI Core API](CWI_CORE_API.md) for their exact schemas, constraints,
 chance output types, catalyst tags, effects and examples. Do not duplicate
 those native serializers with old MBD2 scripts or a second JS implementation.
+
+The three machine factories use `(results, ingredients)` and the canonical
+`.results(value)` / `.ingredients(value)` setters; these replace the entire
+corresponding list. Old `.itemInputs(...)`, `.fluidInputs(...)`,
+`.itemOutputs(...)`, `.fluidOutputs(...)`, `.inputs(...)` and `.outputs(...)`
+are not registered by the current machine schemas. Use direct authored
+blast-furnace and mixing-vessel declarations rather than tables plus a
+forwarding loop. Keep the incubator's genuine microbe-variant generator.
+
+Material helpers return strings: `powder('iron')` works as an item ingredient,
+and `molten('steel', 90)` works in the furnace's fluid-only results. On mixed
+item/fluid sides, use an explicitly typed fluid value when needed, such as
+`Fluid('250x minecraft:water')`; the native union otherwise tries strings as
+items first. Item strings remain plain; chance or other metadata can use
+`Item(...)`. Follow the Core reference for field bounds and machine storage
+limits.
 
 ## Extended Item Application
 

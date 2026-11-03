@@ -16,7 +16,7 @@ external-game research has not been refreshed to newer releases.
 | Document | Use |
 | --- | --- |
 | [Development Standards](DEVELOPMENT_STANDARDS.md) | Required formatting, behavior safeguards, author decisions, privacy and validation rules for all contributors. |
-| [KubeJS API Reference](kubejs.md) | Start here: current installed integrations, lifecycle, raw recipe strings, descriptor boundaries, pack helpers, generated families, FTB integration and validation workflow. Replaces the historical `KUBEJS_ULTIMATE_GUIDE.md` and obsolete 2001.x signatures. |
+| [KubeJS API Reference](kubejs.md) | Start here: current installed integrations, lifecycle, material lookups, raw recipe strings, descriptor boundaries, pack helpers, generated families, FTB integration and validation workflow. Replaces the historical `KUBEJS_ULTIMATE_GUIDE.md` and obsolete 2001.x signatures. |
 | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) | All current event-call paths; registry builders, components, tags, generated data, interactions, loot, tooltips and recipe viewers. |
 | [Recipe API](KUBEJS_RECIPE_API.md) | Used and useful installed recipe schemas: constructor order, fields, defaults, codecs, units and limitations. |
 | [Item And Fluid API Proposal](ITEM_FLUID_API_PROPOSAL.md) | Historical callable-descriptor design and migration checks; the current KubeJS reference lists the installed subset and adopted recipe scripts. |

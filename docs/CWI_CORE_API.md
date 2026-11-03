@@ -2,7 +2,7 @@
 
 This reference documents the script-facing API of the installed CWI Core for Minecraft 1.21.1. Read [the main KubeJS reference](kubejs.md) for navigation, [events and builders](KUBEJS_EVENTS_AND_BUILDERS.md) for the surrounding KubeJS APIs, [addon recipe APIs](KUBEJS_RECIPE_API.md) for non-Core recipe fields, [development standards](DEVELOPMENT_STANDARDS.md) for pack conventions, and [the schema guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) for schema authoring.
 
-The reference was checked against `mods/cwi-0.1.0-dev+1.21.1.jar` on 30 October 2026. SHA-256: `aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825`. Its 182 Core class files matched the available compiled development classes byte for byte, allowing source inspection to supplement installed bytecode and resources. These checks establish the installed API; examples have not been exercised in a new Minecraft launch.
+The original reference was checked against `mods/cwi-0.1.0-dev+1.21.1.jar` on 30 October 2026 (SHA-256 `aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825`; 182 class files matched the available compiled development classes). The native machine schema sections were refreshed on 1 November against `mods/cwi-0.1.0-dev+1.21.1.build.20261101142700.jar` (SHA-256 `cae10a4f730b18c9bd1d4b8d3d70519af06541e5943f03655f1d6c280a243c78`): embedded schemas and matching compiled machine components/adapters establish their current signatures. This scoped refresh does not revalidate every other Core API. Example execution still requires a target-instance launch or reload.
 
 The extended manual item-application contract was refreshed on 2 November
 against `mods/cwi-0.1.0-dev+1.21.1.build.20261102144815.jar` (SHA-256
@@ -42,7 +42,7 @@ Core owns machine execution, charged hammer actions, equipment-upgrade crafting 
 | `CwiEvents.equipmentUpgrades(...)` | `server_scripts/` | Fresh definitions each server resource reload |
 | `event.recipes.cwi.*(...)` | Inside `ServerEvents.recipes(...)` | Server recipe reload |
 
-The installed JAR includes eight recipe-schema JSON resources: `blast_furnace_processing`, `mixing_vessel_mixing`, `incubating`, `block_conversion`, `depot_conversion`, `equipment_upgrade`, `corroding` and **`sterilzing`**. The last ID is intentionally spelled exactly as registered.
+The native recipe families covered here include: `blast_furnace_processing`, `mixing_vessel_mixing`, `incubating`, `block_conversion`, `depot_conversion`, `equipment_upgrade`, `corroding` and **`sterilzing`**. The last ID is intentionally spelled exactly as registered.
 
 ## Core Globals
 
@@ -227,38 +227,43 @@ event.recipes.cwi.mixing_vessel_mixing()
 event.recipes.cwi.incubating()
 ```
 
-All three also support the standard `(outputs, inputs)` constructor. Single entries or lists are accepted. For mixed item/fluid lists, use `Fluid.of(...)` for fluids so the wrapper can distinguish them from item IDs.
+All three also support `(results, ingredients)`, accepting a single entry or a list on either side. Use direct schema calls for authored blast-furnace and mixing-vessel recipes; do not put them in tables only to loop over and forward their fields. Keep actual family generators, including incubator microbe variants.
+
+Item/count strings and material lookups such as `powder('iron')` are accepted item values. Furnace results are fluid-only, so `molten('steel', 90)` or another explicit fluid-amount string works there. Mixed sides try ordinary strings as items first; use `Fluid(...)` or a native `Fluid.of(...)` value when fluid identity must be explicit. `Fluid(...)` also supports input tags; output tags are rejected.
 
 ```js
 ServerEvents.recipes(event => {
     event.recipes.cwi.mixing_vessel_mixing(
-        Fluid.of('kubejs:caustic_soda', 125),
-        ['kubejs:caustic_soda_powder', Fluid.of('kubejs:distilled_water', 125)]
+        Fluid('125x kubejs:caustic_soda'),
+        ['kubejs:caustic_soda_powder', Fluid('125x kubejs:distilled_water')]
     )
         .processingTime(20)
         .id('cwi:mixing_vessel/caustic_soda_fluid')
 })
 ```
 
-This expresses an existing [mixing-vessel recipe](../kubejs/server_scripts/Machines/MixingVessel.js) using the convenience constructor. It should replace that definition only during an intentional refactor; it must not be registered twice.
+This is the direct declaration pattern for the existing [mixing-vessel recipe](../kubejs/server_scripts/Machines/MixingVessel.js); do not register a duplicate beside production code.
 
-The fluent `.input(...)` / `.inputs(...)` methods replace the entire input side, and `.output(...)` / `.outputs(...)` replace the entire output side. They do **not** append. On mixed sides, this replaces both item and fluid channels. Explicit channel setters below change only their own channel.
+`.ingredients(value)` replaces the entire input list and `.results(value)` replaces the entire output list; neither appends. The current schemas do not register the old `.inputs(...)`, `.outputs(...)` or separate item/fluid channel setters.
 
 ### Fields And Setters
 
 | Saved key | Fluent setter | Available on | Default / bounds |
 | --- | --- | --- | --- |
-| `item_inputs` | `.itemInputs(list)` | All three | `[]`; at most 64 entries |
-| `fluid_inputs` | `.fluidInputs(list)` | Furnace, mixer | `[]`; at most 64 entries |
-| `item_outputs` | `.itemOutputs(list)` | Mixer, incubator | `[]`; at most 64 entries |
-| `fluid_outputs` | `.fluidOutputs(list)` | Furnace, mixer | `[]`; at most 64 entries |
+| `ingredients` | `.ingredients(value)` | All three | `[]`; mixed item/fluid for furnace and mixer, item-only for incubator |
+| `results` | `.results(value)` | All three | `[]`; fluid-only for furnace, mixed for mixer, item-only for incubator |
 | `processing_time` | `.processingTime(ticks)` | All three | `100`; positive integer |
 | `minimum_rpm` | `.minimumRpm(rpm)` | Mixer, incubator | `0`; finite nonnegative number |
 | `minimum_heat` | `.minimumHeat(value)` | Furnace | `0`; nonnegative integer |
+| `maximum_heat` | `.maximumHeat(value)` | Furnace | `2147483647`; at least the effective minimum heat |
 | `heat_requirement` | `.heatRequirement(value)` | Furnace | `'none'`; `'none'`, `'heated'` or `'superheated'` |
 | `incubation_display` | `.incubationDisplay(object)` | Incubator | Absent; see display reference |
+| `priority` | `.priority(value)` | Mixer | `0`; signed 32-bit integer |
+| `output_pools` | `.outputPool(entries)` | Mixer | `[]`; appends one weighted item-result pool, at most 64 pools |
 
-At least one input is required. The schema's 64-entry bound is a serialization limit, not a promise of 64 distinct physical slots/tanks. A recipe must fit the actual machine. Furnace output is fluid-only and it cannot require RPM. Mixer/incubator cannot require furnace heat. Incubator has no tanks and requires exactly one item-input entry with count one and `per_tick: false`.
+At least one input is required. The schema lists allow 128 entries overall, while native recipes limit each item/fluid channel to 64 entries. Counted ordinary item ingredients may expand into repeated entries; these limits do not promise 64 physical slots/tanks. A recipe must fit the actual machine. Furnace output is fluid-only and it cannot require RPM. Mixer/incubator cannot require furnace heat. Incubator has no tanks and requires exactly one item-input entry with count one and `per_tick: false`.
+
+`.outputPool(entries)` selects one complete item stack per pool using positive finite weights. `.showOutputs()` or `.showOutputs(boolean)` changes JEI visibility for the latest pool and must follow `.outputPool(...)`; visibility does not change its roll. Core standard `results` use chance, not weight. Advanced catalyst/tool/interval entry settings are mixer-only.
 
 | Physical storage | Installed capacity / automation rule |
 | --- | --- |
@@ -277,6 +282,7 @@ Furnace hatches expose inputs; the controller's front exposes fluid outputs. The
 | `cwi:machine_item_output` | Item stack, output chance and per-tick flag |
 | `cwi:machine_fluid_output` | Fluid stack, output chance and per-tick flag |
 | `cwi:incubation_display` | Microbe/preparation metadata |
+| `cwi:machine_output_pool` | One weighted item-result pool |
 | `cwi:hammer_drop` | Item-stack drop with per-item chance |
 | `cwi:upgrade_ingredient` | Counted crafting ingredient with consume/reuse and damage policy |
 | `cwi:processing_output` | Native Create rollable item output |
@@ -287,7 +293,7 @@ These component IDs can be referenced by schema definitions when the Core plugin
 
 | Channel | Simple value | Structured value |
 | --- | --- | --- |
-| Item input | `'2x minecraft:iron_ingot'` | `{ ingredient: '#c:ingots/iron', count: 2, chance: 1, per_tick: false }` |
+| Item input | `ingot('iron', 2)` or `'2x minecraft:iron_ingot'` | `{ ingredient: '#c:ingots/iron', count: 2, chance: 1, per_tick: false }` |
 | Item input | `'minecraft:iron_ingot'` | `{ item: 'minecraft:iron_ingot', count: 2 }` |
 | Fluid input | `Fluid.of('minecraft:water', 250)` | `{ ingredient: Fluid.of('minecraft:water', 250), amount: 250, chance: 1, per_tick: false }` |
 | Item output | `'2x minecraft:iron_ingot'` | `{ item: 'minecraft:iron_ingot', count: 2, chance: 0.5, per_tick: false }` |
@@ -296,11 +302,11 @@ These component IDs can be referenced by schema definitions when the Core plugin
 
 Counts and fluid amounts must be positive integers. `chance` defaults to `1` and must be finite in `0..1`. `per_tick` defaults to `false`. Provide `amount` explicitly for a structured fluid input; the outer value supplies its required quantity.
 
-Use these wrappers rather than assuming every legacy fluid JSON shape is native codec JSON. A map containing an `amount`/`fluid` key or a typed fluid object is classified as fluid on a mixed side. An ordinary string is classified as an item first.
+Use these wrappers rather than assuming every legacy fluid JSON shape is native codec JSON. Material lookups return strings, so `molten(...)` needs the same explicit fluid typing as another fluid string on a mixed side. A map containing an `amount`/`fluid` key or a typed fluid object is classified as fluid on a mixed side. An ordinary string is classified as an item first.
 
 ### Saved JSON Shapes
 
-KubeJS convenience values above are converted into these native entry shapes:
+Native saved recipes use `ingredients` and `results`, not the removed `item_inputs` / `fluid_inputs` / `item_outputs` / `fluid_outputs` keys. KubeJS convenience values above are converted into native entries such as these:
 
 ```json
 {
@@ -347,7 +353,7 @@ Core recipe components participate in KubeJS matching/replacement. A plain repla
 | --- | --- |
 | Mixing vessel | Accepts either rotation direction; finite speed, no overstress, `max(1, minimum_rpm) <= abs(RPM) <= 256`. Duration is `max(1, floor(processing_time * 256 / abs(RPM)))`; up to four batch copies |
 | Incubator | Accepts either direction; finite speed, no overstress, `max(64, minimum_rpm) <= abs(RPM) <= 256`. Duration stays `processing_time`; extra speed does not accelerate it |
-| Blast furnace | Native formed furnace and valid heat required; no kinetic input. Required heat is the greater of `minimum_heat` and the named heat-stage threshold |
+| Blast furnace | Native formed furnace and valid heat required; no kinetic input. Temperature must be at least the greater of `minimum_heat` and the named heat-stage threshold, and at most `maximum_heat` |
 
 Furnace named thresholds are `none: 0`, `heated: 1200`, `superheated: 1900` in Core's internal furnace-temperature units. Do not relabel these numbers as real-world Celsius without separately establishing that interpretation. `minimumHeat(...)` is an absolute threshold, distinct from Create's named burner stage.
 
@@ -357,19 +363,13 @@ Native fingerprints include semantic recipe contents. Changing a recipe during r
 
 ```js
 ServerEvents.recipes(event => {
-    event.recipes.cwi.blast_furnace_processing()
-        .itemInputs([
-            'kubejs:iron_powder',
-            'kubejs:limestone_powder',
-            'tfmg:coal_coke_dust'
-        ])
-        .fluidOutputs([
-            Fluid.of('kubejs:molten_pig_iron', 90),
-            Fluid.of('kubejs:molten_slag', 20)
-        ])
+    event.recipes.cwi.blast_furnace_processing(
+        ['90x kubejs:molten_pig_iron', '20x kubejs:molten_slag'],
+        [powder('iron'), 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
+    )
         .processingTime(300)
-        .heatRequirement('superheated')
-        .id('cwi:industrial_blasting/iron_powder_to_pig_iron')
+        .superheated()
+        .id('cwi:industrial_blasting/iron_powder_to_pig_iron_superheated')
 })
 ```
 
@@ -385,9 +385,10 @@ ServerEvents.recipes(event => {
         microbe.variants.forEach(variant => {
             const plate = `${variant.trait}_${microbe.name}_agar_plate`
 
-            event.recipes.cwi.incubating()
-                .itemInputs([{ ingredient: `kubejs:sealed_${plate}`, count: 1 }])
-                .itemOutputs([{ item: `kubejs:cultured_${plate}` }])
+            event.recipes.cwi.incubating(
+                `kubejs:cultured_${plate}`,
+                `kubejs:sealed_${plate}`
+            )
                 .processingTime(variant.time)
                 .minimumRpm(64)
                 .incubationDisplay({
