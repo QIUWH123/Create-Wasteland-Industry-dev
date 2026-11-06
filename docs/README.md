@@ -20,11 +20,13 @@ external-game research has not been refreshed to newer releases.
 | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) | All current event-call paths; registry builders, components, tags, generated data, interactions, loot, tooltips and recipe viewers. |
 | [Recipe API](KUBEJS_RECIPE_API.md) | Used and useful installed recipe schemas: constructor order, fields, defaults, codecs, units and limitations. |
 | [Item And Fluid API Proposal](ITEM_FLUID_API_PROPOSAL.md) | Historical callable-descriptor design and migration checks; the current KubeJS reference lists the installed subset and adopted recipe scripts. |
-| [CWI Core API](CWI_CORE_API.md) | Native machine/hammer/upgrade/fan schemas, events, bindings, models, shadows, tags and addon compatibility. |
+| [Core mod documentation](core_mods/INDEX.md) | Local guides for CWI native mods, including Core and Weather; excluded from GitHub. |
+| [CWI Weather](core_mods/CWI_WEATHER.md) | Installed ash visual preview, commands, dependencies, configuration, assets, compatibility and automated versus in-game evidence. |
+| [CWI Core API](core_mods/CWI_CORE_API.md) | Native machine/hammer/upgrade/fan schemas, events, bindings, models, shadows, tags and addon compatibility. |
 | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Mihono tutorial lessons, current 2101 schema registration, components, constructors and schema ownership. |
 | [Tag Reference](TAG_REFERENCE.md) | Current item, equipment, block, fluid and other-registry tags: assignments, native effects, ingredient uses, dormant integrations and groups without identified consumers. |
 | [Historical 2101 Port Plan](superpowers/plans/KUBEJS_2101_PORT_PLAN.md) | Earlier migration intent and constraints; not a current execution checklist or completion report. |
-| [Native Menu Port](CWI_MENU_PORT_DESIGN.md) | Legacy FancyMenu audit and native menu implementation in the separate `cwi-menu-1.21.1` IDEA project. Build/contracts and minimal-client smoke launch pass; full-pack acceptance remains pending. |
+| [CWI Menu](core_mods/CWI_MENU.md) | Maintained local guide: title/loading behavior, supported versions, configuration/resource examples, asset ownership, compatibility and separate automated/in-game verification status. Includes the relocated legacy audit; full-pack acceptance remains pending. |
 
 ## Design And Production Research
 

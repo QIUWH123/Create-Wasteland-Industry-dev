@@ -8647,7 +8647,7 @@
                 "call_sites": 2
             },
             "CwiEvents.blockRegistration": {
-                "reference": "docs/CWI_CORE_API.md#block-registration",
+                "reference": "docs/core_mods/CWI_CORE_API.md#block-registration",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
@@ -8894,42 +8894,42 @@
                 "call_sites": 1
             },
             "cwi:blast_furnace_processing": {
-                "reference": "docs/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:block_conversion": {
-                "reference": "docs/CWI_CORE_API.md#hammer-conversion-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#hammer-conversion-recipes",
                 "status": "documented_current_source",
                 "call_sites": 12
             },
             "cwi:corroding": {
-                "reference": "docs/CWI_CORE_API.md#fan-processing-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#fan-processing-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:depot_conversion": {
-                "reference": "docs/CWI_CORE_API.md#hammer-conversion-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#hammer-conversion-recipes",
                 "status": "documented_current_source",
                 "call_sites": 9
             },
             "cwi:equipment_upgrade": {
-                "reference": "docs/CWI_CORE_API.md#equipment-upgrade-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#equipment-upgrade-recipes",
                 "status": "documented_current_source",
                 "call_sites": 6
             },
             "cwi:incubating": {
-                "reference": "docs/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:mixing_vessel_mixing": {
-                "reference": "docs/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:sterilzing": {
-                "reference": "docs/CWI_CORE_API.md#fan-processing-recipes",
+                "reference": "docs/core_mods/CWI_CORE_API.md#fan-processing-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
@@ -9412,35 +9412,35 @@
         "embedded_schema_resources": {
             "cwi:blast_furnace_processing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:block_conversion": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:corroding": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:depot_conversion": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:equipment_upgrade": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:incubating": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:mixing_vessel_mixing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "cwi:sterilzing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/CWI_CORE_API.md"
+                "reference": "docs/core_mods/CWI_CORE_API.md"
             },
             "create:item_application": {
                 "classification": "documented_concrete_schema",

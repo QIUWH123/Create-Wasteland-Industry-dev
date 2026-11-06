@@ -478,7 +478,7 @@ installed/reviewed JAR fingerprints and existing roll evidence were also checked
 These checks exercise native infrastructure, not the unimplemented descriptor
 bindings, adapters or their client presentation. No game launch was performed.
 
-See [Recipe API](KUBEJS_RECIPE_API.md), [CWI Core API](CWI_CORE_API.md),
+See [Recipe API](KUBEJS_RECIPE_API.md), [CWI Core API](core_mods/CWI_CORE_API.md),
 [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) and
 [Development Standards](DEVELOPMENT_STANDARDS.md) for the inspected current
 contracts. Source/binary inspection supports the design; implementation tests

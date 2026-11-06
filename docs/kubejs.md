@@ -19,7 +19,7 @@ API usage; they do not authorize new recipes or changes to progression.
 | Handle player, block, entity, server or native events; edit loot; add tooltips | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Write vanilla, Create or addon recipes; inspect fields, defaults and constructors | [Recipe API](KUBEJS_RECIPE_API.md) |
 | Add a schema for an unsupported serializer | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) |
-| Use CWI machines, hammers, upgrades, registration blocking or item shadows | [CWI Core API](CWI_CORE_API.md) |
+| Use CWI machines, hammers, upgrades, registration blocking or item shadows | [CWI Core API](core_mods/CWI_CORE_API.md) |
 | Inspect a tag's membership, effect or consumer | [Tag Reference](TAG_REFERENCE.md) |
 | Apply formatting, chemistry rules, exclusions and author decisions | [Development Standards](DEVELOPMENT_STANDARDS.md) |
 | Check which source/JAR inputs and calls this reference covers | [API Inventory](audit/KUBEJS_API_INVENTORY.json) |
@@ -63,7 +63,7 @@ aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825
 
 The manual item-application sections were refreshed on 2 November against
 `cwi-0.1.0-dev+1.21.1.build.20261102144815.jar`; its fingerprint and the scoped
-runtime contract are in [Core API](CWI_CORE_API.md#extended-manual-item-application).
+runtime contract are in [Core API](core_mods/CWI_CORE_API.md#extended-manual-item-application).
 This refresh does not turn the older full inventory into a new runtime audit.
 
 The earlier `891d70...` Core fingerprint identifies a previous artifact, not
@@ -142,18 +142,18 @@ its optional dependency is installed or a production script uses its API.
 | --- | --- |
 | KubeJS / NeoForge / Minecraft | Events, builders, wrappers, components, tags, generated data and vanilla recipes; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [recipes](KUBEJS_RECIPE_API.md) |
 | Rhino | Java interop, collections, overloads and callback behavior; [interop](#rhino-and-java-interop) |
-| CWI Core | Native recipe schemas and additional constructors/components, three event hooks, machine/hammer/upgrade behavior, shadow settings, registration prevention; [Core](CWI_CORE_API.md) |
+| CWI Core | Native recipe schemas and additional constructors/components, three event hooks, machine/hammer/upgrade behavior, shadow settings, registration prevention; [Core](core_mods/CWI_CORE_API.md) |
 | Create + KubeJS Create | Native processing factories, typed chance outputs, sequenced assembly and spout handlers; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Create Metallurgy | Melting, bulk melting, alloying, table/basin casting and specialized output wrappers; [recipes](KUBEJS_RECIPE_API.md) |
 | Vintage Improvements | Centrifugation, polishing, hammering, curving, coiling, turning, vibrating and additional installed schemas; [recipes](KUBEJS_RECIPE_API.md) |
 | Create Diesel Generators | Hammering/wire cutting, distillation, fermenting, compression molding and plugin events; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Create Addition | Rolling, charging and liquid burning; [recipes](KUBEJS_RECIPE_API.md) |
-| TFMG | Distillation, coking and vat machines, including Core schema/compatibility support; [recipes](KUBEJS_RECIPE_API.md), [Core](CWI_CORE_API.md) |
+| TFMG | Distillation, coking and vat machines, including Core schema/compatibility support; [recipes](KUBEJS_RECIPE_API.md), [Core](core_mods/CWI_CORE_API.md) |
 | Ratatouille | Demolding and threshing; [recipes](KUBEJS_RECIPE_API.md) |
-| Extended Create item application | Core-backed manual recipes, item costs, empty hands and conditional actions in `Recipes/ItemApplication.js`; [recipes](KUBEJS_RECIPE_API.md#extended-item-application), [Core](CWI_CORE_API.md#extended-manual-item-application) |
+| Extended Create item application | Core-backed manual recipes, item costs, empty hands and conditional actions in `Recipes/ItemApplication.js`; [recipes](KUBEJS_RECIPE_API.md#extended-item-application), [Core](core_mods/CWI_CORE_API.md#extended-manual-item-application) |
 | LootJS | Loot modifiers, independent groups/pools, count/damage/weight/conditions; [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
-| JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](CWI_CORE_API.md) |
-| ShadowDrop | Item shadow behavior through Core's integration; [Core](CWI_CORE_API.md) |
+| JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](core_mods/CWI_CORE_API.md) |
+| ShadowDrop | Item shadow behavior through Core's integration; [Core](core_mods/CWI_CORE_API.md) |
 | Rubberworks / NeoEcoAE | Installed processing schemas available for future recipes; availability is distinguished from current pack calls; [recipes](KUBEJS_RECIPE_API.md) |
 | FTB Quests / Teams | Installed events and quest-progress wrappers; currently no quest scripts; [FTB integration](#ftb-quests-and-teams) |
 | ProbeJS | Generate fresh editor definitions and inspect types; [development workflow](#development-workflow) |
@@ -238,7 +238,7 @@ schema update uses `(results, ingredients)` or `.results(...)` /
 Its mixed fields still try raw strings as items first, so use `Fluid(...)`
 there, including around `molten(...)` material strings. Blast-furnace results
 are fluid-only and accept raw fluid strings directly. See the
-[current machine schemas](CWI_CORE_API.md#native-machine-recipes).
+[current machine schemas](core_mods/CWI_CORE_API.md#native-machine-recipes).
 Always include the fluid amount: a bare fluid ID defaults to 1000 mB.
 Core-backed addon mixed inputs using `cwi:create_fluid_ingredient`, including
 Diesel Generators fermenting and TFMG vat recipes, require
@@ -463,7 +463,7 @@ recipes and IDs. Preserve the spelling of exported keys, including
 | `global.oreTypes` | Existing ore variant/drop/crushed/powder definitions consumed by compatibility processing |
 | `global.microbes` | Species name/colors and `variants` with trait, time, count and ordered deploying/filling `steps`; incubator recipes and item families |
 | `global.apples` | Material apple definitions and their normal/charged/enchanted food effects; see [foods.js](../kubejs/startup_scripts/Items/foods.js) |
-| `global.hammers` | Native hammer material stats, tiers and cooldowns; [Core API](CWI_CORE_API.md) |
+| `global.hammers` | Native hammer material stats, tiers and cooldowns; [Core API](core_mods/CWI_CORE_API.md) |
 | `global.buddingGrowRecipes` | Fluid amount, growth chance and multiplier definitions for the registered Create spout handler |
 | `global.pipePileDefinitions`, `global.frameMaterials`, `global.variantSettings`, `global.colors` | Generated building shapes, frame material lists and variants; definitions alone do not imply independent mechanics |
 | `global.moltenMetals`, `specialFluids`, `thickFluids`, `thinFluids`, `normalFluids`, `chemicalFluids`, `gases` | Ordered fluid-family definitions consumed by [fluid.js](../kubejs/startup_scripts/Fluids/fluid.js) |

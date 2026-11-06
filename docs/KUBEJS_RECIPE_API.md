@@ -8,7 +8,7 @@ pack creates or intends to use it.
 
 Start with [the main reference](kubejs.md) for lifecycle, typed values and
 [pack generators](kubejs.md#pack-recipe-helpers). Read
-[CWI Core API](CWI_CORE_API.md) for native machine, hammer, fan and equipment
+[CWI Core API](core_mods/CWI_CORE_API.md) for native machine, hammer, fan and equipment
 contracts. Use [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) when adding
 support for another serializer; a schema does not implement a machine.
 
@@ -414,7 +414,7 @@ The native families summarized here are:
 `cwi:blast_furnace_processing`, `cwi:mixing_vessel_mixing`, `cwi:incubating`,
 `cwi:block_conversion`, `cwi:depot_conversion`, `cwi:equipment_upgrade`,
 `cwi:corroding` and `cwi:sterilzing`. The last spelling is the actual installed
-ID. Read [CWI Core API](CWI_CORE_API.md) for their exact schemas, constraints,
+ID. Read [CWI Core API](core_mods/CWI_CORE_API.md) for their exact schemas, constraints,
 chance output types, catalyst tags, effects and examples. Do not duplicate
 those native serializers with old MBD2 scripts or a second JS implementation.
 
@@ -518,7 +518,7 @@ Commands, delayed callbacks and arbitrary script functions are not action types.
 The runtime applies its block mode/native results, supplemental drops and item
 costs before the ordered `actions` list. Put related conditional changes in one
 `if` action rather than replacing one shared roll with separate result chances.
-See [Core API](CWI_CORE_API.md#extended-manual-item-application) for the installed
+See [Core API](core_mods/CWI_CORE_API.md#extended-manual-item-application) for the installed
 artifact and runtime boundary.
 
 ## Available Installed Extensions

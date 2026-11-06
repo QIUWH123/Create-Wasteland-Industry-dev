@@ -185,7 +185,7 @@ It also augments Create item application with manual interaction data.
 Core also patches selected existing schemas: empty outputs for certain Vintage
 recipes, optional smithing templates and empty entity-melting inputs. See
 [the exact catalogue](KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas) and
-[CWI Core API](CWI_CORE_API.md) before adding a competing schema.
+[CWI Core API](core_mods/CWI_CORE_API.md) before adding a competing schema.
 
 Changing an existing schema can affect every inherited recipe, matching and
 replacement, not just the new factory caller. `event.custom(...)` can still

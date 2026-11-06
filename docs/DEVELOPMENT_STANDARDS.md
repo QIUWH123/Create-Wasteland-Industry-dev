@@ -155,3 +155,7 @@ For documentation-only work, validate links, filenames, JSON evidence, privacy, 
 - [ ] Recipe ordering changes are limited to behavior-independent removal lists.
 - [ ] Schema builders and native item/fluid values preserve the serializer contract and behavior.
 - [ ] `git diff --check` and runtime or Rhino validation were completed where available.
+
+## Native Mod Documentation
+
+Modding agents must maintain the important behavior, changes, dependencies, KubeJS APIs, assets, compatibility limits and validation status of their mods. CWI Core documentation belongs in `docs/core_mods/`; keep the pack index linked to that directory. Documentation changes do not authorize gameplay edits.

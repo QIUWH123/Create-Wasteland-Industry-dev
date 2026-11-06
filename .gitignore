@@ -48,3 +48,6 @@
 !/config/vintageimprovements-client.toml
 !/config/vintageimprovements-common.toml
 !/config/vintageimprovements-server.toml
+
+# Local native-mod documentation
+/docs/core_mods/

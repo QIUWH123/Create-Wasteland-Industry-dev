@@ -6,7 +6,7 @@ systems. Recipe factories and their JSON fields are documented in
 [Recipe API](KUBEJS_RECIPE_API.md) and
 [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md). Native machines, hammers,
 shadow properties and registration filters are documented in
-[CWI Core API](CWI_CORE_API.md). Start with [the main reference](kubejs.md) for
+[CWI Core API](core_mods/CWI_CORE_API.md). Start with [the main reference](kubejs.md) for
 pack helpers, file placement and the complete coverage inventory.
 
 ## Evidence And Scope
@@ -133,7 +133,7 @@ does not prove that the handler executed in a running game.
 | `BlockEvents.modification` | Startup | Existing block properties and Core shadow properties |
 | `CreateEvents.spoutHandler` | Startup | Block filling and budding catalysts |
 | `NativeEvents.onEvent` | Startup | NeoForge portal-spawn cancellation |
-| `CwiEvents.blockRegistration` | Startup | Native block registration filters; see [Core API](CWI_CORE_API.md) |
+| `CwiEvents.blockRegistration` | Startup | Native block registration filters; see [Core API](core_mods/CWI_CORE_API.md) |
 | `ServerEvents.recipes` | Server resources | All recipe families; see [Recipe API](KUBEJS_RECIPE_API.md) |
 | `ServerEvents.tags` | Server resources | Item, block and fluid tags |
 | `ServerEvents.generateData` | Server resources | `after_mods` furnace-fuel data |
@@ -210,7 +210,7 @@ item class. These are the practical types used by current registrations:
 | Omitted | KubeJS's ordinary `ItemBuilder` |
 | `sword`, `pickaxe`, `axe`, `shovel`, `hoe` | KubeJS tool builders; full IDs use `kubejs:` |
 | `helmet`, `chestplate`, `leggings`, `boots` | KubeJS armor builders; full IDs use `kubejs:` |
-| `hammer` / `kubejs:hammer` | CWI Core's native hammer builder; see [Core API](CWI_CORE_API.md) |
+| `hammer` / `kubejs:hammer` | CWI Core's native hammer builder; see [Core API](core_mods/CWI_CORE_API.md) |
 | `create:sequenced_assembly` | KubeJS Create builder for Create's native incomplete assembly item |
 
 `create:sequenced_assembly` creates a `SequencedAssemblyItem`, which is
@@ -318,7 +318,7 @@ For Core hammers, an explicit model generator owns the whole model and bypasses
 automatic charged-model generation. Ordinary material hammers therefore use
 `texture(...)`, stone retains `chargedTexture(1, ...)`, and the distinct steel
 pipe uses `chargeModels(false)` with its authored model. See
-[Core API](CWI_CORE_API.md) before editing hammer registration.
+[Core API](core_mods/CWI_CORE_API.md) before editing hammer registration.
 
 ### Item Modification
 
@@ -449,7 +449,7 @@ exposes these installed setters:
 - `setIsRandomlyTicking(boolean)`, `setRandomTickCallback(callback)`
 
 Core extends the builders/modification objects with shadow settings such as
-`shadowAmount` and `shadowColor`; use [its API chapter](CWI_CORE_API.md) for
+`shadowAmount` and `shadowColor`; use [its API chapter](core_mods/CWI_CORE_API.md) for
 the installed signatures and semantics.
 
 ### Stone Generation Contract
@@ -1026,7 +1026,7 @@ are data-driven manual recipes, not a new KubeJS event or an additional
 `BlockEvents.rightClicked` implementation. Core selects one matching recipe
 and executes it server-side. See
 [the recipe methods and actions](KUBEJS_RECIPE_API.md#extended-item-application)
-and [Core runtime boundaries](CWI_CORE_API.md#extended-manual-item-application).
+and [Core runtime boundaries](core_mods/CWI_CORE_API.md#extended-manual-item-application).
 
 Core's `sneaking` and `chance` fields are validated recipe data. They do not
 require startup condition registration or retained script callbacks. Item
