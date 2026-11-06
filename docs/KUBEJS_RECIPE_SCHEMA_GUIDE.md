@@ -19,7 +19,7 @@ The current API descriptions were checked against these installed files:
 - `mods/rhino-2101.2.7-build.85.jar`
 - `mods/ProbeJS-8.0.3.jar`
 - Installed CWI Core, Vintage Improvements, Create Addition, Create Diesel
-  Generators, TFMG, Ratatouille, Petrochem, Rubberworks and NeoEcoAE
+  Generators, TFMG, Ratatouille, Rubberworks and NeoEcoAE
   integrations catalogued in [Recipe API](KUBEJS_RECIPE_API.md)
 - Current `kubejs/server_scripts/Recipes/BasicRecipe.js` and its consumers
 
@@ -183,9 +183,9 @@ mod is loaded and that type's schema is unknown or missing. It supplies Create
 Addition, Create Diesel Generators, TFMG and Ratatouille processing schemas.
 It also augments Create item application with manual interaction data.
 Core also patches selected existing schemas: empty outputs for certain Vintage
-recipes, optional smithing templates, empty entity-melting inputs, and ID-or-tag
-Petrochem biome references. See [the exact catalogue](KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas)
-and [CWI Core API](CWI_CORE_API.md) before adding a competing schema.
+recipes, optional smithing templates and empty entity-melting inputs. See
+[the exact catalogue](KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas) and
+[CWI Core API](CWI_CORE_API.md) before adding a competing schema.
 
 Changing an existing schema can affect every inherited recipe, matching and
 replacement, not just the new factory caller. `event.custom(...)` can still

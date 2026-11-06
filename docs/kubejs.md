@@ -50,7 +50,7 @@ IDs from that projection. It is not a complete current-runtime dump.
 | Create Addition | 1.6.0 |
 | TFMG | 1.3.2a-community |
 | Ratatouille | 1.4.0; recipe namespace `ratatouille` |
-| Petrochem / Rubberworks | 1.3.3 / 1.1.4 |
+| Rubberworks | 1.1.4 |
 | NeoEcoAE | 21.2.12 |
 | FTB Quests / Teams / XMod Compat | 2101.1.37 / 2101.1.11 / 21.1.13 |
 | LDLib2 | 2.2.44 |
@@ -154,7 +154,7 @@ its optional dependency is installed or a production script uses its API.
 | LootJS | Loot modifiers, independent groups/pools, count/damage/weight/conditions; [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](CWI_CORE_API.md) |
 | ShadowDrop | Item shadow behavior through Core's integration; [Core](CWI_CORE_API.md) |
-| Petrochem / Rubberworks / NeoEcoAE | Installed processing schemas available for future recipes; availability is distinguished from current pack calls; [recipes](KUBEJS_RECIPE_API.md) |
+| Rubberworks / NeoEcoAE | Installed processing schemas available for future recipes; availability is distinguished from current pack calls; [recipes](KUBEJS_RECIPE_API.md) |
 | FTB Quests / Teams | Installed events and quest-progress wrappers; currently no quest scripts; [FTB integration](#ftb-quests-and-teams) |
 | ProbeJS | Generate fresh editor definitions and inspect types; [development workflow](#development-workflow) |
 | PonderJS | Available but current pack Ponder scripts are unported; [events](KUBEJS_EVENTS_AND_BUILDERS.md) |

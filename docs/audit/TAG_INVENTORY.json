@@ -260,7 +260,6 @@
         "mods/neoecoae-21.2.12.jar": "b0929655d36f4912179f7ca0d4e9ce22c7b3d2d20d1b81b913e672925d9e01db",
         "mods/noisium-neoforge-2.7.0+mc1.21-1.21.1.jar": "ca097cd53fcdabecbcbf22e2515eb1956f313f094cd3a0506800ebf239e255f9",
         "mods/particlerain-4.0.2+1.21.1-neoforge.jar": "b867cdd76eda04909fd71ba5a32a55a682611451b8b6d26f55ed483246c97640",
-        "mods/petrochem-neoforge-1.21.1-1.3.3.jar": "b387734243bc27b1195253e5b73ac1db5f92fa70149d5443d9a5f890f44a3b82",
         "mods/ponderjs-neoforge-1.21.1-2.4.0.jar": "d9139c619cb0fa0a0a3058001c4ca993ecdf955c9aa8a81640bc24702b443466",
         "mods/powergrid-mc1.21.1-0.6.2.jar": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7",
         "mods/prickle-neoforge-1.21.1-21.1.11.jar": "ccf46c442ed3c7fe41ad056f0940560829ec4dd88360985dfacd78f4614eb167",
@@ -1495,7 +1494,6 @@
                 "neoecoae:raw_aluminum_block",
                 "neoecoae:raw_tungsten_block",
                 "neoecoae:tungsten_block",
-                "petrochem:steel_block",
                 "rusticdelight:bell_pepper_black_crate",
                 "rusticdelight:bell_pepper_blue_crate",
                 "rusticdelight:bell_pepper_green_crate",
@@ -1528,7 +1526,7 @@
                 "vintageimprovements:sulfur_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 93
+            "member_count": 92
         },
         {
             "registry": "block",
@@ -3535,7 +3533,6 @@
                 "neoecoae:raw_aluminum_block",
                 "neoecoae:raw_tungsten_block",
                 "neoecoae:tungsten_block",
-                "petrochem:steel_block",
                 "rusticdelight:bell_pepper_black_crate",
                 "rusticdelight:bell_pepper_blue_crate",
                 "rusticdelight:bell_pepper_green_crate",
@@ -3568,7 +3565,7 @@
                 "vintageimprovements:sulfur_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 92
+            "member_count": 91
         },
         {
             "registry": "block",
@@ -4171,10 +4168,9 @@
             "members": [
                 "createmetallurgy:steel_block",
                 "createnuclear:steel_block",
-                "petrochem:steel_block",
                 "tfmg:steel_block"
             ],
-            "member_count": 4
+            "member_count": 3
         },
         {
             "registry": "block",
@@ -14352,26 +14348,6 @@
                 "neoecoae:storage_vent",
                 "neoecoae:tungsten_block",
                 "neoecoae:tungsten_ore",
-                "petrochem:asphalt",
-                "petrochem:basin_shroud",
-                "petrochem:distillation_controller",
-                "petrochem:distillation_output",
-                "petrochem:electrolyzer",
-                "petrochem:flarestack",
-                "petrochem:glass_fluid_pipe",
-                "petrochem:medium_engine",
-                "petrochem:pumpjack_arm",
-                "petrochem:pumpjack_crank",
-                "petrochem:pumpjack_well",
-                "petrochem:small_engine",
-                "petrochem:steel_block",
-                "petrochem:steel_fluid_pipe",
-                "petrochem:steel_fluid_tank",
-                "petrochem:steel_fluid_valve",
-                "petrochem:steel_pump",
-                "petrochem:steel_smart_fluid_pipe",
-                "petrochem:straight_steel_fluid_pipe",
-                "petrochem:turbine",
                 "powergrid:alarm_bell",
                 "powergrid:andesite_encased_crt",
                 "powergrid:basin_heater",
@@ -15051,7 +15027,7 @@
                 "vintageimprovements:vanadium_block",
                 "vintageimprovements:vibrating_table"
             ],
-            "member_count": 4302
+            "member_count": 4282
         },
         {
             "registry": "block",
@@ -16495,7 +16471,6 @@
                 "minecraft:gold_block",
                 "minecraft:iron_block",
                 "minecraft:netherite_block",
-                "petrochem:steel_block",
                 "tfmg:aluminum_block",
                 "tfmg:cast_iron_block",
                 "tfmg:constantan_block",
@@ -16506,7 +16481,7 @@
                 "tfmg:steel_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 19
+            "member_count": 18
         },
         {
             "registry": "block",
@@ -18728,7 +18703,6 @@
                 "neoecoae:storage_vent",
                 "neoecoae:tungsten_block",
                 "neoecoae:tungsten_ore",
-                "petrochem:steel_block",
                 "tfmg:aluminum_block",
                 "tfmg:aluminum_frame_lower_eaves",
                 "tfmg:aluminum_frame_panel",
@@ -18984,7 +18958,7 @@
                 "vintageimprovements:sulfur_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 820
+            "member_count": 819
         },
         {
             "registry": "block",
@@ -19198,7 +19172,6 @@
                 "neoecoae:raw_tungsten_block",
                 "neoecoae:tungsten_block",
                 "neoecoae:tungsten_ore",
-                "petrochem:steel_block",
                 "tfmg:aluminum_block",
                 "tfmg:cast_iron_block",
                 "tfmg:constantan_block",
@@ -19218,7 +19191,7 @@
                 "tfmg:steel_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 162
+            "member_count": 161
         },
         {
             "registry": "block",
@@ -19789,7 +19762,6 @@
                 "neoecoae:storage_vent",
                 "neoecoae:tungsten_block",
                 "neoecoae:tungsten_ore",
-                "petrochem:steel_block",
                 "tfmg:aluminum_block",
                 "tfmg:aluminum_frame_lower_eaves",
                 "tfmg:aluminum_frame_panel",
@@ -20045,7 +20017,7 @@
                 "vintageimprovements:sulfur_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 820
+            "member_count": 819
         },
         {
             "registry": "block",
@@ -21289,8 +21261,6 @@
                 "minersdelight:glazed_arachnid_limbs",
                 "minersdelight:sticky_basket",
                 "minersdelight:stuffed_squid",
-                "petrochem:distillation_controller",
-                "petrochem:electrolyzer",
                 "powergrid:andesite_encased_crt",
                 "powergrid:brass_encased_crt",
                 "powergrid:ceiling_tile",
@@ -21438,7 +21408,7 @@
                 "vintageimprovements:vacuum_chamber",
                 "vintageimprovements:vibrating_table"
             ],
-            "member_count": 1021,
+            "member_count": 1019,
             "review": {
                 "status": "native-active",
                 "effect": "Supplies the effective-block set of the corresponding digger Tool rules. With requiresCorrectToolForDrops, correct tool affects drops; tag alone does not set that property.",
@@ -24609,26 +24579,6 @@
                 "neoecoae:storage_vent",
                 "neoecoae:tungsten_block",
                 "neoecoae:tungsten_ore",
-                "petrochem:asphalt",
-                "petrochem:basin_shroud",
-                "petrochem:distillation_controller",
-                "petrochem:distillation_output",
-                "petrochem:electrolyzer",
-                "petrochem:flarestack",
-                "petrochem:glass_fluid_pipe",
-                "petrochem:medium_engine",
-                "petrochem:pumpjack_arm",
-                "petrochem:pumpjack_crank",
-                "petrochem:pumpjack_well",
-                "petrochem:small_engine",
-                "petrochem:steel_block",
-                "petrochem:steel_fluid_pipe",
-                "petrochem:steel_fluid_tank",
-                "petrochem:steel_fluid_valve",
-                "petrochem:steel_pump",
-                "petrochem:steel_smart_fluid_pipe",
-                "petrochem:straight_steel_fluid_pipe",
-                "petrochem:turbine",
                 "powergrid:alarm_bell",
                 "powergrid:andesite_encased_crt",
                 "powergrid:basin_heater",
@@ -25227,7 +25177,7 @@
                 "vintageimprovements:vanadium_block",
                 "vintageimprovements:vibrating_table"
             ],
-            "member_count": 3527,
+            "member_count": 3507,
             "review": {
                 "status": "native-active",
                 "effect": "Supplies the effective-block set of the corresponding digger Tool rules. With requiresCorrectToolForDrops, correct tool affects drops; tag alone does not set that property.",
@@ -29404,7 +29354,6 @@
                 "neoecoae:black_tungsten_alloy_casing",
                 "neoecoae:raw_aluminum_block",
                 "neoecoae:tungsten_block",
-                "petrochem:steel_block",
                 "tfmg:aluminum_block",
                 "tfmg:cast_iron_block",
                 "tfmg:constantan_block",
@@ -29424,7 +29373,7 @@
                 "tfmg:steel_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 114,
+            "member_count": 113,
             "review": {
                 "status": "native-active-via-nested-tags",
                 "effect": "Feeds vanilla incorrect_for_* block tags, which are consumed by Tool deny-drop rules. Current 1.21.1 tool tiers use incorrect_for_* tags rather than a numeric mining-level check.",
@@ -39720,12 +39669,10 @@
             "tag": "c:crude_oil",
             "members": [
                 "createdieselgenerators:crude_oil",
-                "petrochem:flowing_petroleum",
-                "petrochem:petroleum",
                 "tfmg:crude_oil",
                 "tfmg:flowing_crude_oil"
             ],
-            "member_count": 5,
+            "member_count": 3,
             "review": {
                 "status": "live_native",
                 "assignment_evidence": "Native common crude oil tag resources",
@@ -39743,12 +39690,10 @@
             "members": [
                 "createdieselgenerators:diesel",
                 "createdieselgenerators:flowing_diesel",
-                "petrochem:diesel",
-                "petrochem:flowing_diesel",
                 "tfmg:diesel",
                 "tfmg:flowing_diesel"
             ],
-            "member_count": 6,
+            "member_count": 4,
             "review": {
                 "status": "live_fuel_resource",
                 "assignment_evidence": "Native c: fluid tag resources in installed jars",
@@ -39849,12 +39794,10 @@
             "members": [
                 "createdieselgenerators:flowing_gasoline",
                 "createdieselgenerators:gasoline",
-                "petrochem:flowing_gasoline",
-                "petrochem:gasoline",
                 "tfmg:flowing_gasoline",
                 "tfmg:gasoline"
             ],
-            "member_count": 6,
+            "member_count": 4,
             "review": {
                 "status": "live_fuel_resource",
                 "assignment_evidence": "Native c: fluid tag resources in installed jars",
@@ -39918,12 +39861,6 @@
                 "createdieselgenerators:flowing_plant_oil",
                 "createdieselgenerators:gasoline",
                 "createdieselgenerators:plant_oil",
-                "petrochem:diesel",
-                "petrochem:flowing_diesel",
-                "petrochem:flowing_gasoline",
-                "petrochem:flowing_petroleum",
-                "petrochem:gasoline",
-                "petrochem:petroleum",
                 "tfmg:creosote",
                 "tfmg:crude_oil",
                 "tfmg:diesel",
@@ -39933,18 +39870,16 @@
                 "tfmg:flowing_gasoline",
                 "tfmg:gasoline"
             ],
-            "member_count": 29
+            "member_count": 23
         },
         {
             "registry": "fluid",
             "tag": "c:kerosene",
             "members": [
-                "petrochem:flowing_kerosene",
-                "petrochem:kerosene",
                 "tfmg:flowing_kerosene",
                 "tfmg:kerosene"
             ],
-            "member_count": 4,
+            "member_count": 2,
             "review": {
                 "status": "live_fuel_resource",
                 "assignment_evidence": "Native c: fluid tag resources in installed jars",
@@ -39969,12 +39904,10 @@
             "registry": "fluid",
             "tag": "c:lpg",
             "members": [
-                "petrochem:flowing_lpg",
-                "petrochem:lpg",
                 "tfmg:flowing_lpg",
                 "tfmg:lpg"
             ],
-            "member_count": 4,
+            "member_count": 2,
             "review": {
                 "status": "live_fuel_resource",
                 "assignment_evidence": "Native c: fluid tag resources in installed jars",
@@ -41528,11 +41461,9 @@
                 "createnuclear:flowing_uranium",
                 "createnuclear:uranium",
                 "minecraft:flowing_lava",
-                "minecraft:lava",
-                "petrochem:flowing_sulfuric_acid",
-                "petrochem:sulfuric_acid"
+                "minecraft:lava"
             ],
-            "member_count": 6
+            "member_count": 4
         },
         {
             "registry": "fluid",
@@ -47173,10 +47104,8 @@
         {
             "registry": "item",
             "tag": "c:ingots/bronze",
-            "members": [
-                "petrochem:bronze_ingot"
-            ],
-            "member_count": 1
+            "members": [],
+            "member_count": 0
         },
         {
             "registry": "item",
@@ -47364,10 +47293,9 @@
             "members": [
                 "createmetallurgy:steel_ingot",
                 "createnuclear:steel_ingot",
-                "petrochem:steel_ingot",
                 "tfmg:steel_ingot"
             ],
-            "member_count": 4
+            "member_count": 3
         },
         {
             "registry": "item",
@@ -47745,10 +47673,8 @@
         {
             "registry": "item",
             "tag": "c:nuggets/tin",
-            "members": [
-                "petrochem:tin_nugget"
-            ],
-            "member_count": 1
+            "members": [],
+            "member_count": 0
         },
         {
             "registry": "item",
@@ -48252,10 +48178,9 @@
             "registry": "item",
             "tag": "c:plates/bronze",
             "members": [
-                "petrochem:bronze_sheet",
                 "vintageimprovements:bronze_sheet"
             ],
-            "member_count": 2
+            "member_count": 1
         },
         {
             "registry": "item",
@@ -48576,10 +48501,9 @@
             "registry": "item",
             "tag": "c:plates/steel",
             "members": [
-                "petrochem:steel_sheet",
                 "tfmg:heavy_plate"
             ],
-            "member_count": 2
+            "member_count": 1
         },
         {
             "registry": "item",
@@ -49665,7 +49589,6 @@
                 "neoecoae:raw_aluminum_block",
                 "neoecoae:raw_tungsten_block",
                 "neoecoae:tungsten_block",
-                "petrochem:steel_block",
                 "rusticdelight:bell_pepper_black_crate",
                 "rusticdelight:bell_pepper_blue_crate",
                 "rusticdelight:bell_pepper_green_crate",
@@ -49698,7 +49621,7 @@
                 "vintageimprovements:sulfur_block",
                 "vintageimprovements:vanadium_block"
             ],
-            "member_count": 91
+            "member_count": 90
         },
         {
             "registry": "item",
@@ -50293,10 +50216,9 @@
             "members": [
                 "createmetallurgy:steel_block",
                 "createnuclear:steel_block",
-                "petrochem:steel_block",
                 "tfmg:steel_block"
             ],
-            "member_count": 4
+            "member_count": 3
         },
         {
             "registry": "item",

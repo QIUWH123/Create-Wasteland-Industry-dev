@@ -7011,22 +7011,6 @@
             ]
         },
         {
-            "jar": "mods/petrochem-neoforge-1.21.1-1.3.3.jar",
-            "sha256": "b387734243bc27b1195253e5b73ac1db5f92fa70149d5443d9a5f890f44a3b82",
-            "plugins": [
-                "io.github.hadron13.petrochem.compat.kubejs.KubeJSPetrochemPlugin"
-            ],
-            "schema_json": [],
-            "integration_class_candidates": [
-                "io.github.hadron13.petrochem.compat.kubejs.KubeJSPetrochemPlugin",
-                "io.github.hadron13.petrochem.compat.kubejs.schemas.ProcessingRecipeSchema$EnergyProcessingRecipeKube",
-                "io.github.hadron13.petrochem.compat.kubejs.schemas.ProcessingRecipeSchema$LaserProcessingRecipeKube",
-                "io.github.hadron13.petrochem.compat.kubejs.schemas.ProcessingRecipeSchema$ProcessingRecipeKube",
-                "io.github.hadron13.petrochem.compat.kubejs.schemas.ProcessingRecipeSchema$TimedProcessingRecipeKube",
-                "io.github.hadron13.petrochem.compat.kubejs.schemas.ProcessingRecipeSchema"
-            ]
-        },
-        {
             "jar": "mods/ponderjs-neoforge-1.21.1-2.4.0.jar",
             "sha256": "d9139c619cb0fa0a0a3058001c4ca993ecdf955c9aa8a81640bc24702b443466",
             "plugins": [
@@ -8617,15 +8601,6 @@
                 "ratatouille:threshing"
             ],
             "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas"
-        },
-        "petrochem": {
-            "types": [
-                "electrolyzing",
-                "pumpjack",
-                "distilling"
-            ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#petrochem-133",
-            "status": "installed_available_not_currently_authored"
         },
         "rubberworks": {
             "types": [

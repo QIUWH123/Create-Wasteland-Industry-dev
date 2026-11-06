@@ -403,7 +403,7 @@ optional mod availability and omits the bulk form when expanded item
 ingredients exceed nine. Do not add an oversized bulk variant merely because
 the schema parses it.
 
-Core also patches existing smithing, Vintage, Metallurgy and Petrochem fields
+Core also patches existing smithing, Vintage and Metallurgy fields
 as described in their respective sections. Compare emitted JSON, IDs,
 components and machine behavior whenever changing an existing recipe's
 construction method; schema defaults alone do not prove equivalence.
@@ -527,27 +527,6 @@ These programmatic integrations are present in installed JARs. Current pack
 scripts do not author these recipe families; availability does not mean they
 belong in progression or are a substitute for the selected CWI machines.
 
-### Petrochem 1.3.3
-
-| Factory under `event.recipes.petrochem` | Ordered schema keys | Defaults |
-| --- | --- | --- |
-| `electrolyzing` | `results, ingredients, heat_requirement?, processing_time?, energy?` | Heat is default-optional; time 100; energy 50, always written. |
-| `pumpjack` | `results, biome` | Both required. Core's biome-reference component accepts an ID or `#tag`. |
-| `distilling` | `results, ingredients, mode, processing_time?` | Mode required; time 100, always written. |
-
-Outputs are lists of fluid stacks or Create processing outputs. Inputs are
-lists of Create sized fluid ingredients or **flat native sized item
-ingredients**. Their counted-item codec differs from Create's repeated-entry
-spreading. Time is a long integer in the schema. A required-sounding internal
-name such as `PROCESSING_TIME_REQUIRED` means always-written optional time,
-not a required positional argument.
-
-Do not guess valid distillation modes or energy consumption semantics from
-these key names. Inspect a current native fixture and the relevant machine
-before authoring a route. The JAR contains leftover `data/gearbox/...`
-resources; those paths are not proof of a `gearbox` registration. The installed
-plugin registers the `petrochem` recipe IDs listed above.
-
 ### Rubberworks 1.1.4
 
 | Factory under `event.recipes.rubberworks` | Ordered schema keys |
@@ -555,9 +534,12 @@ plugin registers the `petrochem` recipe IDs listed above.
 | `sapping` | `results, ingredients` |
 | `compressing` | `results, ingredients, processing_time?, heat_requirement?` |
 
-Inputs/outputs use the same fluid/flat-sized-item distinction as Petrochem.
-Compressing time defaults to 100 and is always written; heat is
-default-optional. Do not carry the pack's retired rubber-to-resin conversion
+Outputs accept lists of fluid stacks or Create processing outputs. Inputs
+accept Create sized fluid ingredients or flat native sized item ingredients.
+The native counted-item codec differs from Create's repeated-entry spreading;
+preserve the receiving schema's ingredient representation. Compressing time
+defaults to 100 and is always written; heat is default-optional. Do not carry
+the pack's retired rubber-to-resin conversion
 back into production because sapping/compressing schemas exist.
 
 ### NeoEcoAE 21.2.12
@@ -612,9 +594,9 @@ Search results that are not added recipe families are explicitly separated:
 Schema resources were read from the installed KubeJS
 `2101.7.2-build.377`, KubeJS Create `2101.3.1-build.18` and Vintage
 Improvements `0.0.0.8` JARs. Programmatic contracts were inspected in installed
-Core, Create Metallurgy `1.0.3`, Petrochem `1.3.3`,
-Rubberworks `1.1.4` and NeoEcoAE `21.2.12`. Core fallback targets also include
-Create Addition `1.6.0`, Create Diesel Generators `1.3.15`, TFMG
+Core, Create Metallurgy `1.0.3`, Rubberworks `1.1.4` and NeoEcoAE `21.2.12`.
+Core fallback targets also include Create Addition `1.6.0`, Create Diesel
+Generators `1.3.15`, TFMG
 `1.3.2a-community` and the installed Ratatouille integration. The main
 reference records the current artifact baseline.
 
