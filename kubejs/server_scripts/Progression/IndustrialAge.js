@@ -133,7 +133,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: sheet('steel'),
-            B: 'tfmg:steel_mechanism',
+            B: 'kubejs:steel_mechanism',
             C: 'tfmg:steel_fluid_tank'
         }
     )
@@ -269,7 +269,7 @@ ServerEvents.recipes(event => {
         {
             A: 'kubejs:industrial_pump',
             B: 'tfmg:steel_chemical_vat',
-            C: 'tfmg:steel_mechanism',
+            C: 'kubejs:steel_mechanism',
             D: 'kubejs:heavy_machine',
             E: 'tfmg:heavy_machinery_casing',
             F: 'tfmg:steel_distillation_output'
@@ -285,7 +285,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: 'kubejs:integrated_electron_tube',
-            B: 'tfmg:steel_mechanism',
+            B: 'kubejs:steel_mechanism',
             C: 'kubejs:heavy_machine',
             D: ingot('steel'),
             E: 'tfmg:heavy_machinery_casing'
@@ -301,7 +301,7 @@ ServerEvents.recipes(event => {
         ],
         {
             A: sheet('steel'),
-            E: 'tfmg:steel_mechanism',
+            E: 'kubejs:steel_mechanism',
             F: 'kubejs:heavy_machine',
             H: 'kubejs:industrial_pump',
             G: ingot('cast_iron'),
@@ -320,7 +320,7 @@ ServerEvents.recipes(event => {
             A: sheet('steel'),
             B: ingot('steel'),
             D: 'tfmg:heavy_machinery_casing',
-            E: 'tfmg:steel_mechanism',
+            E: 'kubejs:steel_mechanism',
             F: 'kubejs:heavy_machine',
             H: ingot('steel'),
             G: 'tfmg:pumpjack_hammer_head'
@@ -369,7 +369,7 @@ ServerEvents.recipes(event => {
             B: sheet('steel'),
             C: 'kubejs:steel_bearing',
             D: 'tfmg:plastic_pipe',
-            E: 'tfmg:steel_mechanism',
+            E: 'kubejs:steel_mechanism',
             F: 'kubejs:heavy_machine'
         }
     )
@@ -472,7 +472,7 @@ ServerEvents.recipes(event => {
     .loops(1)
 
     event.recipes.create.sequenced_assembly(
-        'tfmg:steel_mechanism',
+        'kubejs:steel_mechanism',
         sheet('steel'),
         [
             event.recipes.create.deploying('kubejs:incomplete_steel_mechanism', ['kubejs:incomplete_steel_mechanism', 'tfmg:steel_cogwheel']),
@@ -558,7 +558,7 @@ ServerEvents.recipes(event => {
         'tfmg:heavy_machinery_casing',
         [
             event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', '1000x createdieselgenerators:plant_oil']),
-            event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'tfmg:steel_mechanism']),
+            event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_bearing']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:industrial_pump']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', sheet('steel')])
@@ -572,7 +572,7 @@ ServerEvents.recipes(event => {
         'tfmg:heavy_machinery_casing',
         [
             event.recipes.create.filling('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', '100x kubejs:lubrication_oil']),
-            event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'tfmg:steel_mechanism']),
+            event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_mechanism']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:steel_bearing']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', 'kubejs:industrial_pump']),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', ['kubejs:incomplete_heavy_machine', sheet('steel')])

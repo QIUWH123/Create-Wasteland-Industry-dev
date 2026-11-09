@@ -232,6 +232,9 @@ StartupEvents.registry('item', event => {
         .maxStackSize(16)
         .rarity('uncommon')
 
+    event.create('steel_mechanism')
+        .texture('kubejs:item/machine_parts/steel_mechanism')
+
     event.create('steel_drill_head')
         .texture('kubejs:item/machine_parts/steel_drill_head')
         .maxStackSize(16)
@@ -247,10 +250,6 @@ StartupEvents.registry('item', event => {
 
     event.create('integrated_electron_tube')
         .texture('kubejs:item/machine_parts/integrated_electron_tube')
-        .rarity('uncommon')
-
-    event.create('manifold')
-        .texture('kubejs:item/machine_parts/manifold')
         .rarity('uncommon')
 
     event.create('engine_cylinder')

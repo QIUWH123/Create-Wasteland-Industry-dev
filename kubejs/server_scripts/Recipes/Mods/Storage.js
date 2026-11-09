@@ -201,7 +201,7 @@ ServerEvents.recipes(event => {
         {
             A: 'sophisticatedbackpacks:upgrade_base',
             B: sheet('steel'),
-            C: 'tfmg:steel_mechanism',
+            C: 'kubejs:steel_mechanism',
             D: 'kubejs:heavy_machine'
         }
     )
