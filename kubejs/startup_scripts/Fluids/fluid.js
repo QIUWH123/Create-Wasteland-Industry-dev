@@ -116,7 +116,7 @@ function registerGas(event, name, color) {
             .viscosity(100)
             .canSwim(false)
             .canDrown(false))
-        .noBlock()
+        .gas(gas => configureCwiGas(gas, name))
         .tag('cwi:gasses')
         .tag('tfmg:gas')
         .bucketItem

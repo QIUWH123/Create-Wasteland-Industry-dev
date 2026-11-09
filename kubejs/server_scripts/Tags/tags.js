@@ -66,6 +66,14 @@ ServerEvents.tags('fluid', event => {
     event.removeAll('minecraft:water')
 })
 
+// Gas Profiles And Machine Phase Tags Are Separate
+ServerEvents.tags('fluid', event => {
+    event.add('cwi:gases', [
+        'ratatouille:bio_gas',
+        'ratatouille:flowing_bio_gas'
+    ])
+})
+
 // CobbledStones
 const cobbledStones = [
     'minecraft:cobblestone',

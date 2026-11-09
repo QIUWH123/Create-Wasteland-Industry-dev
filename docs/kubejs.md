@@ -20,6 +20,7 @@ API usage; they do not authorize new recipes or changes to progression.
 | Write vanilla, Create or addon recipes; inspect fields, defaults and constructors | [Recipe API](KUBEJS_RECIPE_API.md) |
 | Add a schema for an unsupported serializer | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) |
 | Use CWI machines, hammers, upgrades, registration blocking or item shadows | [CWI Core API](core_mods/CWI_CORE_API.md) |
+| Configure gas movement, exposure and existing mod gases | [Gas Profiles](#gas-profiles) |
 | Inspect a tag's membership, effect or consumer | [Tag Reference](TAG_REFERENCE.md) |
 | Apply formatting, chemistry rules, exclusions and author decisions | [Development Standards](DEVELOPMENT_STANDARDS.md) |
 | Check which source/JAR inputs and calls this reference covers | [API Inventory](audit/KUBEJS_API_INVENTORY.json) |
@@ -65,6 +66,11 @@ The manual item-application sections were refreshed on 2 November against
 `cwi-0.1.0-dev+1.21.1.build.20261102144815.jar`; its fingerprint and the scoped
 runtime contract are in [Core API](core_mods/CWI_CORE_API.md#extended-manual-item-application).
 This refresh does not turn the older full inventory into a new runtime audit.
+
+The initial gas-profile API review used Core build `20261106140641` (SHA-256
+`643b4a98ab3c18e75d4609c99cd2c82b6068cb6f3057f2efd9438256239e6fef`)
+and KubeJS `2101.7.2-build.381`. This is a scoped gas API update, not a refresh
+of every integration in the original inventory.
 
 The earlier `891d70...` Core fingerprint identifies a previous artifact, not
 this 30 October baseline. The reference inspects signatures, schema
@@ -512,7 +518,7 @@ only when the family helper cannot represent the intended properties.
 | `registerThickFLuid(event, name, color)` | `kubejs:thick` builder, `cwi:thick_fluids` |
 | `registerThinFLuid(event, name, color)` | `kubejs:thin` builder, `cwi:thin_fluids` |
 | `registerSpecialFLuid(event, name, overrides)` | Explicit `still`/`flowing`, optional `tags` and `textureJson`, `cwi:special_fluids` |
-| `registerGas(event, name, color)` | Density -1000, viscosity 100, swimming/drowning disabled, no world block, `cwi:gasses` and `tfmg:gas` |
+| `registerGas(event, name, color)` | Existing fluid/container art and tags; Core `.gas(...)` supplies atmospheric behavior and prevents world placement |
 | `registerFluids(event, name, color, type, overrides?)` | Dispatches `molten`, `heavy`, `chemical`, `normal`, `thick`, `thin`, `special` or `gas`; an unknown type creates nothing |
 
 Family helpers add the appropriate bucket/container tags as written. An extra
@@ -524,6 +530,59 @@ Preserve `tfmg:air`, `tfmg:liquid_asphalt`, `tfmg:liquid_concrete`, and the
 selected crude/heavy oil IDs. Liquid silicon uses special art and participates
 in molten handling; molten slag also belongs there. Do not recreate the removed
 KubeJS air/asphalt/concrete duplicates, molten plastic, furnace gas or hot air.
+
+### Gas Profiles
+
+[GasProfiles.js](../kubejs/startup_scripts/Fluids/GasProfiles.js) loads at
+priority 1000. Its startup-local definitions configure the existing 34 entries
+of `global.gases` through `registerGas`; it does not register a second fluid
+family. `CwiEvents.gases` configures the existing `tfmg:air` and
+`ratatouille:bio_gas` fluids. Restart to change these definitions.
+
+Core owns cloud transport, saving, pipe emissions, effects and protection. No
+JavaScript tick handler is needed. Buckets and tank/recipe identities remain;
+configured gases cannot be placed as world liquids. The existing
+`cwi:gasses` fluid tag still feeds Core's `cwi:gases` machine filter. Biogas
+source/flowing forms are added to `cwi:gases` separately; a profile alone does
+not add machine tags.
+
+| Profile group | Pack behavior |
+| --- | --- |
+| Chlorine, ammonia, hydrogen sulfide, carbon dioxide | Retain native Core hazards and saved H2S dose; configure movement/visuals without adding duplicate rules. |
+| Inert gases, simple hydrocarbons and unspecified refinery/biogas mixtures | Weakness from 0.75, slowness from 1, damage above 1.5; ordinary filtration cannot prevent this oxygen-displacement abstraction. |
+| Nitrogen dioxide, sulfur dioxide | Eye irritation from 0.1; respiratory damage above 0.05/0.1 respectively; native gas/eye protection applies. |
+| Benzene, toluene, xylene, butadiene | Acute weakness, nausea and eye irritation; severe exposure damages. These do not simulate chronic disease. |
+| Nitrous oxide | High-concentration displacement plus nausea from 0.5; ordinary filtration does not protect. |
+| Syngas | Unfiltered inhalation; stable `carbon_monoxide_dose` accumulates weakness and a separate dose rule accumulates nausea, alongside immediate nausea and severe-exposure damage. Its precise CO/H2 ratio remains unspecified. |
+| Steam, oxygen, air | No added damage or status effects. Steam rises and clears quickly; temperature/scalding and oxygen-enhanced combustion are not simulated. Air has no particles. |
+
+Concentration is Core's balancing unit (1000 mB per free block volume), not an
+atmospheric volume fraction or a real safety limit. Pure-gas movement uses
+bounded density contrast against dry air from molar mass. Mixtures use declared
+estimates or neutral fallbacks; cracked naphtha uses a conservative sinking
+bias. These settings do not define complete mixture compositions. Half-life
+removes cloud quantity even in sealed spaces and
+represents gameplay clearing, not chemical decay. Visible gases use base
+opacity 0.2 by default; nitrogen dioxide uses 0.25 and chlorine 0.28. The
+particle shader discards fragments below alpha 0.1, so base opacity needs
+headroom for random variation, fading and sprite transparency. Air remains
+intentionally invisible. Fluid tints remain product identification colors.
+
+Core does not model oxygen consumption or combined oxygen displacement across
+different gas profiles. It has one protection policy per gas/route: filterable
+toxic profiles therefore omit a separate unfilterable suffocation rule.
+Ignition, explosions, environmental reactions and corrosion remain outside
+this API. See [Gas Pollution](core_mods/GAS_POLLUTION.md) for exact methods and
+route/dose semantics.
+
+The initial pack check executed both fluid scripts with Rhino and Core build
+`20261106140641` builders behind a temporary registry/event facade: all 36
+profiles, native hazard preservation, buoyancy signs, protection, decay and dose
+settings passed for that snapshot. Later edits to movement estimates and CO
+nausea are outside that recorded run. Current scripts were syntax-checked with
+Rhino before commit. These checks do not launch Minecraft or exercise pipe
+transfers, entity exposure or visuals; those still require in-game acceptance
+after restart.
 
 ### Other Registration Helpers
 
