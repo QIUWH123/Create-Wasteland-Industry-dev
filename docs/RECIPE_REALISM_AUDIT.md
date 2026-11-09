@@ -9,10 +9,12 @@ line references, captured registrations, and test results are **historical
 1.20.1 evidence**, including wording such as “current”, “implemented”, and “now”.
 They are not a loaded-recipe audit or playtest of this target instance.
 
-The target script checks below confirm selected retained code only. MBD2 machine
-scripts/definitions, quests, CWI worldgen and structures are not ported. Old
-blast-furnace, incubator and mixing-vessel claims do not establish functioning
-machines here. Use [the current API reference](kubejs.md) and
+The target now includes native CWI Core machines, CWI Worldgen and pack-owned
+structure templates; MBD2 runtime scripts remain excluded and quests remain
+unported. The current review below checks these installed implementations and
+current scripts separately from the retained evidence. Old blast-furnace,
+incubator and mixing-vessel claims do not establish current machine operation.
+Use [the current API reference](kubejs.md) and
 [development standards](DEVELOPMENT_STANDARDS.md) before adapting old examples.
 
 ### Retained Decisions And Current Script Checks
@@ -35,6 +37,70 @@ retain registered phases, define separate IDs before changing state, use the
 stated gas/liquid units, define solid units and mixture composition when needed,
 and check recipe quantities independently of a balanced reference equation.
 Do not turn every simplified yield or omitted industrial stage into a bug.
+
+## Current 1.21.1 Process Review — 8 November 2026
+
+This review applies the author's requirement for defensible factory mechanisms
+and material origins. It inspects current registrations, generated families,
+removal filters and relevant native execution paths. Source-confirmed means
+the production source declares the route; it does not mean the complete pack
+was loaded or the machine was playtested. Installed artifact fingerprints and
+the broader world-generation review are recorded in
+[Factory Design Analysis](FACTORY_DESIGN_ANALYSIS.md#current-1211-causality-review--8-november-2026).
+No recipe, machine, worldgen setting or legacy file was changed by this audit.
+The later author-requested cleanup removed the seven P01 test registrations;
+the other findings remain review-only.
+
+### Source-Confirmed Process Findings
+
+| ID | Current Source Evidence | Assessment And Recommended Design Direction |
+| --- | --- | --- |
+| P01 — Production demonstrations — removed | Removed all four `cwi:example/vessel_test/*` registrations from [MixingVessel.js](../kubejs/server_scripts/Machines/MixingVessel.js) and all three `cwi:example/manual_*` registrations from [ItemApplication.js](../kubejs/server_scripts/Recipes/ItemApplication.js) at the author's request. | Test recipes no longer register in production. This includes the hide/string catalyst test, mineral output pools, per-tick clock tests, stripping, scavenging and brushing examples. Existing production recipes remain unchanged. |
+| P02 — Silicon without reduction | [BlastFurnace.js:3–11](../kubejs/server_scripts/Machines/BlastFurnace.js#L3) gives 90 mB elemental silicon from quartz or quartz powder with heat alone. Native `machine/BlastFurnaceBlockEntity.java:154–164,179–205` obtains heat from external heaters and executes declared recipe inputs. Coke acceptance slots do not imply automatic coke consumption. | Heating SiO₂ is not equivalent to reducing it to Si. Identify and supply the reduction mechanism, such as the carbon already used by the separate [IndustrialAge.js:242](../kubejs/server_scripts/Progression/IndustrialAge.js#L242) route. External heat is an energy supply, not an unlisted chemical reductant. Offgas may remain an explicitly vented abstraction. |
+| P03 — Physical sulfide separation yields free sulfur | [Ore.js:78,96](../kubejs/server_scripts/Recipes/ProcessingLine.js/Ore.js#L78) adds elemental sulfur during vibration/centrifugation for sulfide ores flagged in [Global.js](../kubejs/startup_scripts/Preload/Global.js#L263), including chalcocite, pentlandite, sphalerite, cooperite and galena. | Liberation/concentration separates mineral grains; it does not free chemically bound sulfide sulfur. A mixed deposit can contain native sulfur, but that mineral association is not currently declared. Distinguish a sulfur-bearing concentrate from recovered elemental sulfur, or declare a combined chemical stage. This finding does not reopen accepted simplified acid leaching. |
+| P04 — Reactive-metal extraction by generic smelting | [Ore.js:178–183](../kubejs/server_scripts/Recipes/ProcessingLine.js/Ore.js#L178) smelts refined minerals and precipitated crystals to ingots; [Global.js:347–348](../kubejs/startup_scripts/Preload/Global.js#L347) enables lithium and magnesium. [OreCrushing.js](../kubejs/server_scripts/Recipes/OreCrushing.js#L44) also smelts raw lithium powder. | These mineral/compound inputs need appropriate reduction or molten-salt electrolysis rather than unspecified ordinary furnace heat. Remelting already elemental powder is legitimate and is not the objection. Preserve early steel requirements while choosing the intended extraction endpoints; this audit does not implement a new progression route. |
+| P05 — Cast-iron workability | [IndustrialAge.js:395–407](../kubejs/server_scripts/Progression/IndustrialAge.js#L395) rolls, presses, quenches and polishes heated industrial iron into cast iron. [Metallurgy.js:66–74](../kubejs/server_scripts/Recipes/Metallurgy.js#L66) uses stiffness alone to enable sheets, wire and coiled springs; ordinary cast iron qualifies. | Coke is already supplied at IndustrialAge.js:235, so missing carbon is not the issue. Conventional cast iron is principally shaped by casting; ordinary bulk rolling/wire coiling does not follow from a low elastic modulus. Separate ductility/formability and spring suitability from stiffness, or explicitly define a different material/grade. Do not infer that every specialized cast iron is universally unworkable. |
+| P06 — Cement skips clinker production | [IndustrialAge.js:239](../kubejs/server_scripts/Progression/IndustrialAge.js#L239) mixes limestone powder and clay into `tfmg:cement` without heating. The native `tfmg:mixing/cement` route is removed by [RecipeDelete.js](../kubejs/server_scripts/Recipes/RecipeDelete.js#L782). | If this is hydraulic cement, limestone/clay raw meal needs high-temperature clinker formation and subsequent finishing. Unheated mixing supplies neither. Clarify whether the output means a raw premix or a finished binder; add no extra production stages solely for realism before that identity decision. |
+
+Native machine references above are relative to source project
+`cwi-core-1.21.1/src/main/java/net/quiwh/cwi/` and were checked against the
+installed Core build. Generated routes were traced through their material maps;
+the installed serializer is not assumed to add unlisted chemistry.
+
+### Microbial Reaction Quantities
+
+[Chemistry.js:1–8](../kubejs/server_scripts/Recipes/Chemistry.js#L1) explicitly
+defines registered gases as 2 mB/mol and registered liquids as 1 mB/mol.
+`kubejs:oxygen`, `hydrogen_sulfide` and `sulfur_dioxide` are registered gases;
+ethanol, acetic acid and water are liquids. Under that existing convention:
+
+| ID | Current Recipe | Internal Accounting Finding |
+| --- | --- | --- |
+| P07 — H₂S oxidation water yield | [MicrobesRecipe.js:1188–1199](../kubejs/server_scripts/Recipes/MicrobesRecipe.js#L1188): 100 H₂S + 150 O₂ → 100 SO₂ + 100 water, returned culture. | `H₂S + 1.5 O₂ → SO₂ + H₂O`. The gas amounts represent 50, 75 and 50 mol respectively; the water output represents 100 mol. With the gas quantities retained, 50 mB liquid water balances the reaction. The declared output has extra H and O. |
+| P08 — Ethanol oxidation oxygen demand | [MicrobesRecipe.js:1134–1146](../kubejs/server_scripts/Recipes/MicrobesRecipe.js#L1134): 10 ethanol + 10 O₂ → 10 acetic acid + 10 water, returned culture. | `C₂H₅OH + O₂ → CH₃COOH + H₂O`. The 10 liquid units need 10 mol O₂, represented by 20 gas units. The declared oxygen supplies half of that. If ambient oxygen is intended to supply the rest, that split needs to be stated; otherwise the explicit recipe is unbalanced. |
+
+These are proposed corrections, not implemented changes. The calculations use
+the pack's accounting convention, not physical bucket volumes. They make no
+claim about arbitrary item mass, unspecified petroleum compositions or carrier
+water in solution recipes.
+
+### Explanation Decisions Rather Than Automatic Recipe Fixes
+
+| Topic | Current Evidence And Boundary |
+| --- | --- |
+| Trace salts in ordinary water | [MicrobesRecipe.js:94–102](../kubejs/server_scripts/Recipes/MicrobesRecipe.js#L94) heats 500 ordinary water into a 13% salt chance. Mineral-bearing ordinary water can explain trace recovery; pure water cannot. Distilled water is a separate ID and is not this recipe's input. State what ordinary water represents and whether origin-independent salt recovery is accepted; do not infer salt creation merely from vanilla's shared ocean/river fluid ID. |
+| Nitrogen fixation energy | [MicrobesRecipe.js:895–931](../kubejs/server_scripts/Recipes/MicrobesRecipe.js#L895) has water-only ammonia production with a returned culture, a faster syrup-fed variant, and ammonia → nitrate under the same organism. Ambient N₂ can supply nitrogen, but repeated fixation also needs metabolic energy/electron donors; culture duplication nutrition does not fuel an indefinitely returned culture. The syrup route offers an explicit energy/carbon source. Clarify the baseline energy source and engineered-organism role. Fixation and nitrification are different processes, with different oxygen constraints. |
+| Thermophile versus thermal reactor | [MicrobesRecipe.js:1134–1227](../kubejs/server_scripts/Recipes/MicrobesRecipe.js#L1134) combines live-culture return with heated gasification, sulfur oxidation and brine evaporation. Charcoal and water supply steam-gasification feedstock; lack of carbon is not the issue. Define whether the culture is a catalyst preparation, a protected biological subsystem, or an explicit fictional organism. Ordinary thermophile survival does not explain operation at thermochemical gasification temperatures. `heated` alone is not a measured culture temperature. |
+| Renewable amethyst | [WorldRules.js:812–826](../kubejs/server_scripts/Interactions/WorldRules.js#L812) grows amethyst using water or caustic soda without a silicon-bearing feed or depletion of the mother block; native infected budding also grows on random ticks. The separate lava-fed route has a plausible silicate source, though composition is unspecified. Renewable budding inherits Minecraft's crystal premise. If taught as biomineralization, specify its matter source; otherwise identify the bounded fictional rule. Powder-to-crystal microbial recipes already consume the relevant mineral powder and do not share this defect. Quartz spouting is dependency-guarded and Geode Plus is absent, so it is not confirmed active. |
+| Cryogenic cooling — already declared fictional exception | [Chemistry.js](../kubejs/server_scripts/Recipes/Chemistry.js#L308) retains blue-ice liquefaction of natural gas and air and explicitly describes blue ice as fictional cryogenic cooling. Ordinary water ice cannot reach those temperatures. The current comment supplies an explanation at the fiction/abstraction level; do not present the route as real ordinary ice refrigeration or report its explanation as absent. No cooling hardware was added by this review. |
+| Alloy identity | Constantan's 3 Cu : 1 Ni route and `Cu₃Ni` label should be checked against whether the material means conventional constantan or a pack-specific alloy. Alloys vary in composition; this is an identity/description decision, not authority to normalize every alloy ratio or treat an alloy shorthand as a molecular formula. |
+
+The author-approved returned glass additives, nitrate recovery, simplified
+leaching and alcohol treatment remain accepted. The blast furnace's combined
+ironmaking/steel-refining modes remain an explicit vessel abstraction, and its
+steel recipes do include oxidant, flux and a silicon trim. The review does not
+request a steel-gated mixer bootstrap, firebox, culture revival route or a
+duplicate-fluid/material bridge.
 
 ## Retained Review — CWI 1.20.1
 

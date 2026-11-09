@@ -21,12 +21,12 @@ external-game research has not been refreshed to newer releases.
 | [Recipe API](KUBEJS_RECIPE_API.md) | Used and useful installed recipe schemas: constructor order, fields, defaults, codecs, units and limitations. |
 | [Item And Fluid API Proposal](ITEM_FLUID_API_PROPOSAL.md) | Historical callable-descriptor design and migration checks; the current KubeJS reference lists the installed subset and adopted recipe scripts. |
 | [Core mod documentation](core_mods/INDEX.md) | Local guides for CWI native mods, including Core and Weather; excluded from GitHub. |
-| [CWI Weather](core_mods/CWI_WEATHER.md) | Installed ash visual preview, commands, dependencies, configuration, assets, compatibility and automated versus in-game evidence. |
+| [CWI Weather](core_mods/CWI_WEATHER.md) | Installed soft ash dust and surface fog, commands, dependencies, configuration, assets, compatibility and automated versus in-game evidence. |
 | [CWI Core API](core_mods/CWI_CORE_API.md) | Native machine/hammer/upgrade/fan schemas, events, bindings, models, shadows, tags and addon compatibility. |
 | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Mihono tutorial lessons, current 2101 schema registration, components, constructors and schema ownership. |
 | [Tag Reference](TAG_REFERENCE.md) | Current item, equipment, block, fluid and other-registry tags: assignments, native effects, ingredient uses, dormant integrations and groups without identified consumers. |
 | [Historical 2101 Port Plan](superpowers/plans/KUBEJS_2101_PORT_PLAN.md) | Earlier migration intent and constraints; not a current execution checklist or completion report. |
-| [CWI Menu](core_mods/CWI_MENU.md) | Maintained local guide: title/loading behavior, supported versions, configuration/resource examples, asset ownership, compatibility and separate automated/in-game verification status. Includes the relocated legacy audit; full-pack acceptance remains pending. |
+| [CWI Menu](core_mods/CWI_MENU.md) | Maintained local guide: title/loading behavior, resource ownership, design rationale, prioritized interaction/accessibility findings and separate automated/in-game verification status. Includes the legacy audit; full-pack acceptance remains pending. |
 
 ## Design And Production Research
 
@@ -36,13 +36,13 @@ rejected features, new schematics, or changes to accepted gameplay abstractions.
 
 | Document | Use |
 | --- | --- |
-| [Factory Design Analysis](FACTORY_DESIGN_ANALYSIS.md) | CWI progression, production constraints, logistics and factory feedback. |
+| [Factory Design Analysis](FACTORY_DESIGN_ANALYSIS.md) | Current 1.21.1 factory/worldgen causality review: geological origins, chemical pools, ecology, preservation and declared abstractions; retained progression/logistics research. |
 | [Factorio Design Analysis](FACTORIO_DESIGN_ANALYSIS.md) | Recurring demand, expansion, control, throughput and practical applications. |
 | [Mindustry Design Analysis](MINDUSTRY_DESIGN_ANALYSIS.md) | Supply networks, pressure on production, useful upgrades and operating feedback. |
 | [No Flesh Within Chest 2 Analysis](NO_FLESH_WITHIN_CHEST_2_ANALYSIS.md) | Detailed archive research and comparisons with CWI. |
 | [Reference Modpack Design Analysis](REFERENCE_MODPACK_DESIGN_ANALYSIS.md) | Patterns across other packs and the limits of applying them here. |
-| [Recipe Realism Audit](RECIPE_REALISM_AUDIT.md) | Chemistry/engineering findings, implemented historical fixes, retained target quantities and author-approved abstractions. |
-| [Steel Production Design](STEEL_PRODUCTION_DESIGN.md) | Historical blast-furnace design, bootstrap constraints and metallurgical abstraction; MBD2 machines are absent in the target. |
+| [Recipe Realism Audit](RECIPE_REALISM_AUDIT.md) | Current 1.21.1 process contradictions and microbial quantity checks; historical chemistry/engineering findings and author-approved abstractions. |
+| [Steel Production Design](STEEL_PRODUCTION_DESIGN.md) | Historical blast-furnace design, bootstrap constraints and metallurgical abstraction; current machines use native CWI Core rather than MBD2. |
 
 ## Quests And Story
 
@@ -99,9 +99,10 @@ The target uses Minecraft 1.21.1/NeoForge, KubeJS 2101, Rhino 2101 and Create 6.
 Native CWI Core machine, hammer and equipment-upgrade recipes are now supplied
 by KubeJS. Material/warning tooltips and recipe-viewer hiding are ported; budding
 growth uses the supported spout hook. Custom budding/compound-mineral JEI pages,
-Ponder scenes, quests and CWI worldgen/structures remain unported. MBD2 runtime
-scripts remain excluded. A retained script or a command that
-requests an absent structure does not prove its feature works. Disabled source
+Ponder scenes and quests remain unported. CWI Worldgen and pack-owned structure
+templates now exist; their presence does not prove full-pack runtime acceptance.
+MBD2 runtime scripts remain excluded. A retained script or placement command
+alone does not prove its feature works. Disabled source
 mods and legacy helper examples are not instructions to restore dependencies.
 Read the current KubeJS guide and verify installed serializers, registrations,
 removals and pre-steel dependencies before adapting historical recipes.

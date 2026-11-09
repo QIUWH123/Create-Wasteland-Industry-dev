@@ -11,13 +11,11 @@ are not validation of this 1.21.1 port. External-game and archive observations
 retain their original versions and dates; they were not refreshed during this
 transfer.
 
-The target currently has startup/server scripts, but no client scripts or MBD2
-machine scripts; the server hammer interaction is also omitted. Quests,
-worldgen, and structures have not been ported. A starter script that requests
-bunker placement does not prove the missing templates
-exist or that the opening works. JEI/Ponder teaching, furnace/incubator/mixing
-vessel behavior, lava-extractor operation, and the historical quest projects
-therefore remain unavailable or pending dependencies. Check the
+The 8 November 2026 source review below supersedes the earlier migration-only
+status: native CWI Core machines, hammer interactions, client scripts, CWI
+Worldgen and pack-owned structure templates now exist. MBD2 runtime scripts
+remain excluded and the quest book remains unported. Presence and source
+inspection do not establish successful full-pack operation. Check the
 [current KubeJS reference](kubejs.md) before adapting any API or gameplay claim.
 
 The Darker Depths replacement covers only the `stoneTypes` raw/cobble/gravel
@@ -35,6 +33,135 @@ concrete as the chosen identities. No new schematics are authorized; all
 schematic files, bills, and suggested examples below are historical design
 context, not ported assets or new deliverables. Recheck current sources and
 observe operation before claiming any historical yield or rate is active.
+
+## Current 1.21.1 Causality Review — 8 November 2026
+
+The author redirected this review to industrial and environmental causality.
+The test is whether resources have an origin, processes have a mechanism and
+energy supply, and surviving materials fit their environment and history.
+Visual style is outside this review. A physically possible explanation and an
+explanation actually supported by the pack are different evidence levels.
+
+The current design has several sound foundations, but does not yet meet that
+standard throughout. Production test fixtures and some extraction processes
+have concrete contradictions. World generation more often lacks connections
+between individually plausible features: host rocks, ore formation, chemical
+pools, ecology and the history of abandonment.
+
+### Evidence And Scope
+
+Reviewed current pack scripts, recipe removals, material definitions, structure
+pools/templates and loot; native machine and Worldgen implementations; and
+the accepted [Stargate story](STARGATE_STORY.md). The detailed process findings
+are in the [current recipe review](RECIPE_REALISM_AUDIT.md#current-1211-process-review--8-november-2026).
+This is a source and artifact review, not an exhaustive certification of every
+mod recipe, a loaded registry export, or a generated-world playtest. No game
+launch, rebuild, runtime edit or new schematic was part of this review.
+
+| Installed Artifact | SHA-256 |
+| --- | --- |
+| `cwi-0.1.0-dev+1.21.1.build.20261107160437.jar` | `0cda0bc9d286bc1914a1ea4750a3d726869aa62d8db4b2d6a78fafd019049b02` |
+| `cwi_worldgen-0.3.8-dev+1.21.1.jar` | `6c69dc4100844616d8e99cf3f24e4a5cf13b89091c7a5d161a5bd0d1970475a7` |
+
+Core's recorded source-input digest matched the reviewed source, and relevant
+compiled machine classes matched the installed artifact. All 494 Worldgen
+`data/` files matched installed resources; its compiled output and existing
+build artifact also matched. These checks connect the review to installed
+builds without claiming a fresh compilation or runtime validation.
+
+Native references below use paths within source project
+`cwi-worldgen-1.21.1`: Java paths begin at
+`src/main/java/net/quiwh/cwiworldgen/`, and resource paths at
+`src/main/resources/data/`. They are separate from pack-owned `kubejs/data/`.
+
+### World Generation And Environmental Findings
+
+| ID And Assessment | Current Evidence | Causal Problem And Appropriate Resolution |
+| --- | --- | --- |
+| W01 — Foundational explanation gap | `feature/IndustrialDepositFeature.java:54–56,85–89` accepts generic replaceable stone and writes its own host bands. `tools/generate_worldgen.py:174–187` gives all 18 industrial deposits the same base dimensions, origin range Y −46..40, rarity and ore fraction. Regional rocks are selected separately in `tools/worldgen_reference_surface.py:27–42`. | Ore placement does not depend on a shared sedimentary basin, intrusion, weathering surface or hydrothermal system. Cave identity and a suitable-looking host palette alone do not establish formation. A small shared geological province/formation model could connect these systems; full tectonic simulation is unnecessary. |
+| W02 — Weak mineral/host association | Active `cwi/worldgen/configured_feature/industrial/chromite.json` uses rhyolite, gneiss and tuff; cooperite uses tuff, schist and gneiss. Chromite is enabled in molten caves and cooperite in glowshroom/echo caves. | Primary chromite normally requires a mafic/ultramafic magmatic setting; a felsic rhyolite palette does not supply it. Cooperite also needs a defensible platinum-mineralization setting. These rocks can occur as surrounding country rock, so the issue is the absent intrusion/contact or reworked-deposit explanation, not chemical impossibility in every such rock. |
+| W03 — Plausible deposits, missing history | Industrial halite has limestone/claystone hosts; lignite has claystone/shale. Active `striated_ores/sandy_caves/lignite.json` also includes biological sediment. Bauxite has a sedimentary/carbonate association. | Evaporative basins, former peat wetlands, and buried laterite/karst deposits respectively offer defensible histories. The current barren landscape does not invalidate ancient deposits. Connect them to former formations rather than claiming the catastrophe recently created coal, salt or bauxite. These are candidate histories, not newly adopted lore. |
+| W04 — Secondary copper needs more than moisture | Azurite/malachite are active in glowshroom caves with carbonate-bearing host palettes (`tools/generate_worldgen.py:35–36`). | Carbonate hosts are reasonable, but an oxidized copper source and circulating water are also needed. A relict oxidation zone later exposed by caves would explain the assemblage; a fungal cave by itself does not. |
+| W05 — Chemical pools lack a local source model | Active acid/alkaline lake placements use district noise, Y 45–90 and maximum local relief 6. `placement/HazardDistrictFilter.java:50–72` checks noise, elevation and relief. Acid pools have waste sediment; alkaline pools have calcite margins. | Neither placement ties the pool to sulfide oxidation, waste works, geothermal supply or a closed evaporative basin. Rain and open drainage remove/dilute solutes. Choose a source/inventory and retention/concentration history; whether replenishment is needed depends on duration and losses. Renewable supply additionally needs a source. Acid drainage and soda-lake origins are possibilities, not established implementation. |
+| W06 — Strong preservation inconsistency | The active [large forsaken pool](../kubejs/data/cwi/worldgen/template_pool/forsaken_land/lrg.json) selects `fl/lrg_1` and `fl/lrg_2`. Template NBT assigns ordinary food loot to chests, barrels and a wooden basket. [Chest.js](../kubejs/server_scripts/Loots/Chest.js#L563) supplies raw/baked carrots and raw/cooked arthropods; richer food includes stew. | Perishable food in ordinary abandoned containers, including an open wooden basket, has no preservation mechanism for the story's long decline. Use an explicit food-preservation abstraction or distinguish preserved supplies from spoiled remains. Do not invent recent restocking humans. The existence of a separate sealed-food loot table does not protect containers that do not use it. |
+| W07 — Chronology-dependent preservation question | Forsaken land permits precipitation and generates ordinary deadwood and dead leaves; smoldering land also permits precipitation and generates ash-soil patches. The story deliberately leaves elapsed time open. | Widespread exposed leaf litter and wood must fit age, moisture, burial and decomposition. Their mere presence is not proved impossible without a duration. Ash can be an old deposit, but current Weather visuals do not prove an ongoing ash source or deposition mechanic. Resolve chronology before claiming preservation rates. |
+| W08 — Cave food-web explanation gap | Glowshroom caves generate substantial fungi, carrots and vines. Surviving cave life and viable seeds/cultures are expressly required by the accepted story. | A sustained food web needs stored/imported organic carbon or a primary-production/chemical-energy source. Bioluminescence spends metabolic energy; it is not the ecosystem's energy supply. A coarse explanation suffices, but has not been chosen. Water can expose or hydrate viable seeds; it cannot revive dead embryos. |
+
+NBT inspection established the container/loot links for W06; no live loot roll
+was performed. Minecraft biome temperature/downfall values are not Celsius or
+measured rainfall, so W07 is not a quantitative decay prediction. The current
+[Weather guide](core_mods/CWI_WEATHER.md) describes client-local ash previews,
+not server ash deposition, stellar-radiation damage or a crop-stress system.
+Missing environmental simulation alone is not a contradiction. Restoration
+outdoors remains compatible with the deliberately survivable story premise.
+
+### Resource Availability And Declared Abstractions
+
+Ordinary ores intentionally remain broadly available for early progression.
+For example, coal placement spans Y −63..160 and accepts stone/deepslate tags
+containing several igneous, metamorphic and sedimentary rocks. This bypasses
+formation geology, but is an existing progression abstraction, not evidence
+that every ordinary coal block was placed inside lava. Decide explicitly
+whether such broad distribution meets the author's stricter causal goal.
+
+Create Diesel Generators retains an enabled normal-oil supply route through
+an abstract chunk reservoir: installed `OilChunksSavedData.getBaseOilAmount` uses noise, and
+`oil_biomes` selects high yield rather than gating all oil. Normal chunks remain
+enabled in `config/createdieselgenerators-server.toml`. No modeled source rock,
+maturation, reservoir or seal is required. This is a supply abstraction that
+needs a geological interpretation if petroleum prospecting is meant to teach
+real occurrence; it is not evidence of globally missing oil.
+
+Separately, TFMG's installed oil biome modifiers require
+`#minecraft:is_overworld` or `#minecraft:has_structure/desert_pyramid`. No CWI
+biome additions to these tags were found in inspected resources. This is a
+TFMG-specific integration concern requiring a loaded-tag/new-world check,
+not a confirmed observation and not a reason to replace CDG's existing supply.
+
+Several current choices already support a defensible explanation:
+
+- Waterbed sediments require actual water and supported shallow ground;
+  terrain-derived flow energy favors coarser or finer sediments. Omitted
+  upstream sediment budgets are a reasonable simplification.
+- Lignite retains organic/sedimentary associations. Ancient geology can
+  predate both the displacement and the current wasteland.
+- Soil reconstruction uses mineral substrate, nitrate, organic material and
+  water. It has a stronger causal basis than treating clean water as fertilizer.
+- Ruin placement screens the terrain footprint and water; weathering replaces
+  some masonry with cracked/mossy variants. Intact masonry alone is not proof
+  that machinery is operating or that a ruin cannot survive.
+- Shared vanilla water identity and source regeneration are deliberate
+  hydrology choices. `minecraft:water` does not establish literal freshwater
+  oceans, and finite brine deposits do not require an infinite recharge route.
+- The story separates internally generated magnetism, stellar-wind effects
+  and ozone protection, and excludes total sterilization. These boundaries
+  support surviving air, water and refugia without explaining every resource
+  through the Stargate.
+
+### Design Standard And Order Of Work
+
+For each factory route, identify the feedstock, process, energy/reducing agent,
+products and relevant losses. For each generated resource, identify the source
+material, concentrating process, geological/environmental setting and later
+preservation or exposure. A probabilistic yield or compressed timescale can
+represent recovery efficiency; it cannot supply an absent element or replace
+an essential reaction mechanism.
+
+The seven production test recipes (P01) were removed at the author's request.
+Resolve verified process gaps and reaction-quantity conflicts next; settle the
+cement identity before choosing its process (P02–P08 in the recipe review).
+Then connect geology and chemical pools to
+formation settings, then align ruin loot and organic survival with the eventual
+chronology. Describe selected omissions as abstractions. Fictional materials
+or organisms need bounded capabilities and a material/energy source; their
+names alone do not justify ordinary matter appearing from unrelated inputs.
+Do not invent preservation technology, a second disaster or exact astronomical
+parameters to close open author decisions.
+
+The accepted glass-additive return, nitrate recovery, simplified leaching,
+alcohol treatment and steel-vessel mode remain standing choices. The review
+does not reopen them or authorize gameplay changes. Historical sections below
+retain their original scope and may discuss different priorities.
 
 ## Retained Review — CWI 1.20.1
 
