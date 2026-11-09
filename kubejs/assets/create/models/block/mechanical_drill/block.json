@@ -4,9 +4,9 @@
 	"textures": {
 		"4": "create:block/mechanical_drill_top",
 		"10": "create:block/mechanical_drill_side",
-		"gearbox_top": "create:block/industrial_iron_block",
-		"particle": "create:block/industrial_iron_block",
-                "gearbox": "create:block/mechanical_drill_gearbox"
+		"gearbox_top": "kubejs:block/casings/industrial_casing",
+		"particle": "kubejs:block/casings/industrial_gearbox",
+		"gearbox": "kubejs:block/casings/industrial_gearbox"
 	},
 	"elements": [
 		{
