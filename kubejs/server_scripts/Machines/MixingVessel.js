@@ -58,32 +58,4 @@ ServerEvents.recipes(event => {
         [Fluid('100x createdieselgenerators:biodiesel')],
         [Fluid('50x createdieselgenerators:ethanol'), Fluid('50x createdieselgenerators:plant_oil')]
     ).processingTime(20).id('cwi:mixing_vessel/biodiesel_fluid')
-
-  event.recipes.cwi.mixing_vessel_mixing(
-    Item('3x minecraft:string'),
-    [Item('minecraft:rabbit_hide'), Item('minecraft:flint').catalyst()]
-  ).processingTime('1m').minimumRpm(64).priority(10)
-    .id('cwi:example/vessel_test/priority_preferred')
-
-  event.recipes.cwi.mixing_vessel_mixing(
-    Item('minecraft:clay_ball'), Item('minecraft:egg')
-  ).processingTime('5s').minimumRpm(64)
-    .outputPool([
-      Item('2x minecraft:gravel').withWeight(3),
-      Item('minecraft:cobblestone').withWeight(1)
-    ]).showOutputs()
-    .outputPool([Item('minecraft:redstone'), Item('minecraft:glowstone_dust')])
-    .id('cwi:example/vessel_test/pools')
-
-  event.recipes.cwi.mixing_vessel_mixing(
-    [Item('minecraft:clay_ball'), Item('minecraft:redstone').perTick(10, 'recipe')],
-    [Item('minecraft:melon_seeds'), Fluid('minecraft:water', 5).perTick(2, 'recipe')]
-  ).processingTime(100).minimumRpm(64)
-    .id('cwi:example/vessel_test/recipe_clock')
-
-  event.recipes.cwi.mixing_vessel_mixing(
-    [Item('minecraft:clay_ball'), Item('minecraft:iron_nugget').perTick(2)],
-    [Item('minecraft:pumpkin_seeds'), Fluid('minecraft:water', 5).perTick(2)]
-  ).processingTime(100).minimumRpm(64)
-    .id('cwi:example/vessel_test/working_clock')
 })

@@ -1,30 +1,4 @@
 ServerEvents.recipes(event => {
-// Manual Stripping
-
-    event.recipes.create.item_application('minecraft:stripped_oak_log', ['minecraft:oak_log', '#minecraft:axes'])
-        .damageHeldItem(1).cooldown('0.2s')
-        .drops(['2x minecraft:stick', Item('3x minecraft:flint').withChance(0.25)])
-        .sound('minecraft:item.axe.strip')
-        .particle({ id: 'minecraft:block', block: 'minecraft:oak_log', count: 8, dx: 0.3, dy: 0.3, dz: 0.3 })
-        .id('cwi:example/manual_stripping')
-
-// Manual Scavenging
-
-    event.recipes.create.item_application().blockInput('minecraft:moss_block').emptyHand()
-        .sneaking().removeBlock().cooldown('0.75s').drops(['minecraft:wheat_seeds'])
-        .id('cwi:example/manual_scavenging')
-
-// Manual Brushing
-
-    event.recipes.create.item_application().blockInput('minecraft:calcite').heldItem('minecraft:brush')
-        .sneaking().keepBlock().damageHeldItem(1).cooldown('0.75s')
-        .drops([Item('minecraft:redstone').withChance(0.13)])
-        .actions([{ type: 'if', chance: 0.23, then: [
-            { type: 'set_block', block: 'minecraft:moss_block' },
-            { type: 'drop', stack: { id: 'minecraft:quartz', count: 2 } }
-        ] }])
-        .id('cwi:example/manual_brushing')
-
 // Reinforced Ash Brick
 
     event.recipes.create.item_application().blockInput('kubejs:reinforced_ash_brick').heldItem('#minecraft:pickaxes')
