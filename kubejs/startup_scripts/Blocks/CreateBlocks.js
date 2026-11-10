@@ -28,6 +28,7 @@ StartupEvents.registry('block', event => {
                 .tagBlock(`minecraft:mineable/${material.tool}`)
                 .mapColor(material.color)
                 .noValidSpawns(true)
+                .chain()
 
             if (material.tier !== null) {
                 block.tagBlock(`minecraft:needs_${material.tier}_tool`)
