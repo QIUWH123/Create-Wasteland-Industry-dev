@@ -8,7 +8,7 @@ pack creates or intends to use it.
 
 Start with [the main reference](kubejs.md) for lifecycle, typed values and
 [pack generators](kubejs.md#pack-recipe-helpers). Read
-[CWI Core API](core_mods/CWI_CORE_API.md) for native machine, hammer, fan and equipment
+[CWI Core API](../core_mods/core/CWI_CORE_API.md) for native machine, hammer, fan and equipment
 contracts. Use [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) when adding
 support for another serializer; a schema does not implement a machine.
 
@@ -16,6 +16,7 @@ support for another serializer; a schema does not implement a machine.
 
 - [Recipe event and common operations](#recipe-event-and-common-operations)
 - [Values, counts and JSON](#values-counts-and-json)
+- [Callable adapter coverage](#callable-adapter-coverage)
 - [Vanilla crafting and cooking](#vanilla-crafting-and-cooking)
 - [Create](#create)
 - [Create Metallurgy](#create-metallurgy)
@@ -78,25 +79,36 @@ handler; it is not the old inline result callback API.
 
 ## Values, Counts And JSON
 
-Builder arguments and serialized JSON are different representations. Use
-native item strings, typed stacks and ingredients at schema constructors;
-reserve raw JSON for a serializer's actual data contract.
+Builder arguments and serialized JSON are different representations. Prefer
+ordinary item/count strings and explicit fluid-amount strings wherever the
+receiving schema preserves their meaning. Use callable `Item(...)` / `Fluid(...)`
+descriptors for required metadata or explicit item/fluid identity, and native
+`.of(...)` values when the receiver needs a real stack. Reserve raw JSON for a
+serializer's actual data contract.
 
 | Value | Builder-facing form | Common serialized form |
 | --- | --- | --- |
 | Item ingredient | `'minecraft:iron_ingot'`, `Ingredient.of('#c:ingots/iron')` | `{ "item": "minecraft:iron_ingot" }` or `{ "tag": "c:ingots/iron" }` |
-| Ordinary output stack | `'2x minecraft:iron_ingot'` or `Item.of('minecraft:iron_ingot', 2)` | `{ "id": "minecraft:iron_ingot", "count": 2 }` |
-| Create chance output | `CreateItem.of(Item.of('minecraft:flint'), 0.25)` | `{ "id": "minecraft:flint", "chance": 0.25 }` |
-| Fluid output | `Fluid.of('minecraft:water', 250)` | `{ "id": "minecraft:water", "amount": 250 }` |
-| Create single-fluid input | `Fluid.of('minecraft:water', 250)` converted through the integration | `{ "type": "neoforge:single", "fluid": "minecraft:water", "amount": 250 }` |
-| Create fluid-tag input | `Fluid.sizedIngredientOf('#minecraft:water', 250)` | `{ "type": "neoforge:tag", "tag": "minecraft:water", "amount": 250 }` |
+| Ordinary output stack | `'2x minecraft:iron_ingot'` | `{ "id": "minecraft:iron_ingot", "count": 2 }` |
+| Chance item output in a supported field | `Item('minecraft:flint').withChance(0.25)` | Receiver-specific output entry; native Create fixtures use `{ "id": "minecraft:flint", "chance": 0.25 }`. |
+| Assembly final-result weight | `Item('minecraft:glass').withWeight(0.76)` | Create stores the relative weight in its native `chance` field. |
+| Ordinary fluid output where strings are accepted | `'250x minecraft:water'` | `{ "id": "minecraft:water", "amount": 250 }` |
+| Fluid input in Core-patched Create mixed fields | `Fluid('250x minecraft:water')` | Native Create fixtures use `{ "type": "neoforge:single", "fluid": "minecraft:water", "amount": 250 }`; Core uses its entry bridge. |
+| Fluid-tag input in Core-patched Create mixed fields | `Fluid('250x #cwi:water')` | Native Create fixtures use `{ "type": "neoforge:tag", "tag": "cwi:water", "amount": 250 }`; Core uses its entry bridge. |
+| Explicit fluid in a supported mixed Core machine field | `Fluid('250x minecraft:water')` | Native machine fluid entry; see Core's input/output contracts. |
+| Native concrete stack | `Item.of('minecraft:iron_ingot', 2)`, `Fluid.of('minecraft:water', 250)` | Stack codecs; not recipe metadata descriptors. |
 
-In mixed Create input lists, use `Ingredient.of('#item:tag')` when the tag
-is an item choice. A bare `#tag` can be interpreted as a fluid ingredient.
-`CreateItem.of` clamps its chance argument to the usual range; when preserving
-existing authored data outside that range, Create's native `ProcessingOutput`
-constructor retains it. Plain `{ id, chance }` arguments also pass through the
-clamping wrapper. Compare the native serialized result when preserving such data.
+In upstream Create mixed input components, a bare `#tag` can mean a fluid
+ingredient. Use `Ingredient.of('#item:tag')` when explicit item identity is
+needed; do not change existing tag meanings during a mechanical migration.
+Core's currently patched mixed components instead prioritize items for raw
+strings, including amount/tag strings. Use explicit fluid identity there.
+For a Create output outside callable coverage, keep
+`CreateItem.of(Item.of('minecraft:flint'), 0.25)`. That wrapper clamps its chance
+argument to the usual range; plain `{ id, chance }` arguments also pass through
+it. Create's native `ProcessingOutput` constructor can retain values outside
+that range. Compare the existing effective payload before migration; do not
+turn an old clamped value into a different assembly weight.
 
 These JSON examples describe the named boundary, not every serializer.
 NeoEcoAE, for example, uses flat fluid ingredients without the same Create
@@ -109,11 +121,18 @@ supports that shorthand, and `Item.of(...)` when a typed stack or component
 state is required. Do not copy an ingredient's `{ item: ... }` form into an
 output that expects `{ id: ... }`.
 
-Use `Fluid.of(id, amount)` for a fluid stack and
-`Fluid.sizedIngredientOf('#tag', amount)` for a fluid-tag input. The author plans
-Core support for `Fluid.of('#tag', amount)`; prefer that form after the installed
-support is verified, and keep the current tag form until then. Keep amounts
-explicit. A tag input is not a deterministic fluid output. The old `AddItem`,
+Keep fluid amounts explicit and use the grammar `'250x #cwi:water'`, with `#`
+before the tag ID. Raw fluid strings remain appropriate only where the actual
+receiving components accept them. Core-backed addon mixed inputs still using
+`cwi:create_fluid_ingredient`, such as Diesel Generators fermenting, intercept
+raw tags as item ingredients: retain `Fluid.sizedIngredientOf('#cwi:water', 250)`
+there. Current Core machine and patched native processing unions need
+`Fluid(...)` or a native typed fluid value instead, including Create mixing,
+TFMG vat recipes and blast-furnace results.
+
+`Fluid.of(...)` creates concrete fluid stacks and does not accept tags as fluid
+ingredients. Callable `Fluid(...)` can represent an input tag only in a supported
+receiver. Output tags are rejected; choose a concrete item/fluid ID. The old `AddItem`,
 `AddFluid` and `createRecipe*` conversion functions are retired; their
 intermediate object shapes are not a new recipe-writing API.
 
@@ -127,6 +146,55 @@ Unless stated otherwise, duration is in ticks and fluid amount is in mB.
 Twenty ticks are one second at normal game speed. A schema accepting many
 inputs does not prove that a machine has
 enough physical slots, fluid tanks, output capacity or processing support.
+
+### Callable Adapter Coverage
+
+The following coverage was checked in the installed Core
+`build.20261108050558` on 9 November 2026, using `RecipeValueAdapters`,
+`NativeRecipeTypes` and the installed schemas. It extends the initial callable
+API release; a historical support list is not the current complete boundary.
+
+For the native processing types listed below, `CwiNativeProcessingSchemas`
+replaces the original `ingredients` / `results` components with Core machine
+item/fluid unions, preserves the other schema fields and constructors, and
+adds `.priority(...)`, `.outputPool(...)` and `.showOutputs(...)`. It does not
+replace their native machines. Raw amount/tag strings have item priority in
+these unions; use `Fluid(...)` or native typed fluid values. Earlier upstream
+schema dumps and recipe-equivalence tests predate this installed patch.
+
+| Recipe types | Descriptor fields |
+| --- | --- |
+| `cwi:blast_furnace_processing`, `cwi:mixing_vessel_mixing`, `cwi:incubating` | `ingredients`, `results`; Core machine entry rules apply. Incubator entries are item-only. |
+| `create:sequenced_assembly` | `ingredient`, `results`, `transitional_item`; final results use `.withWeight(...)`. |
+| `create:item_application` | `ingredients`, `results`; Core's manual `.heldItem(...)` and `.drops(...)` have their own item-entry adapters. |
+| `create:mixing`, `create:compacting`, `createmetallurgy:melting`, `createmetallurgy:alloying` | `ingredients`, `results`, through Core's native basin adapters. |
+| `create:milling`, `create:crushing`, `create:cutting`, `createaddition:rolling`, `vintageimprovements:vibrating` | `ingredients`, `results`; item-only native adapters. |
+| `create:pressing`, `create:filling`, `create:deploying`, `create:emptying` | `ingredients`, `results`; native action slots and restrictions apply. |
+| `tfmg:distillation`, `createdieselgenerators:distillation` | `ingredients`, `results`; fluid-only native tower adapters. |
+| `tfmg:vat`, `tfmg:vat_machine_recipe`, `vintageimprovements:centrifugation`, `rubberworks:compressing` | `ingredients`, `results`; retain the target serializer's native item/fluid channels. `tfmg:vat` is a recognized adapter ID, not a new pack-authored factory. |
+
+Coverage permits complete descriptors as entries; it does not permit putting
+them inside arbitrary raw objects or `event.custom(...)`. It also does not
+replace native strings, stacks or ingredients in other schemas. Keep native
+values for unsupported receivers instead of adding a forwarding helper or a
+`.toStack()` call solely to use a callable factory.
+
+Supported options still depend on the receiver. Ordinary chance outputs use
+`.withChance(...)`; assembly results use positive relative `.withWeight(...)`.
+Native machine entries reject weights. Create's action recipes require one
+item per item-input slot and guaranteed consumption, reject periodic IO, and
+require deterministic fluid results. Native adapters reject energy tool costs;
+several also reject catalysts and durability tools. Core incubators reject
+advanced IO and require one count-one item input without timing metadata.
+Read [Core's entry contracts](../core_mods/core/CWI_CORE_API.md#native-machine-recipes)
+before using catalyst, damage or interval options; API presence alone does not
+make every combination legal.
+
+Output pools use their dedicated `.outputPool(...)` adapter and concrete item
+entries with optional weights. Do not put `.withWeight(...)` into an ordinary
+machine `results` list. Unsupported options fail instead of being silently
+ignored. Descriptor chances and weights must also survive conversion to the
+native numeric range; syntax acceptance is not a runtime or JEI test.
 
 ## Vanilla Crafting And Cooking
 
@@ -186,6 +254,11 @@ The installed KubeJS Create integration supplies 21 JSON schema resources:
 17 concrete types and four reusable `base/` parents. All factory paths below
 are `event.recipes.create.<type>`.
 
+The shared field table below describes those upstream resources. Current Core
+replaces the IO components for [the native adapter types](#callable-adapter-coverage)
+while retaining their non-IO fields and constructors. Use the final registered
+schema for writing recipes; reading an upstream resource alone misses that patch.
+
 ### Shared Processing Schema
 
 | Key, in constructor order | Role and accepted value | Schema default |
@@ -242,12 +315,12 @@ steps will work; the generic nested-recipe component does not prove that every
 recipe type can run on a belt.
 
 For a current complete example, see the lockbox sequence in
-[MechanicalAge.js](../kubejs/server_scripts/Progression/MechanicalAge.js).
-Output chance uses `CreateItem.of(Item.of(id), chance)`, including Create
-sequence outputs. The older `Item.of(...).withChance(...)` API is not this
-integration's contract: installed KubeJS retains the method only to throw an
-error stating that it is unsupported on Minecraft 1.21 and recommending
-`CreateItem.of(item, chance)` for KubeJS Create.
+[MechanicalAge.js](../../kubejs/server_scripts/Progression/MechanicalAge.js).
+Use `Item(id).withWeight(weight)` for final-pool entries that need a weight;
+ordinary deterministic values remain strings. Callable `Item(...)` is a Core
+recipe descriptor, separate from native `Item.of(...)`. Calling
+`Item.of(...).withChance(...)` still throws the Minecraft 1.21 unsupported-method
+error; adding callable support did not restore that native stack method.
 
 For ordinary processing, `chance` describes that output's roll. In sequenced
 assembly, the native result-pool code sums these values and selects one output
@@ -260,6 +333,10 @@ value. Preserve the whole authored result pool and output order.
 The installed mod's `CreateMetallurgyKJS` plugin registers these schemas
 programmatically. They are native integration support, not schemas to recreate
 from the old tutorial.
+
+Core's native processing layer currently replaces IO components for `melting`
+and `alloying`; the table's inherited Create contract identifies their upstream
+baseline. Casting and foundry recipes retain their separate components.
 
 | Factory under `event.recipes.createmetallurgy` | Ordered fields | Notes |
 | --- | --- | --- |
@@ -318,6 +395,10 @@ Unless noted, schemas inherit Create's processing fields. Extra keys follow
 the inherited fields and are optional. Prefer named setters for extras instead
 of relying on a long positional constructor.
 
+Core additionally replaces IO components for `centrifugation` and `vibrating`
+through [the native adapter layer](#callable-adapter-coverage). The extra fields
+listed below remain useful; they do not restore the upstream IO parsing rules.
+
 | Type | Base | Extra keys and schema defaults |
 | --- | --- | --- |
 | `centrifugation` | Processing unwrapped | `minimal_rpm: 100` |
@@ -355,6 +436,12 @@ dedicated schemas. These are Core integration features, not claims that every
 upstream addon ships a KubeJS plugin. A fallback is registered only for an
 unknown/missing schema and only with the relevant mod loaded. Separate Core
 component patches refine selected existing schemas.
+
+The fallback table records the base schemas before native processing patches.
+Current Core replaces IO for rolling, both distillation types and the TFMG vat
+family listed in [callable coverage](#callable-adapter-coverage). Their extra
+fields and constructor order remain; their mixed IO uses Core entry components
+instead of the fallback `cwi:create_fluid_ingredient` / processing-output pair.
 
 ### Shared Fallback Processing Contract
 
@@ -410,11 +497,11 @@ construction method; schema defaults alone do not prove equivalence.
 
 ### Native CWI Recipe Families
 
-The native families summarized here are:
+The native machine, conversion and fan families summarized here are:
 `cwi:blast_furnace_processing`, `cwi:mixing_vessel_mixing`, `cwi:incubating`,
 `cwi:block_conversion`, `cwi:depot_conversion`, `cwi:equipment_upgrade`,
 `cwi:corroding` and `cwi:sterilzing`. The last spelling is the actual installed
-ID. Read [CWI Core API](core_mods/CWI_CORE_API.md) for their exact schemas, constraints,
+ID. Read [CWI Core API](../core_mods/core/CWI_CORE_API.md) for their exact schemas, constraints,
 chance output types, catalyst tags, effects and examples. Do not duplicate
 those native serializers with old MBD2 scripts or a second JS implementation.
 
@@ -426,21 +513,46 @@ are not registered by the current machine schemas. Use direct authored
 blast-furnace and mixing-vessel declarations rather than tables plus a
 forwarding loop. Keep the incubator's genuine microbe-variant generator.
 
-Material helpers return strings: `powder('iron')` works as an item ingredient,
-and `molten('steel', 90)` works in the furnace's fluid-only results. On mixed
-item/fluid sides, use an explicitly typed fluid value when needed, such as
-`Fluid('250x minecraft:water')`; the native union otherwise tries strings as
-items first. Item strings remain plain; chance or other metadata can use
-`Item(...)`. Follow the Core reference for field bounds and machine storage
-limits.
+Material helpers return strings: `powder('iron')` works as an item ingredient.
+Both furnace and vessel results accept items and fluids. Their mixed fields
+try ordinary strings as items first, so use `Fluid(molten('steel', 90))` or
+`Fluid('250x minecraft:water')` for a fluid entry, including furnace results.
+Item strings remain plain; chance or other metadata can use `Item(...)`.
+Follow the Core reference for field bounds and actual machine storage limits.
+
+### Native World Rule Recipes
+
+These recipe serializers are also authored by
+[WorldRules.js](../../kubejs/server_scripts/Interactions/WorldRules.js). They
+configure native interactions and hazards rather than ordinary machine IO.
+Use their dedicated fields; callable support in a processing recipe does not
+make arbitrary world-rule fields accept recipe descriptors.
+
+| Factory under `event.recipes.cwi` | Main constructor | Important fields |
+| --- | --- | --- |
+| `block_spouting` | `outputs, input, fluid` | Input/output block-state strings; flat sized fluid ingredient. Outputs list accepts 1–64 entries. |
+| `budding_catalysis` | `input, fluid, stages` | Block-state strings; 1–16 growth stages; `.chance(...)`, `.attempts(...)`. |
+| `drying` | `output, input, chance` | Input/output block-state strings; chance defaults to `1`. |
+| `item_impact` | `input, min_height, actions` | Item ingredient, minimum fall height and 1–64 native impact actions; `.minHeight(...)`. |
+| `lockpicking` | `tool, blocks, chance` | Tool ingredient and block IDs; `.durability(...)`, `.lootOnly(...)`, `.silverfishChance(...)`. |
+| `inventory_hazard` | `input, damage` | Item ingredient; `.interval(...)`, `.damageType(...)`, effects and protection fields. |
+| `fluid_hazard` | `fluid, damage` | Fluid ingredient, not a sized consumption; interval, damage, fire, effects and protection fields. |
+| `toxin_exposure` | `input, effect` | Item ingredient and effect; exposure accumulation, optional second ingredient and melee fields. |
+
+All eight also provide a no-argument constructor with named setters. Their
+native defaults and runtime rules are documented in
+[Core API](../core_mods/core/CWI_CORE_API.md); schema roles alone do not establish when
+an action runs or what probability is applied. Keep reusable family generators
+when they calculate multiple related rules.
 
 ## Extended Item Application
 
 Core extends `event.recipes.create.item_application` while retaining Create's
 ordinary `(results, [blockIngredient, heldIngredient])` constructor. Current
 manual recipes belong in
-[ItemApplication.js](../kubejs/server_scripts/Recipes/ItemApplication.js):
-24 progression/resource interactions and the three existing application examples.
+[ItemApplication.js](../../kubejs/server_scripts/Recipes/ItemApplication.js):
+24 progression/resource interactions. The three temporary application examples
+were removed; examples in this guide are documentation only.
 Write each recipe directly with its builder.
 
 Manual definitions use descriptive `cwi:item_application/<name>` IDs. A
@@ -480,6 +592,10 @@ runtime and Deployer support. Any Core extension method adds that metadata,
 so the recipe becomes **manual only**; a Deployer cannot bypass its conditions.
 The inherited `.keepHeldItem()` alone does not add this extension metadata.
 
+Lychee and Petrochem are retired dependencies. Do not restore their schemas,
+helpers or example recipes. The removed water-contact, burning and dripstone
+Lychee recipe types were deliberately not recreated by this manual migration.
+
 Without an explicit item cost, the extended runtime retains an item when
 `.keepHeldItem()` is set; otherwise it damages a damageable item by one or
 consumes one ordinary item. A damage cost on a nondamageable item rejects the
@@ -518,7 +634,7 @@ Commands, delayed callbacks and arbitrary script functions are not action types.
 The runtime applies its block mode/native results, supplemental drops and item
 costs before the ordered `actions` list. Put related conditional changes in one
 `if` action rather than replacing one shared roll with separate result chances.
-See [Core API](core_mods/CWI_CORE_API.md#extended-manual-item-application) for the installed
+See [Core API](../core_mods/core/CWI_CORE_API.md#extended-manual-item-application) for the installed
 artifact and runtime boundary.
 
 ## Available Installed Extensions
@@ -541,6 +657,11 @@ preserve the receiving schema's ingredient representation. Compressing time
 defaults to 100 and is always written; heat is default-optional. Do not carry
 the pack's retired rubber-to-resin conversion
 back into production because sapping/compressing schemas exist.
+
+Those are Rubberworks' upstream integration fields. Current Core patches
+`compressing` IO through its native adapter; it accepts fluid inputs rather than
+item inputs and still requires the compressor's native capabilities. `sapping`
+is outside that adapter coverage.
 
 ### NeoEcoAE 21.2.12
 
@@ -574,10 +695,10 @@ the ordinary workstation schema.
 This reference classifies all current factory calls and custom serializer
 families found in uncommented pack source. Guarded generators indicate authored
 support, not proof that every route executes in a running game. Current recipe
-source is primarily [BasicRecipe.js](../kubejs/server_scripts/Recipes/BasicRecipe.js),
-[Chemistry.js](../kubejs/server_scripts/Recipes/Chemistry.js),
-[MicrobesRecipe.js](../kubejs/server_scripts/Recipes/MicrobesRecipe.js), the
-progression scripts and [native machine scripts](../kubejs/server_scripts/Machines/).
+source is primarily [BasicRecipe.js](../../kubejs/server_scripts/Recipes/BasicRecipe.js),
+[Chemistry.js](../../kubejs/server_scripts/Recipes/Chemistry.js),
+[MicrobesRecipe.js](../../kubejs/server_scripts/Recipes/MicrobesRecipe.js), the
+progression scripts and [native machine scripts](../../kubejs/server_scripts/Machines/).
 
 Search results that are not added recipe families are explicitly separated:
 
@@ -591,8 +712,13 @@ Search results that are not added recipe families are explicitly separated:
 | Vanilla special-crafting schemas | Native special handling; unused specialist serializers are deliberately omitted from the detailed writing guide. |
 | Embedded Dank Storage / Extended Crafting schemas | KubeJS bundled support resources; not evidence that these mods are installed or used by CWI. |
 
-Schema resources were read from the installed KubeJS
-`2101.7.2-build.377`, KubeJS Create `2101.3.1-build.18` and Vintage
+The original schema inventory used KubeJS `2101.7.2-build.377`;
+`2101.7.2-build.381` is installed at this documentation refresh. Current Core
+machine resources and callable/native adapter bytecode were rechecked in
+`build.20261108050558`. The earlier isolated recipe comparison is historical
+evidence, not a fresh runtime test of these installed updates.
+
+Schema resources were also read from KubeJS Create `2101.3.1-build.18` and Vintage
 Improvements `0.0.0.8` JARs. Programmatic contracts were inspected in installed
 Core, Create Metallurgy `1.0.3`, Rubberworks `1.1.4` and NeoEcoAE `21.2.12`.
 Core fallback targets also include Create Addition `1.6.0`, Create Diesel

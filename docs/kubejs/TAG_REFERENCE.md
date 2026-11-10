@@ -2,19 +2,32 @@
 
 This reference explains the pack's assigned tags and relevant inherited tags.
 Its original Minecraft 1.21.1 audit was recorded on 29 October 2026. The
-accompanying [Tag Inventory](audit/TAG_INVENTORY.json) retains resolved members
+accompanying [Tag Inventory](../audit/TAG_INVENTORY.json) retains resolved members
 and consumer evidence from that audit, with retired entries omitted by later
 cleanup. It is not a complete current registry snapshot. The tables below
 explain pack-specific assignments and important native behavior; they are not
 an individual review of every vanilla and third-party tag.
 
+A scoped 9 November source/binary review corrected native hazard ownership,
+worldgen readers and gas additions against the current scripts and installed
+Core/Worldgen resources. It did not recapture resolved tags or launch the game.
+Use the historical counts for comparison, not as a current live dump.
+
+Bits 'n' Bobs and Azimuth are absent from the installed pack checked on
+10 November. Their IDs, tag memberships and JAR fingerprints in the retained
+inventory describe the older audit inputs; they do not establish active tag
+readers or dependencies. Do not recreate BnB tags to support Core's replacement
+weathered blocks. Those blocks use their own native
+[decoration contract](../core_mods/core/WEATHERED_DECORATION.md).
+
 ## How To Read The List
 
 - **Behavior:** identified script or native code changes behavior for members.
 - **Ingredient/category:** used by recipes, repair ingredients, JEI or creative tabs.
-- **No consumer found:** assigned, but no current reader was identified in active
-  scripts, installed resources or inspected native code. This is a cleanup
-  candidate, not proof that an external datapack or player filter cannot use it.
+- **No consumer found:** assigned, but no reader was identified in the cited
+  audit inputs. Recheck active scripts, resources and native code before removal.
+  This is a cleanup candidate, not proof that an external datapack or player
+  filter cannot use it.
 - **Dormant:** a reader exists, but its optional mod or relevant mode is absent.
 - **Empty:** no resolved members; this may be a deliberate restriction or extension point.
 
@@ -23,23 +36,28 @@ or `fluid_container` only does something when code reads it. Item, block and
 fluid tags with the same ID are separate sets. In recipe ingredients, `#`
 means a tag reference; it is not part of the stored tag ID.
 
-Counts below are complete resolved membership, including native contributions,
-unless explicitly described as pack additions. JSON has the full lists where
-a table uses a family name or abbreviation.
+Counts below are resolved membership from the original audit, including native
+contributions, unless explicitly described as pack additions. JSON has the full
+lists where a table uses a family name or abbreviation. Reader descriptions
+reflect the scoped corrections below; unreviewed membership has not been
+certified again.
 
 ## Legacy Forge Namespace Removal
 
-All 12 previously resolved `forge:` tag keys are removed. The low-priority
-[cleanup script](../kubejs/server_scripts/Tags/LegacyTags.js) waits until KubeJS
+The cleanup removed all 12 `forge:` tag keys resolved in the original audit.
+The retained low-priority [cleanup script](../../kubejs/server_scripts/Tags/LegacyTags.js)
+waits until KubeJS
 has loaded the actual item/block/fluid definitions, removes nested references
 to the legacy namespace, then deletes its keys. This removes the definitions
-rather than leaving empty legacy tags. Startup and resource reload were checked.
+rather than leaving empty legacy tags. Startup and resource reload were checked
+for that audit snapshot; this is not a new runtime result.
 
-Live tool membership and relocation protection are preserved through common
-`c:` tags. The only membership change outside the removed namespace is adding
-the two AE2 cutting knives to `c:tools/knife`; `c:tools` remains at 193 members.
-The manual recipes in [ItemApplication.js](../kubejs/server_scripts/Recipes/ItemApplication.js)
-and the [backpack compatibility overrides](../kubejs/data/sophisticatedbackpacks/registry/compat/farmersdelight)
+That cleanup preserved tool membership and relocation protection through common
+`c:` tags. Its only membership change outside the removed namespace was adding
+the two AE2 cutting knives to `c:tools/knife`; `c:tools` retained 193 members in
+that snapshot.
+The manual recipes in [ItemApplication.js](../../kubejs/server_scripts/Recipes/ItemApplication.js)
+and the [backpack compatibility overrides](../../kubejs/data/sophisticatedbackpacks/registry/compat/farmersdelight)
 use `c:tools/knife`; the backpack's cutting-board shear selection uses
 `c:tools/shear`. Previously empty recipe references now use the installed
 `c:crops`, `c:obsidians` and `c:ingots/gold` categories.
@@ -74,10 +92,11 @@ steel × four equipment slots.
 | `farmersdelight:tools/knives`, `farmersdelight:straw_harvesters` | Five native knives + two AE2 knives; seven each | Cutting-board tool matching, knife enchantment families and straw harvesting conditions. |
 | `functionalstorage:armory_cabinet_insertable`, `lodestone:enchantable/*` | Applicable custom tools/armor through native nesting | Storage acceptance and additional enchantment classification. Exact per-item memberships are in the inventory. |
 
-Core's hammer builder automatically adds `minecraft:swords`,
-`minecraft:hammers`, `forge:tools` and `minecraft:breaks_decorated_pots`.
-The server removes `minecraft:hammers` from `kubejs:steel_pipe`, and the
-namespace cleanup removes the builder's legacy tag definition. The pipe keeps
+The installed Core hammer builder adds `minecraft:swords`, `forge:tools` and
+`minecraft:breaks_decorated_pots`. The pack explicitly adds `minecraft:hammers`
+to its 13 material hammers; the steel pipe has no such startup assignment,
+and the server also removes it from that tag. The namespace cleanup removes
+the builder's legacy tag definition. The pipe keeps
 sword/common-tool and sword-enchantment memberships, while its separate
 release callback supplies its combat behavior.
 
@@ -103,10 +122,10 @@ or code behavior, not tags. Upgrade recipes select explicit item IDs.
 
 | Item tag | Members | Actual behavior |
 | --- | --- | --- |
-| `cwi:hot_items` | 40: all 33 molten bucket items + lava bucket, magma block, blaze rod, blaze powder, heated powdered obsidian and two heated ingots | Every ten server ticks, carrying any matching item anywhere counted by the player's inventory triggers an `inFire` damage attempt of 1. Adds the hot-item warning tooltip. Damage immunity still applies normally. |
+| `cwi:hot_items` | 40: all 33 molten bucket items + lava bucket, magma block, blaze rod, blaze powder, heated powdered obsidian and two heated ingots | The native `cwi:inventory_hazard` recipe in `Interactions/WorldRules.js` checks inventory exposure every ten ticks and attempts 1 `minecraft:in_fire` damage. Adds the hot-item warning tooltip. Native protection and damage immunity still apply. |
 | `cwi:moltens` | 33 bucket items | Nested into `cwi:hot_items`. This **item** tag supplies hot-bucket exposure; the same-name fluid tag is separate. Includes liquid silicon. |
 | `cwi:no_gravity_items` | `minecraft:nether_star` | Dropped item gets no gravity. Every ten ticks its age resets, horizontal velocity becomes zero and vertical motion gently oscillates; normal age-based despawning is postponed while this loop runs. Adds the floating tooltip. Optional crystal addition is skipped because Clanging Howl is absent. |
-| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | Inventory exposure bookkeeping runs. Actual neurotoxin debuffs and attack effects require the absent Clanging Howl provider, so those effects are dormant. |
+| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | A native toxin-exposure recipe accumulates inventory exposure. It still selects `clanginghowl:neurotoxin`, so that recipe's debuff and attack effects remain dormant without the provider. Core's separately registered `cwi:neurotoxin` does not retarget the recipe. |
 | `cwi:neurotoxin_lv2` | Five lead tools + lead hammer; six total | Adds nine extra exposure counts, giving these items tenfold weighting overall. Stronger attack-effect branch is also dormant. |
 
 The native hammer impact slowdown, steel-pipe launch, sounds and particles
@@ -198,6 +217,7 @@ classification tag.
 | `minecraft:dead_bush_may_place_on` | Depleted dirt + ashen depleted dirt | Dead-bush placement support. |
 | `minecraft:moss_replaceable` | Same two depleted dirts | Moss/vegetation-patch replacement eligibility. |
 | `minecraft:sculk_replaceable_world_gen` | Same two depleted dirts | Worldgen sculk replacement; separate from normal runtime sculk spreading. |
+| `kubejs:arid_ground`, `kubejs:grime_ground` | Audit: 33 each, nesting stone/deepslate ore-replacement groups | Installed CWI Worldgen configured surface features use them as replacement predicates: arid and molten surfaces read `arid_ground`; grime surface reads `grime_ground`. This establishes a reader, not successful placement in every world. |
 
 ### Block Groups With No Current Consumer Found
 
@@ -214,7 +234,6 @@ classification tag.
 | `cwi:fan_catalysts` | 42 | No block reader found; item counterpart feeds creative tab, individual mode tags drive fans. |
 | `cwi:ores`, `cwi:ore_deposit` | 29 / 18 | Ore/deposit classification. |
 | `create_rns:deposit_blocks` | 18 | Absent RNS integration. |
-| `kubejs:arid_ground`, `kubejs:grime_ground` | 33 each | Nest the two ore-replacement groups; associated pack worldgen consumers are not ported. |
 | `minecraft:depleted_dirt` | Two | Custom-named classification; no vanilla behavior follows from the `minecraft:` namespace. |
 
 ## Fluids And Their Buckets
@@ -238,14 +257,18 @@ There are 186 distinct custom buckets. Liquid silicon is in both special and
 molten sets, so the family counts overlap. Every bucket has `cwi:containers`.
 Viscosity, density, lighting, gas rendering, swimming and drowning behavior
 are set by the fluid builders/properties, not by these tags.
+Core cloud transport and exposure use startup gas profiles, independently of
+the furnace phase tags. Configuring a gas does not add it to `cwi:gases`; the
+biogas source/flowing assignments are explicit. See
+[Gas Profiles](kubejs.md#gas-profiles).
 
 ### Live Fluid Tags
 
-| Fluid tag | Current members | Reader/effect |
+| Fluid tag | Audited members / later additions | Reader/effect |
 | --- | --- | --- |
 | `cwi:water` | Vanilla water source + distilled-water source | Pack recipe alternatives for washing, quenching, filling, mixing and machine recipes. No flowing forms. |
 | `minecraft:water`, `c:water` | Vanilla source + flowing water only | Rebuilt intentionally. Vanilla water behavior and native validators use these sets; distilled water is excluded despite being accepted by pack recipes. |
-| `cwi:gases` | 70: 68 custom gas forms + TFMG air/hydrogen | Core blast-furnace tank filters: tanks 0–1 reject gases, 2–3 accept gases, 4+ have unrestricted phase acceptance. |
+| `cwi:gases` | Audit: 70 forms; current scripts additionally add source/flowing Ratatouille biogas | Core blast-furnace tank filters: tanks 0–1 reject gases, 2–3 accept gases, 4+ have unrestricted phase acceptance. Recompute the resolved set before claiming a current count. |
 | `cwi:gasses` | 68 custom gas forms | Nested into `cwi:gases`. This spelling remains a live ID. |
 | `kubejs:gas` | 21 source forms | Also nested into `cwi:gases`; current members already enter through `cwi:gasses`, making this contribution redundant today. |
 | `tfmg:blast_stove_fuel` | KubeJS creosote source only | Native blast-stove insertion filter. The old hot-air recipe is removed; valid insertion alone does not supply a production route. |
@@ -276,19 +299,21 @@ recipes. Those direct-ID recipes are independent of TFMG engine acceptance.
 Obsolete legacy fuel operations were deleted without adding the KubeJS fluids
 to modern `c:` fuel sets. This cleanup does not change engine-fuel acceptance.
 
-**Actual contact hazards use hardcoded FluidType lists** in
-`Interactions/PlayerEvents.js`, not `kubejs:acid` or `kubejs:molten_hot`.
-The molten list attempts lava damage, fire and slowness; the acid list attempts
-per-fluid magic damage. Source and flowing variants share their FluidType.
-Chromatic waste is tagged acid but not in that damage list, and 12 newer
-molten-family names are outside the current molten contact list. Membership
-alone is not evidence that a fluid causes damage.
+**Current contact hazards are native `cwi:fluid_hazard` recipes** configured in
+[WorldRules.js](../../kubejs/server_scripts/Interactions/WorldRules.js), not readers
+of `kubejs:acid` or `kubejs:molten_hot`. The molten rules attempt lava damage,
+fire and slowness; acid rules specify per-fluid magic damage and effects. Core
+groups source/flowing contacts by FluidType. The deleted
+`Interactions/PlayerEvents.js` is no longer the hazard owner. Membership in a
+classification tag alone does not establish damage; inspect the current
+recipe list and its registry guards. The old audit's missing-contact counts
+are not a current hazard-coverage result.
 
 ## Other Registries
 
-No current KubeJS tag writer or pack tag JSON targets registries outside
-items, blocks and fluids. Native mods still provide 329 tags in 20 other
-registries, including the following relevant examples.
+The original audit found no KubeJS tag writer or pack tag JSON targeting
+registries outside items, blocks and fluids. Its native-mod snapshot contained
+329 tags in 20 other registries, including the following relevant examples.
 
 | Registry | Tag / members | Use |
 | --- | --- | --- |
@@ -332,14 +357,14 @@ cleared and then repopulated, as described above.
 
 ## Evidence And Scope
 
-The [inventory](audit/TAG_INVENTORY.json) contains sorted, resolved memberships,
+The [inventory](../audit/TAG_INVENTORY.json) contains sorted, resolved memberships,
 review notes for inspected tag families, source references and installed-JAR
 fingerprints. Source definitions alone are not treated as final membership:
 nesting, optional missing IDs, removals and namespace bridges were checked
 against the actual server registries.
 
-Membership capture used an isolated Java 21 dedicated server with matching
-production startup/server/data scripts and 110 installed dedicated-compatible
+The original membership capture used an isolated Java 21 dedicated server with
+matching production startup/server/data scripts and 110 dedicated-compatible
 JARs. Seven client-only JARs were excluded; none contains tag JSON resources.
 The server started, completed resource reload and stopped cleanly. KubeJS
 script loading reported zero errors; existing third-party recipe/loot errors
@@ -349,16 +374,20 @@ by this audit.
 
 | Source | What it establishes |
 | --- | --- |
-| [Tag assignments](../kubejs/server_scripts/Tags/tags.js), [batch assignments](../kubejs/server_scripts/Tags/BatchTags.js), [floating-item logic](../kubejs/server_scripts/Tags/CustomTags.js), [legacy namespace cleanup](../kubejs/server_scripts/Tags/LegacyTags.js) | Authored additions/removals, recipe replacements, floating behavior and removal of legacy definitions/nested references. |
-| [Tool and armor registration](../kubejs/startup_scripts/Items/ToolsArmors.js), [hammer registration](../kubejs/startup_scripts/Items/hammers.js) | Explicit categories, material repair groups, native builder selection and pipe exclusion intent. |
-| [Material registration](../kubejs/startup_scripts/Items/MaterialsRegistry.js), [microbes](../kubejs/startup_scripts/Items/Microbes.js), [creative tabs](../kubejs/startup_scripts/CreativeTab.js) | Generated item categories and readers. |
-| [Fluid registration](../kubejs/startup_scripts/Fluids/fluid.js), [player effects](../kubejs/server_scripts/Interactions/PlayerEvents.js), [tool effects](../kubejs/server_scripts/Interactions/ToolsEffect.js), [tooltips](../kubejs/client_scripts/tooltips.js) | Fluid/bucket separation and actual hazard readers. |
-| [Stone registration](../kubejs/startup_scripts/Blocks/Stones.js), [fan catalysts](../kubejs/startup_scripts/Blocks/FanCatalyst.js), [special shapes](../kubejs/startup_scripts/Blocks/SpecialShape.js), [ore registration](../kubejs/startup_scripts/Ores.js), [pack tag data](../kubejs/data/minecraft/tags) | Generated block memberships and data-only replacement sets. |
+| [Tag assignments](../../kubejs/server_scripts/Tags/tags.js), [batch assignments](../../kubejs/server_scripts/Tags/BatchTags.js), [floating-item logic](../../kubejs/server_scripts/Tags/CustomTags.js), [legacy namespace cleanup](../../kubejs/server_scripts/Tags/LegacyTags.js) | Authored additions/removals, recipe replacements, floating behavior and removal of legacy definitions/nested references. |
+| [Tool and armor registration](../../kubejs/startup_scripts/Items/ToolsArmors.js), [hammer registration](../../kubejs/startup_scripts/Items/hammers.js) | Explicit categories, material repair groups, native builder selection and pipe exclusion intent. |
+| [Material registration](../../kubejs/startup_scripts/Items/MaterialsRegistry.js), [microbes](../../kubejs/startup_scripts/Items/Microbes.js), [creative tabs](../../kubejs/startup_scripts/CreativeTab.js) | Generated item categories and readers. |
+| [Fluid registration](../../kubejs/startup_scripts/Fluids/fluid.js), [world rules](../../kubejs/server_scripts/Interactions/WorldRules.js), [tool effects](../../kubejs/server_scripts/Interactions/ToolsEffect.js), [tooltips](../../kubejs/client_scripts/tooltips.js) | Fluid/bucket separation, native hazard recipes, optional legacy tool callback and warning readers. |
+| [Stone registration](../../kubejs/startup_scripts/Blocks/Stones.js), [fan catalysts](../../kubejs/startup_scripts/Blocks/FanCatalyst.js), [special shapes](../../kubejs/startup_scripts/Blocks/SpecialShape.js), [ore registration](../../kubejs/startup_scripts/Ores.js), [pack tag data](../../kubejs/data/minecraft/tags) | Generated block memberships and data-only replacement sets. |
 | Installed Core `HammerBuilder`, `HammerJeiCategory`, `IncubatorBlockEntity`, `BlastFurnaceBlockEntity`, `LavaExtractorBlockEntity`, `CwiFanProcessingType` | Native consumers; checked from installed bytecode/resources, not assumed from newer source. |
 | Installed Create `WrenchItem`, `IWrenchable`, `BlockMovementChecksImpl`, `AllFanProcessingTypes`, `AirCurrent`, `AllRecipeTypes`, `FluidManipulationBehaviour` | Wrench, movement, fan, automation and bottomless rules. |
 | Installed TFMG `TFMGTags`, engine-fuel JSON, `LargeEngineBlockEntity`; CSA capability validators | Modern fuel-tag names and native fluid acceptance. |
 | Installed vanilla/NeoForge tag JSON, tier/tool code and former legacy bridges | Transitive tool/enchantment membership, mining tiers and dependencies that the cleanup preserves. |
+| Core build `20261108050558`: `HammerBuilder`, `WorldHazards` and `data/cwi/tags/fluid/gases.json`; current hammer, world-rule and gas-tag scripts | Scoped 9 November checks of automatic versus pack-authored tags, native hazard ownership and explicit biogas additions. |
+| Worldgen `0.3.14`: `data/cwi/worldgen/configured_feature/surfaces/{arid_surface,grime_surface,molten_surface}.json` | Existing replacement-predicate consumers for the two ground tags. |
 
-The cleanup changes pack scripts, configuration and compatibility data. All
-12 resolved `forge:` tag keys are removed. Core source and installed JARs are
-unchanged; recipe counts, chances, durations and outputs are unchanged.
+The historical namespace cleanup changed pack scripts, configuration and
+compatibility data, leaving its Core source/JARs and recipe values unchanged.
+The 9 November documentation review changed no runtime files and made no new
+claim about complete resolved membership. Recheck the installed reader and
+final tag set before deleting an apparently unused group.

@@ -7420,14 +7420,15 @@
     ],
     "format_version": 1,
     "reviewed_on": "2026-10-30",
-    "documentation_entry": "docs/kubejs.md",
+    "documentation_entry": "docs/kubejs/kubejs.md",
     "evidence_limits": [
         "Static source occurrences include guarded, import-only and dormant paths; they do not establish live execution.",
         "Embedded schema resources include parents and optional-mod support; they are not a runtime schema registry dump.",
         "Programmatic schema catalogue is from installed plugin and serializer inspection, not solely JSON resource scanning.",
         "The lightweight source lexer excludes comments and does not parse template interpolation bodies.",
         "This static inventory does not establish live callback, machine or client-render behavior.",
-        "Retired integration records and source locations are omitted from this retained view. Counts, fingerprints, dates and validation statements describe the original reviewed snapshot, not the remaining records or current runtime."
+        "Retired integration records and source locations are omitted from this retained view. Counts, fingerprints, dates and validation statements describe the original reviewed snapshot, not the remaining records or current runtime.",
+        "Documentation navigation was repaired for the 9 November 2026 folder move. Coverage statuses, call-site counts and all source/binary observations remain historical; the maintained guides contain scoped later checks."
     ],
     "recipe_event_alias_calls": {
         "event.blasting": [
@@ -8582,7 +8583,7 @@
                 "bulk_melting",
                 "entity_melting"
             ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy"
+            "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy"
         },
         "cwi_addon_fallbacks": {
             "types": [
@@ -8600,14 +8601,14 @@
                 "ratatouille:demolding",
                 "ratatouille:threshing"
             ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas"
+            "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas"
         },
         "rubberworks": {
             "types": [
                 "sapping",
                 "compressing"
             ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#rubberworks-114",
+            "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#rubberworks-114",
             "status": "installed_available_not_currently_authored"
         },
         "neoecoae": {
@@ -8615,476 +8616,476 @@
                 "cooling",
                 "integrated_working_station"
             ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#neoecoae-21212",
+            "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#neoecoae-21212",
             "status": "installed_available_not_currently_authored"
         }
     },
     "documentation_coverage": {
         "events": {
             "BlockEvents.broken": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "BlockEvents.modification": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#blocks-and-modifications",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#blocks-and-modifications",
                 "status": "documented_current_source",
                 "call_sites": 5
             },
             "BlockEvents.placed": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "BlockEvents.rightClicked": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 6
             },
             "CreateEvents.spoutHandler": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#create-event-integration",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#create-event-integration",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "CwiEvents.blockRegistration": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#block-registration",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#block-registration",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "EntityEvents.hurt": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#complete-current-event-call-inventory",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#complete-current-event-call-inventory",
                 "status": "dormant_unsupported",
                 "call_sites": 1
             },
             "EntityEvents.spawned": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "ItemEvents.dynamicTooltips": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#client-tooltips-and-recipe-viewers",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#client-tooltips-and-recipe-viewers",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "ItemEvents.modification": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#item-modification",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#item-modification",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "ItemEvents.modifyTooltips": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#client-tooltips-and-recipe-viewers",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#client-tooltips-and-recipe-viewers",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "ItemEvents.rightClicked": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "ItemEvents.toolTierRegistry": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#tool-tiers",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#tool-tiers",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "LevelEvents.tick": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "LevelEvents.unloaded": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "LootJS.modifiers": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#lootjs",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#lootjs",
                 "status": "documented_current_source",
                 "call_sites": 4
             },
             "NativeEvents.onEvent": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#results-and-cancellation",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#results-and-cancellation",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "PlayerEvents.chat": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "PlayerEvents.loggedIn": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "PlayerEvents.respawned": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "PlayerEvents.tick": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "RecipeViewerEvents.removeEntries": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#recipe-viewer-events",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#recipe-viewer-events",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "ServerEvents.compostableRecipes": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#composting",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#composting",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "ServerEvents.generateData": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#servereventsgeneratedata",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#servereventsgeneratedata",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "ServerEvents.loaded": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "ServerEvents.recipes": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#recipe-event-and-common-operations",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#recipe-event-and-common-operations",
                 "status": "documented_current_source",
                 "call_sites": 40
             },
             "ServerEvents.tags": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#tag-events",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#tag-events",
                 "status": "documented_current_source",
                 "call_sites": 13
             },
             "ServerEvents.tick": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#runtime-events-and-world-state",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "StartupEvents.modifyCreativeTab": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#creative-tabs",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#creative-tabs",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "StartupEvents.registry": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md#registry-builders-and-resource-names",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md#registry-builders-and-resource-names",
                 "status": "documented_current_source",
                 "call_sites": 31
             }
         },
         "direct_recipe_factories": {
             "create:compacting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 14
             },
             "create:crushing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 14
             },
             "create:cutting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 7
             },
             "create:deploying": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 77
             },
             "create:filling": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 40
             },
             "create:item_application": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 9
             },
             "create:mechanical_crafting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 34
             },
             "create:milling": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 39
             },
             "create:mixing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 77
             },
             "create:pressing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 33
             },
             "create:sandpaper_polishing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "create:sequenced_assembly": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 44
             },
             "create:splashing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "createaddition:charging": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "createaddition:liquid_burning": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 5
             },
             "createaddition:rolling": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 5
             },
             "createdieselgenerators:distillation": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 5
             },
             "createdieselgenerators:hammering": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "createdieselgenerators:wire_cutting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 4
             },
             "createmetallurgy:alloying": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy",
                 "status": "documented_current_source",
                 "call_sites": 20
             },
             "createmetallurgy:bulk_melting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "createmetallurgy:casting_in_basin": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy",
                 "status": "documented_current_source",
                 "call_sites": 4
             },
             "createmetallurgy:casting_in_table": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "createmetallurgy:melting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#create-metallurgy",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create-metallurgy",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:blast_furnace_processing": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:block_conversion": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#hammer-conversion-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#hammer-conversion-recipes",
                 "status": "documented_current_source",
                 "call_sites": 12
             },
             "cwi:corroding": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#fan-processing-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#fan-processing-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:depot_conversion": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#hammer-conversion-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#hammer-conversion-recipes",
                 "status": "documented_current_source",
                 "call_sites": 9
             },
             "cwi:equipment_upgrade": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#equipment-upgrade-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#equipment-upgrade-recipes",
                 "status": "documented_current_source",
                 "call_sites": 6
             },
             "cwi:incubating": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:mixing_vessel_mixing": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#native-machine-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#native-machine-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "cwi:sterilzing": {
-                "reference": "docs/core_mods/CWI_CORE_API.md#fan-processing-recipes",
+                "reference": "docs/core_mods/core/CWI_CORE_API.md#fan-processing-recipes",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "minecraft:campfire_cooking": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "minecraft:smelting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "status": "documented_current_source",
                 "call_sites": 1
             },
             "minecraft:smoking": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "minecraft:stonecutting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "status": "documented_current_source",
                 "call_sites": 7
             },
             "ratatouille:threshing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "tfmg:coking": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 3
             },
             "tfmg:distillation": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 12
             },
             "tfmg:vat_machine_recipe": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "status": "documented_current_source",
                 "call_sites": 53
             },
             "vintageimprovements:centrifugation": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 5
             },
             "vintageimprovements:coiling": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 2
             },
             "vintageimprovements:curving": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 10
             },
             "vintageimprovements:hammering": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 7
             },
             "vintageimprovements:polishing": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 12
             },
             "vintageimprovements:turning": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 23
             },
             "vintageimprovements:vibrating": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements",
                 "status": "documented_current_source",
                 "call_sites": 2
             }
         },
         "recipe_aliases": {
             "event.shaped": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "call_sites": 175
             },
             "event.smelting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "call_sites": 17
             },
             "event.blasting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "call_sites": 16
             },
             "event.shapeless": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "call_sites": 65
             },
             "event.stonecutting": {
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "call_sites": 1
             }
         },
         "literal_type_candidates": {
             "create:pressing": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create",
                 "source_occurrences": 1
             },
             "createaddition:rolling": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "source_occurrences": 1
             },
             "createdieselgenerators:compression_molding": {
                 "classification": "removal_filter_only",
-                "reference": "docs/KUBEJS_RECIPE_API.md#coverage-and-verification",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#coverage-and-verification",
                 "source_occurrences": 1
             },
             "createdieselgenerators:distillation": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "source_occurrences": 1
             },
             "createdieselgenerators:hammering": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "source_occurrences": 1
             },
             "createdieselgenerators:wire_cutting": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas",
                 "source_occurrences": 1
             },
             "minecraft:blasting": {
                 "classification": "existing_recipe_mutation_filter",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "source_occurrences": 1
             },
             "minecraft:campfire_cooking": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "source_occurrences": 1
             },
             "minecraft:linear": {
                 "classification": "loot_number_provider",
-                "reference": "docs/KUBEJS_RECIPE_API.md#coverage-and-verification",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#coverage-and-verification",
                 "source_occurrences": 1
             },
             "minecraft:smelting": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "source_occurrences": 1
             },
             "minecraft:smoking": {
                 "classification": "recipe_serializer",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking",
                 "source_occurrences": 1
             }
         },
@@ -9191,11 +9192,11 @@
             },
             "addStoragePair": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "slabPair": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "catalystsRecipe": {
                 "classification": "local_implementation_detail",
@@ -9209,7 +9210,7 @@
             },
             "addFermentingRecipes": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "processCrushing": {
                 "classification": "local_implementation_detail",
@@ -9293,27 +9294,27 @@
             },
             "random": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "desaturateHex": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "getGlobalEntry": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "getMaterial": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "getStone": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#pack-recipe-helpers"
+                "reference": "docs/kubejs/kubejs.md#pack-recipe-helpers"
             },
             "registerCatalysts": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "createLogBlock": {
                 "classification": "local_implementation_detail",
@@ -9322,11 +9323,11 @@
             },
             "growthHandler": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "changeHandler": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "apply": {
                 "classification": "local_implementation_detail",
@@ -9335,7 +9336,7 @@
             },
             "getItemsFromTags": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "addCreativeTab": {
                 "classification": "local_implementation_detail",
@@ -9344,59 +9345,59 @@
             },
             "registerMoltenMetal": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerHeavyFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerChemicalFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerNormalFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerThickFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerThinFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerSpecialFLuid": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerGas": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "registerFluids": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#fluid-family-helpers"
+                "reference": "docs/kubejs/kubejs.md#fluid-family-helpers"
             },
             "armorDefense": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "armorMaterial": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "setModel": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "blockFilling": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "buddingGrow": {
                 "classification": "documented_pack_helper",
-                "reference": "docs/kubejs.md#other-registration-helpers"
+                "reference": "docs/kubejs/kubejs.md#other-registration-helpers"
             },
             "getNextStageForDir": {
                 "classification": "local_implementation_detail",
@@ -9412,328 +9413,328 @@
         "embedded_schema_resources": {
             "cwi:blast_furnace_processing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:block_conversion": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:corroding": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:depot_conversion": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:equipment_upgrade": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:incubating": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:mixing_vessel_mixing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "cwi:sterilzing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/core_mods/CWI_CORE_API.md"
+                "reference": "docs/core_mods/core/CWI_CORE_API.md"
             },
             "create:item_application": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:pressing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:milling": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:emptying": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:splashing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:base/item_application": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:base/processing_with_time": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:base/processing": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:base/processing_unwrapped": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:cutting": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:basin": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:deploying": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:filling": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:sandpaper_polishing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:conversion": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:crushing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:compacting": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:sequenced_assembly": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:haunting": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:mixing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "create:mechanical_crafting": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#create"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#create"
             },
             "dankstorage:upgrade": {
                 "classification": "optional_target_absent_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#coverage-and-verification"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#coverage-and-verification"
             },
             "extendedcrafting:shaped_table": {
                 "classification": "optional_target_absent_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#coverage-and-verification"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#coverage-and-verification"
             },
             "extendedcrafting:shapeless_table": {
                 "classification": "optional_target_absent_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#coverage-and-verification"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#coverage-and-verification"
             },
             "kubejs:shaped": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "kubejs:shapeless": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:blasting": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:campfire_cooking": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:cooking": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_decorated_pot": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_shaped": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_shapeless": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_armordye": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_bannerduplicate": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_bookcloning": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_firework_rocket": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_firework_star": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_firework_star_fade": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_mapcloning": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_mapextending": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_repairitem": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_shielddecoration": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_shulkerboxcoloring": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_suspiciousstew": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:crafting_special_tippedarrow": {
                 "classification": "native_special_crafting_details_excluded",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:shaped": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:shapeless": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:smelting": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:smithing_transform": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:smithing_trim": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:smoking": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:special": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "minecraft:stonecutting": {
                 "classification": "documented_vanilla_schema_family",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vanilla-crafting-and-cooking"
             },
             "vintageimprovements:auto_smithing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:auto_upgrade": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:base/processing_without_time": {
                 "classification": "reusable_parent",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:centrifugation": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:coiling": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:curving": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:hammering": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:laser_cutting": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:leaves_vibrating": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:polishing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:pressurizing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:turning": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:vacuumizing": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             },
             "vintageimprovements:vibrating": {
                 "classification": "documented_concrete_schema",
-                "reference": "docs/KUBEJS_RECIPE_API.md#vintage-improvements"
+                "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#vintage-improvements"
             }
         },
         "registry_types": {
             "armor_material": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             },
             "block": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             },
             "creative_mode_tab": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             },
             "fluid": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             },
             "item": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             },
             "mob_effect": {
-                "reference": "docs/KUBEJS_EVENTS_AND_BUILDERS.md",
+                "reference": "docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md",
                 "status": "documented"
             }
         }
@@ -9745,7 +9746,7 @@
                 "createdieselgenerators:basin_fermenting",
                 "createdieselgenerators:bulk_fermenting"
             ],
-            "reference": "docs/KUBEJS_RECIPE_API.md#shared-fallback-processing-contract",
+            "reference": "docs/kubejs/KUBEJS_RECIPE_API.md#shared-fallback-processing-contract",
             "path": "kubejs/server_scripts/Recipes/MicrobesRecipe.js"
         }
     ],

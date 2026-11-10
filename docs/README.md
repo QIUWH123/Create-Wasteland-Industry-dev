@@ -1,108 +1,116 @@
 # CWI Documentation
 
-This is the documentation index for the Minecraft 1.21.1 instance. Useful
-research, author decisions and detailed reviews were transferred from CWI
-1.20.1 on 27 October 2026. Runtime scripts, recipes, assets and configuration
-were not changed by that transfer.
+Documentation for **Create Wasteland Industry on Minecraft 1.21.1 / NeoForge**.
+This index routes contributors to the maintained guide for each subject; it does
+not establish that a feature is installed or accepted in a running world.
+The original CWI 1.20.1 pack and legacy source projects remain reference material.
 
-Read the version label at the top of each document. **Historical implementation
-and validation are not evidence that a feature works in this instance.**
-Original evidence payloads and fingerprints are retained with added `_porting`
-metadata. Current API guidance is based on the installed target JARs; retained
-external-game research has not been refreshed to newer releases.
+## Start Here
 
-## Development References
+1. Read the owning source project's `AGENTS.md` and current handoff, then the
+   [shared contributor instructions](../AGENTS.md).
+2. For native Java mods, use [Modding Standards](core_mods/MODDING_STANDARDS.md).
+   For pack scripts, recipes and data, use
+   [Pack And KubeJS Standards](kubejs/DEVELOPMENT_STANDARDS.md).
+3. Open the relevant guide below. Feature contracts, dependencies, configuration,
+   assets, save/reload limits and verification belong with their owning system.
 
-| Document | Use |
+## Topic Folders
+
+| Folder | Contents |
 | --- | --- |
-| [Development Standards](DEVELOPMENT_STANDARDS.md) | Required formatting, behavior safeguards, author decisions, privacy and validation rules for all contributors. |
-| [KubeJS API Reference](kubejs.md) | Start here: current installed integrations, lifecycle, material lookups, raw recipe strings, descriptor boundaries, pack helpers, generated families, FTB integration and validation workflow. Replaces the historical `KUBEJS_ULTIMATE_GUIDE.md` and obsolete 2001.x signatures. |
-| [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) | All current event-call paths; registry builders, components, tags, generated data, interactions, loot, tooltips and recipe viewers. |
-| [Recipe API](KUBEJS_RECIPE_API.md) | Used and useful installed recipe schemas: constructor order, fields, defaults, codecs, units and limitations. |
-| [Item And Fluid API Proposal](ITEM_FLUID_API_PROPOSAL.md) | Historical callable-descriptor design and migration checks; the current KubeJS reference lists the installed subset and adopted recipe scripts. |
-| [Core mod documentation](core_mods/INDEX.md) | Local guides for CWI native mods, including Core and Weather; excluded from GitHub. |
-| [CWI Weather](core_mods/CWI_WEATHER.md) | Installed soft ash dust and surface fog, commands, dependencies, configuration, assets, compatibility and automated versus in-game evidence. |
-| [CWI Core API](core_mods/CWI_CORE_API.md) | Native machine/hammer/upgrade/fan schemas, events, bindings, models, shadows, tags and addon compatibility. |
-| [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Mihono tutorial lessons, current 2101 schema registration, components, constructors and schema ownership. |
-| [Tag Reference](TAG_REFERENCE.md) | Current item, equipment, block, fluid and other-registry tags: assignments, native effects, ingredient uses, dormant integrations and groups without identified consumers. |
-| [Historical 2101 Port Plan](superpowers/plans/KUBEJS_2101_PORT_PLAN.md) | Earlier migration intent and constraints; not a current execution checklist or completion report. |
-| [CWI Menu](core_mods/CWI_MENU.md) | Maintained local guide: title/loading behavior, resource ownership, design rationale, prioritized interaction/accessibility findings and separate automated/in-game verification status. Includes the legacy audit; full-pack acceptance remains pending. |
+| `kubejs/` | Pack standards, scripting APIs, recipe schemas and tag guide. |
+| `core_mods/` | Native-mod/addon guides, shared modding workflow and topic-owned evidence. |
+| `design/` | Maintained design guides, reference studies and their evidence. |
+| `story/` | Canon, factual decisions and writing guidance; source-book history stays in `history/`. |
+| `audit/` | Retained KubeJS and tag inventories with their original scope labels. |
+
+## Pack Scripting And Data
+
+Pack scripting owns production recipes, balance, registrations, tags and
+pack-owned resources. Native processing and reusable addon behavior have their
+own source projects; do not create a second implementation in pack scripts.
+
+| Guide | Purpose |
+| --- | --- |
+| [KubeJS Reference](kubejs/kubejs.md) | Main scripting entry point: lifecycle, installed integrations, material lookups, recipe values, generated families, helpers and development workflow. |
+| [Events And Builders](kubejs/KUBEJS_EVENTS_AND_BUILDERS.md) | Registration, components, events, interactions, loot, tooltips and recipe viewers. |
+| [Recipe API](kubejs/KUBEJS_RECIPE_API.md) | Installed recipe schemas, constructor order, fields, units, defaults and effective item/fluid component contracts. |
+| [Recipe Schema Guide](kubejs/KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Schema registration and ownership; distinguishes a serializer schema from a machine implementation. |
+| [Tag Reference](kubejs/TAG_REFERENCE.md) | Tag assignments and identified consumers, including dormant integrations, intentional empty groups and audit limits. |
+
+## Native Mods And Reusable Addons
+
+The [mod documentation index](core_mods/INDEX.md) records subsystem ownership and
+source-project boundaries. Use each guide's artifact and verification sections
+for the reviewed versions; a shared development version does not identify a JAR.
+
+| Guide | Purpose |
+| --- | --- |
+| [CWI Core](core_mods/core/CWI_CORE.md) | Native machines, hammers, upgrades, world rules, dependencies, assets and maintenance. |
+| [Weathered Decoration](core_mods/core/WEATHERED_DECORATION.md) | Core weathered girder/bracket port, native interactions and external textures. |
+| [CWI Core API](core_mods/core/CWI_CORE_API.md) | Script-facing builders, events, machine recipes, item properties and addon compatibility. |
+| [Gas Pollution](core_mods/core/GAS_POLLUTION.md) | Core gas simulation and startup profiles, exposure, protection, oxygen, saved data and container behavior. |
+| [Create Builder JS](core_mods/CREATE_BUILDER_JS.md) | Independent reusable Create builders, events, models, optional integrations and pack API migration limits. |
+| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Wasteland generation, saved generation profiles, water controls, external structure ownership and unresolved acceptance criteria. |
+| [CWI Optimization](core_mods/CWI_OPTIMIZATION.md) | Scoped machine and optimizer repairs, exact compatibility gates, skipped integrations and verification limits. |
+| [CWI Menu](core_mods/CWI_MENU.md) | Title/loading presentation, external resources, interaction/accessibility findings and acceptance limits. |
+| [CWI Weather](core_mods/CWI_WEATHER.md) | Client ash preview and fog, commands, dependencies, resource ownership and verification limits. |
+
+[Bits n Bobs Research](core_mods/integrations/BITS_N_BOBS.md) documents the
+installed upstream addon, its CWI/CBJS integration and static findings. This is
+third-party research, separate from owned-mod implementation and runtime acceptance.
 
 ## Design And Production Research
 
-These retain detailed research and 1.20.1 context. Proposals require a current
-source/dependency review before implementation. Inclusion does not approve
-rejected features, new schematics, or changes to accepted gameplay abstractions.
+Retain research for its reasoning, decisions and source provenance. Historical
+balance values and proposed improvements require a current review; inclusion in
+this index does not approve implementation or reverse an accepted exclusion.
 
-| Document | Use |
+| Document | Purpose And Scope |
 | --- | --- |
-| [Factory Design Analysis](FACTORY_DESIGN_ANALYSIS.md) | Current 1.21.1 factory/worldgen causality review: geological origins, chemical pools, ecology, preservation and declared abstractions; retained progression/logistics research. |
-| [Factorio Design Analysis](FACTORIO_DESIGN_ANALYSIS.md) | Recurring demand, expansion, control, throughput and practical applications. |
-| [Mindustry Design Analysis](MINDUSTRY_DESIGN_ANALYSIS.md) | Supply networks, pressure on production, useful upgrades and operating feedback. |
-| [No Flesh Within Chest 2 Analysis](NO_FLESH_WITHIN_CHEST_2_ANALYSIS.md) | Detailed archive research and comparisons with CWI. |
-| [Reference Modpack Design Analysis](REFERENCE_MODPACK_DESIGN_ANALYSIS.md) | Patterns across other packs and the limits of applying them here. |
-| [Recipe Realism Audit](RECIPE_REALISM_AUDIT.md) | Current 1.21.1 process contradictions and microbial quantity checks; historical chemistry/engineering findings and author-approved abstractions. |
-| [Steel Production Design](STEEL_PRODUCTION_DESIGN.md) | Historical blast-furnace design, bootstrap constraints and metallurgical abstraction; current machines use native CWI Core rather than MBD2. |
+| [Design Index](design/INDEX.md) | Reading order, research/evidence inventory and the concise consolidation/move record. |
+| [Factory Design Analysis](design/FACTORY_DESIGN_ANALYSIS.md) | Progression constraints, dated factory/worldgen findings and research applications. |
+| [Recipe Realism Audit](design/RECIPE_REALISM_AUDIT.md) | Dated process/quantity review, accepted abstractions, unresolved findings and gas follow-up. |
+| [Steel Production Design](design/STEEL_PRODUCTION_DESIGN.md) | Declared native steel routes, first-use constraints and the shared-vessel abstraction. |
+| [Reference Studies](design/INDEX.md#reference-studies) | Factorio, Mindustry, No Flesh Within Chest 2, five reference modpacks and retained CWI 1.20.1 factory/realism research. |
 
 ## Quests And Story
 
-The target does not yet contain `config/ftbquests`. These documents preserve the
-writing requirements, confirmed facts, detailed rationale and narrative context
-for that future port. They do not create quests or establish target gameplay.
+The active pack has no `config/ftbquests/` content at this review. Story decisions
+and writing requirements remain useful; historical quest prose, counts and
+parser checks do not establish a working 1.21.1 quest book or ending mechanics.
 
-| Document | Use |
+| Document | Purpose |
 | --- | --- |
-| [Quest Fact Confirmations](QUEST_FACT_CONFIRMATIONS.md) | Author-confirmed facts, unresolved questions and writing constraints. |
-| [Quest Writing Review](QUEST_WRITING_REVIEW.md) | Full quest-by-quest review, including 504 detailed rationale rows and intended effects. |
-| [Stargate Story](STARGATE_STORY.md) | Accepted story, ambiguity, staff records and foreshadowing. |
+| [Stargate Story](story/STARGATE_STORY.md) | Accepted story direction, chronology, ambiguity, foreshadowing and unresolved narrative decisions. |
+| [Quest Fact Confirmations](story/QUEST_FACT_CONFIRMATIONS.md) | Confirmed facts, author decisions and current source observations, kept separate from historical checks. |
+| [Quest Writing Guide](story/QUEST_WRITING_GUIDE.md) | Current writing requirements, chapter voices, protected warnings and editorial checks. |
 
-## Retained Evidence
+## Evidence And Historical Records
 
-Retained API evidence: [KubeJS API inventory](audit/KUBEJS_API_INVENTORY.json)
-contains the original source/binary audit and its documentation coverage map.
-Cleanup removes retired integrations from its retained projection without
-re-running the full audit. Its source counts, fingerprints and coverage do not
-constitute a complete current snapshot, live registry dump or proof that
-guarded branches execute.
+Read the scope and reviewed-input labels in each guide before relying on evidence.
+Source implementation, a built/exported artifact, an installed JAR and successful
+runtime acceptance are separate facts. A recorded result is not a new test run;
+source presence alone proves neither registration nor in-game behavior.
 
-Retained tag evidence: [Tag inventory](audit/TAG_INVENTORY.json) contains
-the prior resolved server-tag audit, exact memberships, consumer notes and
-input fingerprints. Later cleanup may omit retired entries from this retained
-projection; its totals and fingerprints do not certify the current tree. Its
-scope is explained in the [Tag Reference](TAG_REFERENCE.md).
+| Evidence | Interpretation |
+| --- | --- |
+| [KubeJS API Inventory](audit/KUBEJS_API_INVENTORY.json) | Retained source/binary API audit and coverage map. Later cleanup can omit retired entries; counts and fingerprints are not a complete current or live registry snapshot. |
+| [Tag Inventory](audit/TAG_INVENTORY.json) | Retained resolved tag membership and consumer evidence, subject to its original inputs and later scoped cleanup. See the Tag Reference for limits. |
+| [Design Evidence Inventory](design/INDEX.md#reference-studies) | Historical factory/native-recipe observations and external-game/pack research. Fingerprints describe the original inputs; external versions were not refreshed by documentation transfer. |
+| [Quest Review](story/history/QUEST_REVIEW_1_20_1.md) and [Quest And Story Validation](story/history/QUEST_STORY_VALIDATION.json) | The 504 entry rationales and historical source-book checks; not target quest implementation or gameplay acceptance. |
 
-The seven historical JSON files below retain original observations under their
-source-version scope. Hashes identify the original source snapshots; they do
-not certify the current target tree. The added `_porting` field explains
-applicability.
+The 1.20.1 documentation transfer on 27 October 2026 preserved research and
+accepted decisions without changing runtime scripts, recipes, assets or
+configuration. The former `KUBEJS_ULTIMATE_GUIDE.md` was integrated into the
+maintained KubeJS reference; native-recipe and quest evidence filenames were
+normalized to uppercase. Retained `_porting` metadata explains source-snapshot
+applicability. Keep useful older reasoning even when its implementation is
+superseded; follow a guide's archive/replacement record rather than treating a
+historical plan as authorization.
 
-- [Factory improvement evidence](audit/FACTORY_IMPROVEMENTS_EVIDENCE.json)
-- [Factorio research evidence](audit/FACTORIO_DESIGN_EVIDENCE.json)
-- [Mindustry research evidence](audit/MINDUSTRY_DESIGN_EVIDENCE.json)
-- [No Flesh Within Chest 2 evidence](audit/NO_FLESH_WITHIN_CHEST_2_EVIDENCE.json)
-- [Reference modpack evidence](audit/REFERENCE_MODPACK_DESIGN_EVIDENCE.json)
-- [Native recipe evidence](audit/NATIVE_RECIPE_EVIDENCE.json)
-- [Quest/story validation history](audit/QUEST_STORY_VALIDATION.json)
-
-## Migration Map And Boundaries
-
-All thirteen source subject documents are retained or integrated. The old
-README is replaced by this index. Source `KUBEJS_ULTIMATE_GUIDE.md` is merged
-into `kubejs.md`; the other subject documents retain their uppercase filenames.
-Source `audit/native_recipe_evidence.json` and
-`audit/quest_story_validation.json` are now uppercase to match the evidence
-folder. The pre-existing dated port plan is renamed to uppercase snake case.
-Root [AGENTS.md](../AGENTS.md) directs contributors to the current standards and
-API reference.
-
-The target uses Minecraft 1.21.1/NeoForge, KubeJS 2101, Rhino 2101 and Create 6.
-Native CWI Core machine, hammer and equipment-upgrade recipes are now supplied
-by KubeJS. Material/warning tooltips and recipe-viewer hiding are ported; budding
-growth uses the supported spout hook. Custom budding/compound-mineral JEI pages,
-Ponder scenes and quests remain unported. CWI Worldgen and pack-owned structure
-templates now exist; their presence does not prove full-pack runtime acceptance.
-MBD2 runtime scripts remain excluded. A retained script or placement command
-alone does not prove its feature works. Disabled source
-mods and legacy helper examples are not instructions to restore dependencies.
-Read the current KubeJS guide and verify installed serializers, registrations,
-removals and pre-steel dependencies before adapting historical recipes.
+General rules remain in the contributor instructions and standards linked above.
+These indexes own navigation; the topic guides own feature contracts, accepted
+exclusions, current implementation and verification. Documentation is local
+development material, separate from runtime content and distributable JARs.

@@ -1,6 +1,6 @@
-# Development Standards
+# Pack And KubeJS Standards
 
-This document is the repository standard for KubeJS scripts, recipe data, configuration helpers, and project documentation. Apply it to new work and to existing files when they are intentionally reformatted. Formatting work must preserve gameplay behavior.
+This document holds the detailed pack/KubeJS style rules, recipe safeguards and author decisions. Read the general [contributor instructions](../../AGENTS.md) first. Native Java mod development follows [Modding Standards](../core_mods/MODDING_STANDARDS.md); JavaScript-specific rules here do not apply to Java. Apply these rules to new pack work and intentionally reformatted existing files. Formatting must preserve gameplay behavior.
 
 ## Scope
 
@@ -8,22 +8,22 @@ This document is the repository standard for KubeJS scripts, recipe data, config
 - Do not rename KubeJS runtime files or directories as a style cleanup. Directory placement can affect KubeJS loading semantics.
 - Do not format generated files, caches, assets, `.DS_Store` files, or machine-generated evidence unless the file has been deliberately included for review.
 - Store project documentation, design proposals, audits, reviews, and working notes under `docs/`.
-- Use uppercase snake case for all Markdown filenames under `docs/`, except `docs/README.md` (the index) and the author-approved `docs/kubejs.md` (the current KubeJS reference).
+- Use uppercase snake case for all Markdown filenames under `docs/`, except `docs/README.md` (the index) and the author-approved `docs/kubejs/kubejs.md` (the current KubeJS reference).
 - Do not create new schematics unless the author explicitly changes that instruction.
 
 ## Development Environment
 
-This instance targets Minecraft 1.21.1 and NeoForge 21.1.264. The older CWI
+This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 1.20.1 instance is a read-only source reference, not the active API baseline.
 
 - Select Java 21 explicitly for this instance and standalone Rhino checks. Do not assume `java` or `javac` on `PATH` selects it. On macOS, inspect installed JDKs with `/usr/libexec/java_home -V` and select a verified Java 21 toolchain. A launcher-provided Java 21 runtime may run checks even if a full JDK is not installed.
 - Use matching `java`, `javac`, and `javap` tools when inspecting or compiling Java. Locate a mod's source project and use its Gradle wrapper/toolchain configuration; an installed JAR does not imply that its source project or build dependencies are available.
-- Read [the current KubeJS reference](kubejs.md) for the installed KubeJS 2101.7.2-build.377, Rhino 2101.2.7-build.85, KubeJS Create 2101.3.1-build.18, and Create 6.0.10 APIs. Inspect the actual installed JARs after any mod update.
+- Read [the current KubeJS reference](kubejs.md) and relevant mod guide for the reviewed versions and API boundaries. Inspect the actual installed JARs after any mod update; source checkouts, historical audit fingerprints and the running game can each describe a different build.
 - Node checks JavaScript syntax; also compile with the installed Rhino JAR. Neither check validates Minecraft registries, addon interop, recipe serializers, rendering, or machine behavior. Standalone Rhino may need launcher libraries such as Gson on its classpath.
 - Temporary harnesses and caches may disappear. Recreate needed checks from known source instead of citing an unavailable temporary file or an older run as current evidence.
 - Discover bundled Python/Node runtimes through the workspace-dependency tool when extra libraries are needed. Do not assume packages or editor command-line tools from a previous computer still exist.
 - ProbeJS 8.0.3 exposes `/probejs` to open its dump interface. Generate fresh target-instance definitions after mod changes and inspect their actual output/configuration; do not reuse the 1.20.1 definitions or assume its `/probejs dump` command still applies. The current instance has no `kubejs/jsconfig.json`; create editor configuration only as authorized work after locating fresh generated definitions.
-- Native CWI Core now owns machine processing, charged hammers and equipment upgrades. Production KubeJS recipes configure those systems; do not restore MBD2 runtime scripts or the old hammer release/conversion implementation alongside them. Client scripts, quests, worldgen and structures have not been ported wholesale. Keep the intentionally unimplemented arc furnace and storage-only solar behavior unchanged.
+- Native CWI Core owns machine processing, charged hammers, equipment upgrades and supported world rules. Production KubeJS recipes configure those systems; do not restore MBD2 runtime scripts, old hammer release/conversion or startup spout handlers alongside them. Client scripting has partial coverage; the quest book and pack Ponder scripts remain unported. CWI Worldgen and pack structure data already exist separately; their presence does not certify every old generation rule. Keep the intentionally unimplemented arc furnace and storage-only solar behavior unchanged.
 - Review fresh `logs/kubejs/startup.log`, `server.log`, and `client.log` after a target launch. A restart is required after registration changes. Do not launch Minecraft or alter unfinished gameplay merely to make a documentation update appear validated.
 
 ## File Formatting
@@ -73,7 +73,7 @@ This instance targets Minecraft 1.21.1 and NeoForge 21.1.264. The older CWI
 - Declare blast-furnace and mixing-vessel recipes directly with their schema builders. Do not store these individual recipes in a separate list and traverse it to register them. Keep actual shared-data families, such as microbe incubator variants, generated from their existing definitions.
 - Prefer raw item/count strings and explicit fluid-amount strings, such as `'250x minecraft:water'` and `'250x #cwi:water'`, wherever the receiving schema preserves the same meaning. Amounts in these fluid strings are mB; fluid tags are input choices rather than outputs. Use `Item(...)` or `Fluid(...)` only for required metadata such as chance, assembly weight or per-tick timing, or when a mixed field requires explicit item/fluid identity. Keep `.of()` when a real stack is required; unsupported callable descriptors do not imply that a schema rejects native raw strings. Do not add `.toStack()` solely to use a callable factory. `Fluid.of(...)` remains a concrete-stack API and cannot create a fluid-tag ingredient.
 - In mixed item/fluid fields, use `Ingredient.of('#item:tag')` for ambiguous item tags so the receiver cannot interpret them as fluids. Verify existing tag behavior before changing its representation.
-- Keep `Fluid.sizedIngredientOf(...)` for fluid tags in Core-backed addon mixed inputs using `cwi:create_fluid_ingredient`, such as Diesel Generators fermenting and TFMG vat recipes; those fields intercept raw tags as item ingredients. The current Core machine `.ingredients(...)` / `.results(...)` mixed fields also need explicit fluid identity through `Fluid(...)` or a native typed fluid; the separate item/fluid setters were removed. Blast-furnace results are fluid-only and accept raw amount strings. Do not generalize raw-string parsing across different components.
+- Inspect the effective schema after Core's registration rather than only upstream schema JSON. Its native processing adapters, including Create mixing and TFMG vat, replace mixed IO with components that give raw strings item priority; use `Fluid(...)` or a native typed fluid there. Core machine `.ingredients(...)` / `.results(...)` need the same fluid identity, including furnace results and strings returned by `molten(...)`; the separate item/fluid setters were removed. Both blast-furnace and mixing-vessel results accept items and fluids. Keep `Fluid.sizedIngredientOf(...)` for fluid tags in unpatched addon fields using `cwi:create_fluid_ingredient`, such as Diesel Generators fermenting. Do not generalize raw-string parsing across different components or historical versions.
 - Retain useful generators and calculations, such as material processing families, fermentation variants with optional-mod/capacity guards, and paired crafting recipes. Use `event.custom(...)` when the installed schema cannot represent the required data.
 - Resolve material forms through `ingot`, `nugget`, `sheet`, `rod`, `wire`, `spring`, `powder`, `block` and `molten` rather than copying IDs from `global.materialTypes`. These functions are available directly in startup, server and client scripts; item forms accept an optional count, and `molten(material, amount)` requires an amount in mB. They return raw recipe strings. Use the existing nullable `getMaterial(material, form)` when checking optional forms or when a field requires an unsized fluid ID. Existing generators may continue reading the material map directly. See [Material Lookups](kubejs.md#material-lookups).
 - Keep canonical material mappings, registration IDs, texture paths, translation keys, recipe IDs, retired-mod removal targets and intentionally distinct alternatives explicit. Do not replace an unrelated mineral or compound with a material helper based on its name alone. Material mappings are startup data: restart after changing them, and review generated registrations and save compatibility separately.
@@ -96,7 +96,7 @@ This instance targets Minecraft 1.21.1 and NeoForge 21.1.264. The older CWI
 ## Naming And Documentation
 
 - Keep resource IDs in lowercase `namespace:path` format.
-- Use descriptive uppercase snake case for all Markdown files under `docs/`, for example `RECIPE_REALISM_AUDIT.md` and `STEEL_PRODUCTION_DESIGN.md`. Keep `docs/README.md` as the index and `docs/kubejs.md` as the author-approved current reference exceptions.
+- Use descriptive uppercase snake case for all Markdown files under `docs/`, for example `RECIPE_REALISM_AUDIT.md` and `STEEL_PRODUCTION_DESIGN.md`. Keep `docs/README.md` as the index and `docs/kubejs/kubejs.md` as the author-approved current reference exceptions.
 - Update `docs/README.md` and all internal links when a document is added, removed, or renamed.
 - Prefer updating an existing document over creating duplicate dated reports.
 - Keep temporary formatter reports outside the repository unless they are intentionally retained under `docs/audit/`.
@@ -125,6 +125,7 @@ This instance targets Minecraft 1.21.1 and NeoForge 21.1.264. The older CWI
 
 - Define shared immutable pack data in startup `global`; server scripts may read it but must not assign new `global` values. Keep reload-local server variables in server scope and durable world state in the appropriate persistent data.
 - Preserve the existing `global.stoneTypes` and material/ore generators. Add required IDs and textures to those systems; do not introduce a parallel registry or import entire source-mod families for blocks the pack does not use. Raw stone textures belong in `assets/kubejs/textures/block/stones/`.
+- Keep Bits 'n' Bobs and Azimuth retired. Core owns the selected weathered girder, bracket and supporting shaft block under `cwi:`; retain the original pack artwork. Do not re-register those native blocks, restore `bits_n_bobs:` IDs or add bridge recipes/tags. Template migration and saved-world migration are separate from registration; consult [Weathered Decoration](../core_mods/core/WEATHERED_DECORATION.md) before changing their data.
 - Keep `tfmg:air`, `tfmg:liquid_asphalt`, and `tfmg:liquid_concrete` as their selected canonical fluids. Preserve the existing crude/heavy oil IDs. Use the KubeJS replacements elsewhere according to current registrations. Do not register duplicate air, asphalt or concrete, or restore removed molten plastic/furnace gas/hot-air production.
 - Keep liquid silicon and molten slag in the molten-fluid handling paths. Do not make unrelated fluid-phase changes based only on their names or a reference equation.
 - For chemistry, preserve each registered substance's physical state. Register another ID before using a different state. Apply the stated 2 mB/mol gas and 1 mB/mol liquid conventions, define solid units and mixture composition where needed, balance reference equations, and separately check recipe quantities. Gameplay mixture/solution abstractions must be labeled rather than given an invented unique molecular equation.
@@ -155,7 +156,3 @@ For documentation-only work, validate links, filenames, JSON evidence, privacy, 
 - [ ] Recipe ordering changes are limited to behavior-independent removal lists.
 - [ ] Schema builders and native item/fluid values preserve the serializer contract and behavior.
 - [ ] `git diff --check` and runtime or Rhino validation were completed where available.
-
-## Native Mod Documentation
-
-Modding agents must maintain the important behavior, changes, dependencies, KubeJS APIs, assets, compatibility limits and validation status of their mods. CWI Core documentation belongs in `docs/core_mods/`; keep the pack index linked to that directory. Documentation changes do not authorize gameplay edits.

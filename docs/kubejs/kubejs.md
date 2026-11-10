@@ -2,8 +2,8 @@
 
 This is the scripting reference for **CWI on Minecraft 1.21.1 / NeoForge**.
 It covers the APIs used by this pack, the installed recipe integrations, and
-useful related APIs for continuing development. Exact signatures come from the
-installed JARs and the current scripts, inspected on **30 October 2026**.
+useful related APIs for continuing development. The original source/binary
+audit was **30 October 2026**; later scoped updates are identified below.
 
 Start here, then follow the topic links. Method tables specify the script side,
 argument order, data format, and important limitations. The examples illustrate
@@ -19,11 +19,11 @@ API usage; they do not authorize new recipes or changes to progression.
 | Handle player, block, entity, server or native events; edit loot; add tooltips | [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Write vanilla, Create or addon recipes; inspect fields, defaults and constructors | [Recipe API](KUBEJS_RECIPE_API.md) |
 | Add a schema for an unsupported serializer | [Recipe Schema Guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) |
-| Use CWI machines, hammers, upgrades, registration blocking or item shadows | [CWI Core API](core_mods/CWI_CORE_API.md) |
+| Use CWI machines, hammers, upgrades, registration blocking or item shadows | [CWI Core API](../core_mods/core/CWI_CORE_API.md) |
 | Configure gas movement, exposure and existing mod gases | [Gas Profiles](#gas-profiles) |
 | Inspect a tag's membership, effect or consumer | [Tag Reference](TAG_REFERENCE.md) |
 | Apply formatting, chemistry rules, exclusions and author decisions | [Development Standards](DEVELOPMENT_STANDARDS.md) |
-| Check which source/JAR inputs and calls this reference covers | [API Inventory](audit/KUBEJS_API_INVENTORY.json) |
+| Check which source/JAR inputs and calls this reference covers | [API Inventory](../audit/KUBEJS_API_INVENTORY.json) |
 
 ## Version And Evidence Contract
 
@@ -64,7 +64,7 @@ aa68c21b5b16b17596f8de2017a49101779a5e75cf594cf61b5ea61d6c4de825
 
 The manual item-application sections were refreshed on 2 November against
 `cwi-0.1.0-dev+1.21.1.build.20261102144815.jar`; its fingerprint and the scoped
-runtime contract are in [Core API](core_mods/CWI_CORE_API.md#extended-manual-item-application).
+runtime contract are in [Core API](../core_mods/core/CWI_CORE_API.md#extended-manual-item-application).
 This refresh does not turn the older full inventory into a new runtime audit.
 
 The initial gas-profile API review used Core build `20261106140641` (SHA-256
@@ -84,11 +84,18 @@ proof that its callback executes. Schema resources include reusable parents
 and optional integrations; their count is not a count of active recipe types.
 Java plugins can also register schemas without JSON resources.
 
+The **9 November documentation review** checked the installed KubeJS
+`2101.7.2-build.381` and Core `20261108050558` machine schemas against the
+current script tree. It corrects native ownership and mixed item/fluid guidance;
+it does not re-run the original inventory or establish full-pack runtime success.
+Newer gas source changes have their own installation boundary in
+[Gas Profiles](#gas-profiles).
+
 ## Script Side, Lifecycle And Reload
 
 | Location | Put this here | Apply changes |
 | --- | --- | --- |
-| `kubejs/startup_scripts/` | Registry definitions, tool tiers, item/block modifications, custom builders, Create spout handlers | Restart after registry or startup behavior changes |
+| `kubejs/startup_scripts/` | Registry definitions, tool tiers, item/block modifications, custom builders and gas profiles | Restart after registry or startup behavior changes |
 | `kubejs/server_scripts/` | Recipes, tags, generated datapack data, loot modifiers, server/world/player interactions | `/reload` for datapack work; `/kubejs reload server-scripts` reloads scripts but is not a substitute for rebuilding all data |
 | `kubejs/client_scripts/` | Tooltips, viewer entry hiding, client event handlers | `/kubejs reload client-scripts`; `F3+T` refreshes resource assets |
 | `kubejs/assets/<namespace>/` | Textures, models, blockstates, translations, existing Ponder assets | Resource reload; restart when generated registry assets also changed |
@@ -148,18 +155,19 @@ its optional dependency is installed or a production script uses its API.
 | --- | --- |
 | KubeJS / NeoForge / Minecraft | Events, builders, wrappers, components, tags, generated data and vanilla recipes; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [recipes](KUBEJS_RECIPE_API.md) |
 | Rhino | Java interop, collections, overloads and callback behavior; [interop](#rhino-and-java-interop) |
-| CWI Core | Native recipe schemas and additional constructors/components, three event hooks, machine/hammer/upgrade behavior, shadow settings, registration prevention; [Core](core_mods/CWI_CORE_API.md) |
+| CWI Core | Native recipe schemas, machine/hammer/upgrade/world behavior, gas configuration, shadows and registration prevention; [Core](../core_mods/core/CWI_CORE_API.md) |
 | Create + KubeJS Create | Native processing factories, typed chance outputs, sequenced assembly and spout handlers; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
+| Create Builder JS (`cbjs`) | Generic Create block builders; the pack registers custom cogwheels, casings and gearboxes in [CreateBlocks.js](../../kubejs/startup_scripts/Blocks/CreateBlocks.js). Follow the [CBJS guide](../core_mods/CREATE_BUILDER_JS.md) for builder roles and optional drive support. CBJS is an independent addon. |
 | Create Metallurgy | Melting, bulk melting, alloying, table/basin casting and specialized output wrappers; [recipes](KUBEJS_RECIPE_API.md) |
 | Vintage Improvements | Centrifugation, polishing, hammering, curving, coiling, turning, vibrating and additional installed schemas; [recipes](KUBEJS_RECIPE_API.md) |
 | Create Diesel Generators | Hammering/wire cutting, distillation, fermenting, compression molding and plugin events; [recipes](KUBEJS_RECIPE_API.md), [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
 | Create Addition | Rolling, charging and liquid burning; [recipes](KUBEJS_RECIPE_API.md) |
-| TFMG | Distillation, coking and vat machines, including Core schema/compatibility support; [recipes](KUBEJS_RECIPE_API.md), [Core](core_mods/CWI_CORE_API.md) |
+| TFMG | Distillation, coking and vat machines, including Core schema/compatibility support; [recipes](KUBEJS_RECIPE_API.md), [Core](../core_mods/core/CWI_CORE_API.md) |
 | Ratatouille | Demolding and threshing; [recipes](KUBEJS_RECIPE_API.md) |
-| Extended Create item application | Core-backed manual recipes, item costs, empty hands and conditional actions in `Recipes/ItemApplication.js`; [recipes](KUBEJS_RECIPE_API.md#extended-item-application), [Core](core_mods/CWI_CORE_API.md#extended-manual-item-application) |
+| Extended Create item application | Core-backed manual recipes, item costs, empty hands and conditional actions in `Recipes/ItemApplication.js`; [recipes](KUBEJS_RECIPE_API.md#extended-item-application), [Core](../core_mods/core/CWI_CORE_API.md#extended-manual-item-application) |
 | LootJS | Loot modifiers, independent groups/pools, count/damage/weight/conditions; [events](KUBEJS_EVENTS_AND_BUILDERS.md) |
-| JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](core_mods/CWI_CORE_API.md) |
-| ShadowDrop | Item shadow behavior through Core's integration; [Core](core_mods/CWI_CORE_API.md) |
+| JEI / KubeJS recipe viewer | Entry hiding and tooltips; native Core categories; [events](KUBEJS_EVENTS_AND_BUILDERS.md), [Core](../core_mods/core/CWI_CORE_API.md) |
+| ShadowDrop | Item shadow behavior through Core's integration; [Core](../core_mods/core/CWI_CORE_API.md) |
 | Rubberworks / NeoEcoAE | Installed processing schemas available for future recipes; availability is distinguished from current pack calls; [recipes](KUBEJS_RECIPE_API.md) |
 | FTB Quests / Teams | Installed events and quest-progress wrappers; currently no quest scripts; [FTB integration](#ftb-quests-and-teams) |
 | ProbeJS | Generate fresh editor definitions and inspect types; [development workflow](#development-workflow) |
@@ -167,6 +175,14 @@ its optional dependency is installed or a production script uses its API.
 | LDLib2 | Installed UI integration; no current script consumes its specialized UI API. Its widget/editor internals are outside this reference's practical scope. |
 | AE2, Farmer's Delight, storage mods, Create decoration/power addons and other item providers | Use ordinary recipe IDs, components, tags and data overrides unless a specific documented plugin applies. Importing an AE2 class alone does not establish an active AE2 scripting feature. |
 | AllTheLeaks / Architectury integration classes | Compatibility infrastructure; not an additional pack authoring API merely because a class matches the inventory scan. |
+
+Bits 'n' Bobs and Azimuth are absent from the installed pack checked on
+10 November. Core supplies `cwi:weathered_metal_girder`,
+`cwi:weathered_metal_bracket` and the supporting
+`cwi:weathered_metal_girder_encased_shaft`; textures stay in pack assets.
+Do not register these blocks again in KubeJS or restore their retired BnB IDs.
+See [Weathered Decoration](../core_mods/core/WEATHERED_DECORATION.md) for the
+native contract. Registering replacement blocks does not migrate old saved IDs.
 
 FluidJS, KubeJS Additions, MBD2 and the old `JEIAddedEvents` bridge are absent.
 Do not copy their 1.20.1 APIs into new scripts. Old `ForgeEvents` examples are
@@ -222,13 +238,16 @@ Item('minecraft:flint').withChance(0.25)
 Item('minecraft:glass').withWeight(0.76)
 ```
 
-The first release supports Core mixing-vessel, blast-furnace and incubator
-schemas, plus Create mixing, filling, deploying, pressing and sequenced
-assembly. Do not use descriptors in other schemas or `event.custom(...)`.
-Tags are inputs only. Create assembly final results use `.withWeight(...)`;
-ordinary supported Create item results use `.withChance(...)`, while their
-fluid results remain deterministic. Core chances and `.perTick(...)` follow
-the native machine entry rules. Unsupported options fail rather than being ignored.
+The installed Core extends the first release's adapter coverage to additional
+Create and addon processing families. Use the checked
+[Callable Adapter Coverage](KUBEJS_RECIPE_API.md#callable-adapter-coverage)
+table rather than assuming either universal support or the original short list.
+Descriptors belong in supported entry fields, not arbitrary JSON objects or
+`event.custom(...)`. Tags are inputs only. Assembly final results use
+`.withWeight(...)`; ordinary chance outputs use `.withChance(...)`.
+Timing, catalysts, tools and fluid-result chances depend on the native receiver;
+Create action recipes, for example, require deterministic fluid results.
+Unsupported combinations fail rather than being ignored.
 
 Do not replace ordinary strings with descriptors just because a schema supports
 them. The callable adapter list does not restrict native raw-string support:
@@ -238,27 +257,39 @@ and stack-only contracts; do not add `.toStack()` merely to route those calls
 through a callable factory. The API inventory retains native-value examples
 for their respective contracts.
 
-Raw fluid strings and fluid-tag inputs work in Create mixing. The Core machine
-schema update uses `(results, ingredients)` or `.results(...)` /
+Inspect the **effective schema after Core's registration**, not only the
+upstream JSON. Core replaces mixed IO components for supported native processing
+families, including Create mixing and TFMG vat recipes. Their ordinary strings
+take item priority: use `Fluid(...)` or a native typed fluid for fluid entries,
+including around `molten(...)` strings. Older raw-fluid examples and successful
+historical comparisons do not establish equivalence under this newer component.
+
+Core machines use `(results, ingredients)` or `.results(...)` /
 `.ingredients(...)`; the former separate item/fluid setters are removed.
-Its mixed fields still try raw strings as items first, so use `Fluid(...)`
-there, including around `molten(...)` material strings. Blast-furnace results
-are fluid-only and accept raw fluid strings directly. See the
-[current machine schemas](core_mods/CWI_CORE_API.md#native-machine-recipes).
-Always include the fluid amount: a bare fluid ID defaults to 1000 mB.
-Core-backed addon mixed inputs using `cwi:create_fluid_ingredient`, including
-Diesel Generators fermenting and TFMG vat recipes, require
-`Fluid.sizedIngredientOf('#cwi:water', amount)` for fluid tags: raw amount/tag
-strings are intercepted as item ingredients there. Concrete fluid amount
-strings remain usable. Verify the exact component instead of assuming all
-mixed schemas parse tags alike.
+Both blast-furnace and mixing-vessel results accept items and fluids, so their
+fluid results need that same explicit identity. See the
+[current machine schemas](../core_mods/core/CWI_CORE_API.md#native-machine-recipes)
+and [native processing coverage](KUBEJS_RECIPE_API.md#callable-adapter-coverage).
+Always include the amount; a native bare fluid ID can default to 1000 mB.
+
+Unpatched addon fields using `cwi:create_fluid_ingredient`, such as Diesel
+Generators fermenting, have a different contract. Keep
+`Fluid.sizedIngredientOf('#cwi:water', amount)` for their fluid-tag inputs;
+raw amount/tag strings are intercepted as item ingredients there. Verify each
+component rather than applying the TFMG/native adapter rules to every addon.
+
+The current [furnace script](../../kubejs/server_scripts/Machines/BlastFurnace.js)
+still contains raw fluid-result strings from the older contract. This is a
+known source/API mismatch to review separately; this documentation pass did
+not migrate recipes or test their loading under the installed patch.
 
 Compare native recipe payloads during migration. A bare tag in a mixed Create
 field may already represent a fluid tag, and an older output wrapper may clamp
-its numeric value. Six bare geology tags retain their old syntax: they resolve
-to empty 1000 mB fluid-tag inputs, which descriptors correctly reject. Switching
-them to item inputs would be a separate gameplay fix. The ash assembly result
-uses its original effective weight of 1. Preserve these semantics during migration.
+its numeric value. An earlier migration retained six bare geology tags under
+the old component's empty 1000 mB fluid-tag interpretation. That historical
+comparison does not establish their meaning under today's patched schema or
+authorize a gameplay correction. The ash assembly result retains its original
+effective weight of 1. Check the actual payload when migrating either case.
 
 Schemas without unique ID keys can fall back to a hash that includes source
 location. Adding comment lines before Rubberworks calls changes their generated
@@ -293,12 +324,11 @@ only for intentional special spelling, acronyms or other non-default names.
 | `Block.getBlock(id)` | Return a native block; registry fallback behavior is not an existence test. |
 | `Ingredient.of(value).itemIds` | Enumerate matching item IDs after the relevant tags exist; a Java collection is not a JS array. |
 
-`Block.exists` and `Fluid.getFluid` are guarded compatibility probes in
-`Interactions/ItemFalling.js`, not methods supplied by this installed KubeJS
-build. New code uses an actual registry membership check for blocks and
-`Fluid.getType` for a native fluid. The commented historical `Utils.server`
-call in `RecipeRegister/Radiating.js` is not a current server-access contract.
-Use the callback's server or level instead.
+Do not use historical `Block.exists`, `Fluid.getFluid` or `Utils.server`
+examples as current contracts. Use an actual registry membership check for
+blocks, `Fluid.getType` for a native fluid, and the callback's server or level
+for world access. The old item-falling and radiation startup handlers have
+been removed; their former paths are not templates for new scripts.
 
 ## Pack Recipe Helpers
 
@@ -317,7 +347,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.mixing(
         Item('minecraft:flint').withChance(0.25),
-        ['2x minecraft:gravel', '250x #cwi:water']
+        ['2x minecraft:gravel', Fluid('250x #cwi:water')]
     ).processingTime(100)
 })
 ```
@@ -328,13 +358,15 @@ accepts them. In the supported schemas listed under
 [Callable Recipe Values](#callable-recipe-values), use `Item(...)` and `Fluid(...)`
 only for needed metadata such as `.withChance(...)`, assembly `.withWeight(...)`
 or explicit kind identity. Keep `Item.of(...)` for components or native stack
-requirements. Other schemas retain their native contracts, including
-`CreateItem.of(...)` for Create chance outputs. Use `Fluid.of(...)` or
-`Fluid.sizedIngredientOf(...)` only when their native stack/ingredient type is
-required; ordinary fluid IDs and tag inputs can use raw amount strings.
-A fluid tag is an input choice, not a concrete output. In mixed Create schemas,
-use `Ingredient.of('#item:tag')` to identify an item tag explicitly; a bare
-`#tag` can be interpreted as a fluid ingredient.
+requirements. Outside callable coverage, keep the native output wrapper the
+component actually requires, such as `CreateItem.of(...)` for an unchanged
+Create processing-output component. Use `Fluid.of(...)` or
+`Fluid.sizedIngredientOf(...)` when their native stack/ingredient type is
+required. Raw fluid amount strings remain appropriate only where the effective
+component accepts them as fluids; patched mixed fields require explicit fluid
+identity. A fluid tag is an input choice, not a concrete output. Use
+`Ingredient.of('#item:tag')` when an unpatched mixed component would otherwise
+interpret that item tag as a fluid ingredient.
 
 Do not compact repeated inputs unless the receiving component expands counted
 consumption identically. Preserve output order, assembly steps, explicit
@@ -347,7 +379,7 @@ fields or data contracts that cannot be represented by the installed builder.
 
 `addFermentingRecipes(event, ingredients, results, processingTime,
 heatRequirement, types)` remains a pack function in
-[MicrobesRecipe.js](../kubejs/server_scripts/Recipes/MicrobesRecipe.js). It creates
+[MicrobesRecipe.js](../../kubejs/server_scripts/Recipes/MicrobesRecipe.js). It creates
 a recipe for each requested `basin` / `bulk` variant through the installed
 Diesel Generators schemas, using ordinary recipe strings, typed fluid-tag
 ingredients and native chance outputs. It returns no recipe. Its capacity
@@ -424,16 +456,20 @@ Item.of(ingot('steel'))
 getMaterial('silicon', 'fluid')
 ```
 
+Chance and periodic IO are recipe-entry metadata: use these examples only in
+fields that support that option. Incubators and native action recipes reject
+periodic IO; casting does not acquire it from a material lookup.
+
 Keep nullable `getMaterial` checks and guarded material-family generators when
 forms are optional. Existing loops using `material.items` and `material.fluid`
 already follow the same map and need no extra wrapper. `getMaterial` is an
 existing server utility; startup and client code can read the map directly for
 optional forms or unsized fluid IDs.
 
-Implementation: [startup lookup](../kubejs/startup_scripts/Preload/MaterialLookup.js)
+Implementation: [startup lookup](../../kubejs/startup_scripts/Preload/MaterialLookup.js)
 owns validation and resolution on startup `global`; the startup functions and
-thin [server](../kubejs/server_scripts/Utils/Materials.js) and
-[client](../kubejs/client_scripts/Materials.js) entrypoints expose the names in
+thin [server](../../kubejs/server_scripts/Utils/Materials.js) and
+[client](../../kubejs/client_scripts/Materials.js) entrypoints expose the names in
 each script manager. Keep their priority ahead of consumers and avoid local
 variables named after a helper when calling it in that scope. Keep literal
 mappings in the priority-1000 material table; the shorthand entrypoints load at
@@ -460,7 +496,7 @@ recipes and IDs. Preserve the spelling of exported keys, including
 
 | Definition | Important shape / consumers |
 | --- | --- |
-| `global.stoneTypes` | `{ id, hardness, sound, color, items: { block, cobblestone, gravel, powder } }`; [stone registry](../kubejs/startup_scripts/Blocks/Stones.js), material powders, stone recipes, hardness-derived tags |
+| `global.stoneTypes` | `{ id, hardness, sound, color, items: { block, cobblestone, gravel, powder } }`; [stone registry](../../kubejs/startup_scripts/Blocks/Stones.js), material powders, stone recipes, hardness-derived tags |
 | `global.materialTypes` | `{ id, type, formula, mp, stiffness, fluid?, items: { ingot?, nugget?, sheet?, rod?, wire?, spring?, powder?, block? } }`; material/item generators, metallurgy, upgrades, formula tooltips |
 | `global.compoundOreTypes` | `{ id, realId, mod, colored, hardness, resistance, sound, requiredTool, process, color?, texture?, itemTexture? }`; ore registration, processing and tags |
 | `global.productionMaps` | Per ore: `main`, `sulfur`, `leachable`, `hostRocks: [[stone, chance]]`, `by: [[material, chance]]`; processing decisions and output rolls |
@@ -468,15 +504,14 @@ recipes and IDs. Preserve the spelling of exported keys, including
 | `global.outPutMaterial` | Ordered `[materialId, flag]` pairs used by generated refining routes and outputs; inspect each consumer before changing the flag |
 | `global.oreTypes` | Existing ore variant/drop/crushed/powder definitions consumed by compatibility processing |
 | `global.microbes` | Species name/colors and `variants` with trait, time, count and ordered deploying/filling `steps`; incubator recipes and item families |
-| `global.apples` | Material apple definitions and their normal/charged/enchanted food effects; see [foods.js](../kubejs/startup_scripts/Items/foods.js) |
-| `global.hammers` | Native hammer material stats, tiers and cooldowns; [Core API](core_mods/CWI_CORE_API.md) |
-| `global.buddingGrowRecipes` | Fluid amount, growth chance and multiplier definitions for the registered Create spout handler |
+| `global.apples` | Material apple definitions and their normal/charged/enchanted food effects; see [foods.js](../../kubejs/startup_scripts/Items/foods.js) |
+| `global.hammers` | Native hammer material stats, tiers and cooldowns; [Core API](../core_mods/core/CWI_CORE_API.md) |
 | `global.pipePileDefinitions`, `global.frameMaterials`, `global.variantSettings`, `global.colors` | Generated building shapes, frame material lists and variants; definitions alone do not imply independent mechanics |
-| `global.moltenMetals`, `specialFluids`, `thickFluids`, `thinFluids`, `normalFluids`, `chemicalFluids`, `gases` | Ordered fluid-family definitions consumed by [fluid.js](../kubejs/startup_scripts/Fluids/fluid.js) |
+| `global.moltenMetals`, `specialFluids`, `thickFluids`, `thinFluids`, `normalFluids`, `chemicalFluids`, `gases` | Ordered fluid-family definitions consumed by [fluid.js](../../kubejs/startup_scripts/Fluids/fluid.js) |
 | `global.stoneTextures`, `global.shouldModify`, `global.allTiers` | Texture overrides and existing-block/tool-tag rules; preserve alongside the stone generator |
 
-The root map is [Preload/Global.js](../kubejs/startup_scripts/Preload/Global.js).
-Microbes, hammers, fluids and budding define their data in their respective
+The root map is [Preload/Global.js](../../kubejs/startup_scripts/Preload/Global.js).
+Microbes, hammers and fluids define their data in their respective
 startup files. `mp`, stiffness, formula and narrative mineral properties affect
 only the consumers that read them; they do not automatically implement real
 thermodynamics, strength, worldgen or chemical reactions.
@@ -487,7 +522,7 @@ For a new stone family, extend `global.stoneTypes`, add the required texture
 assets, and let the existing loops create KubeJS-owned forms. Existing
 `minecraft:` raw/cobbled/gravel IDs are modified rather than registered twice.
 Powders are registered separately by
-[MaterialsRegistry.js](../kubejs/startup_scripts/Items/MaterialsRegistry.js).
+[MaterialsRegistry.js](../../kubejs/startup_scripts/Items/MaterialsRegistry.js).
 The raw stone texture directory is `assets/kubejs/textures/block/stones/`.
 
 | Replaced source texture family | Current raw stone |
@@ -533,13 +568,13 @@ KubeJS air/asphalt/concrete duplicates, molten plastic, furnace gas or hot air.
 
 ### Gas Profiles
 
-[GasProfiles.js](../kubejs/startup_scripts/Fluids/GasProfiles.js) loads at
+[GasProfiles.js](../../kubejs/startup_scripts/Fluids/GasProfiles.js) loads at
 priority 1000. Its startup-local definitions configure the existing 34 entries
 of `global.gases` through `registerGas`; it does not register a second fluid
 family. `CwiEvents.gases` configures the existing `tfmg:air` and
 `ratatouille:bio_gas` fluids. Restart to change these definitions.
 
-Core owns cloud transport, saving, pipe emissions, effects and protection. No
+Core owns cloud transport, saving, pipe emissions, rule evaluation and protection. Startup scripts own all gas profiles and chemical rules. No
 JavaScript tick handler is needed. Buckets and tank/recipe identities remain;
 configured gases cannot be placed as world liquids. The existing
 `cwi:gasses` fluid tag still feeds Core's `cwi:gases` machine filter. Biogas
@@ -548,7 +583,7 @@ not add machine tags.
 
 | Profile group | Pack behavior |
 | --- | --- |
-| Chlorine, ammonia, hydrogen sulfide, carbon dioxide | Retain native Core hazards and saved H2S dose; configure movement/visuals without adding duplicate rules. |
+| Chlorine, ammonia, hydrogen sulfide, carbon dioxide | Scripted damage/eye/dose rules for the first three; CO2 retains its existing symptoms/damage alongside shared oxygen. Script aliases and dose migration fields preserve old saves. |
 | Inert gases, simple hydrocarbons and unspecified refinery/biogas mixtures | Weakness from 0.75, slowness from 1, damage above 1.5; ordinary filtration cannot prevent this oxygen-displacement abstraction. |
 | Nitrogen dioxide, sulfur dioxide | Eye irritation from 0.1; respiratory damage above 0.05/0.1 respectively; native gas/eye protection applies. |
 | Benzene, toluene, xylene, butadiene | Acute weakness, nausea and eye irritation; severe exposure damages. These do not simulate chronic disease. |
@@ -568,21 +603,11 @@ particle shader discards fragments below alpha 0.1, so base opacity needs
 headroom for random variation, fading and sprite transparency. Air remains
 intentionally invisible. Fluid tints remain product identification colors.
 
-Core does not model oxygen consumption or combined oxygen displacement across
-different gas profiles. It has one protection policy per gas/route: filterable
-toxic profiles therefore omit a separate unfilterable suffocation rule.
-Ignition, explosions, environmental reactions and corrosion remain outside
-this API. See [Gas Pollution](core_mods/GAS_POLLUTION.md) for exact methods and
-route/dose semantics.
+Updated Core shares oxygen availability across all gases. `.oxygenFraction(1)` marks oxygen, `.oxygenFraction(0.2095)` marks air, and the default is zero. Toxin filtration cannot provide oxygen. The helper omits redundant scripted suffocation rules on that build; anesthetic/toxin rules remain independent. Ignition, oxygen consumption, explosions, reactions and corrosion remain unimplemented.
 
-The initial pack check executed both fluid scripts with Rhino and Core build
-`20261106140641` builders behind a temporary registry/event facade: all 36
-profiles, native hazard preservation, buoyancy signs, protection, decay and dose
-settings passed for that snapshot. Later edits to movement estimates and CO
-nausea are outside that recorded run. Current scripts were syntax-checked with
-Rhino before commit. These checks do not launch Minecraft or exercise pipe
-transfers, entity exposure or visuals; those still require in-game acceptance
-after restart.
+The scripted-gas migration removes Java chemical presets and dedicated particle providers. `CwiEvents.gases` also exposes `event.alias(oldId, configuredFluidId)` to preserve cloud identity without registering fluids. H2S dose rules use optional `legacyKey`/`legacyOwnerKey` fields to import saved amount/ownership once. All protection stays on routes. See [Gas Pollution](../core_mods/core/GAS_POLLUTION.md) for exact API and validation status.
+
+The helper detects older installed Core APIs and keeps their existing behavior until the updated JAR is installed. Both the new Core and a restart are required to activate the migration. Script validation does not replace graphical pack acceptance or FPS/TPS measurement.
 
 ### Other Registration Helpers
 
@@ -599,23 +624,28 @@ helpers inside `Blocks/SpecialShape.js` are local to that registration callback.
 tag availability depends on lifecycle, so do not generalize that lookup to an
 early startup decision about future server tags.
 
-The following helpers are local to existing callback registrations. Extend
-their existing definition lists rather than calling them from an unrelated
-script scope:
+`registerCatalysts(material, hardness, resistance)` is local to
+[Blocks/FanCatalyst.js](../../kubejs/startup_scripts/Blocks/FanCatalyst.js).
+It creates the frame and six processing catalyst families with models/tags;
+extend its material calls rather than invoking it from another script scope.
 
-| Local helper | Existing contract |
-| --- | --- |
-| `blockFilling(id, blockID, fluidInput, outputList)` | In `RecipeRegister/BlockFilling.js`; `{ id, amount }` fluid requirement, uniform choice from output block IDs on real application; simulation returns the required amount without changing the world. |
-| `buddingGrow(id, fluidInput, blockInput, outputs)` | In `RecipeRegister/BuddingCatalyze.js`; catalyst entries `{ id, amount, chance, multiplier }`, ordered growth stages; consumes the matched amount for a real accepted operation even if its chance rolls fail. |
-| `registerCatalysts(material, hardness, resistance)` | In `Blocks/FanCatalyst.js`; generates the existing frame and six processing catalyst families with their models and tags. |
+### Native World Behavior
 
-`growthHandler(chance, map)` and `changeHandler(chance, finalBlock)` are
-top-level random-tick callback factories in `Blocks/RandomTickBlocks.js`.
-The first evaluates adjacent faces independently and maps the current block ID
-to its next stage; the second rolls once for the ticking block. Their chance is
-per callback opportunity, not a guaranteed wall-clock delay. Native Core owns
-infected budding registrations while installed. Retained command-based
-fallback callbacks do not establish correct dimension context for new code.
+[Interactions/WorldRules.js](../../kubejs/server_scripts/Interactions/WorldRules.js)
+defines reloadable Core recipes for item impacts, hazards, toxin exposure,
+lockpicking, block spouting, budding catalysis and drying. Core executes those
+rules. Extend the recipe data rather than restoring the old startup spout,
+item-tick or random-tick handlers.
+
+`cwi:block_spouting` selects an output block; `cwi:budding_catalysis` uses
+ordered growth stages, a chance and an attempt count. Simulated spout operations
+do not consume fluid, roll RNG or change the world. The native categories show
+these operations; a budding stage list is not a set of simultaneous outputs.
+Infected budding's native random ticks are separate from catalyst recipes.
+[RandomTickBlocks.js](../../kubejs/startup_scripts/Blocks/RandomTickBlocks.js) now
+registers drying blocks through `'cwi:drying'`; it supplies neither
+`growthHandler` nor `changeHandler`. See [World Rule Recipes](../core_mods/core/CWI_CORE_API.md#world-rule-recipes)
+for constructors and settings.
 
 ## FTB Quests And Teams
 
@@ -718,15 +748,15 @@ reason to bypass supported events or duplicate Core behavior.
 
 World writes, particles and sounds must use the correct level/dimension. A
 server command without an explicit execution dimension can act in the wrong
-world. The budding spout handler uses direct writes in the block's own level;
-use that current implementation as the example rather than old command-based
-fallback growth code.
+world. Core's native spouting/catalysis runs in the target level. Use the
+native recipe API for those operations rather than recreating command-based
+growth callbacks.
 
 Important current native classes include `ResourceLocation`, `BlockPos`,
-`Direction`, `BuiltInRegistries`, `DataComponents`, particles/sounds and
-NeoForge's `BlockEvent.PortalSpawnEvent`. The event/builders chapter shows their
-relevant wrappers and access patterns. Do not copy `net.minecraftforge` imports
-into this NeoForge target.
+`Direction`, `BuiltInRegistries`, `DataComponents` and particles/sounds.
+The event/builders chapter also documents NeoForge event bridges as extension
+points; this does not imply a current scripted portal-cancellation handler.
+Do not copy `net.minecraftforge` imports into this NeoForge target.
 
 ## Development Workflow
 
@@ -740,8 +770,10 @@ into this NeoForge target.
 4. Make a narrow change preserving original values, priorities and event order.
 5. Run `git diff --check`, JavaScript parsing and schema/JSON checks. Compile
    with the installed Rhino as well as Node where a harness is available.
-6. Apply the correct reload/restart and inspect fresh KubeJS logs. Exercise the
-   actual callback, recipe or machine before reporting runtime success.
+6. When a launch or runtime check is authorized, apply the correct reload/restart
+   and inspect fresh KubeJS logs. Exercise the actual callback, recipe or machine
+   before reporting runtime success. Documentation-only work needs static checks;
+   it does not require launching the game.
 
 Use a verified **Java 21** runtime for Minecraft and runtime harnesses. A newer
 JDK's `javap` can inspect class signatures, but that does not prove the pack runs
@@ -798,7 +830,7 @@ stack validation so missing registrations do not change callback behavior.
 | `redeclaration of var` | Repeated-loop/callback local bindings; reproduce the callback with Rhino |
 | Ingredient count rejected | Schema entry limits versus physical machine slots; counted inputs versus repeated entries |
 | Every item gets a tooltip | A tag ingredient resolved before tags loaded; use a dynamic tooltip with the right lifecycle |
-| Legacy tag reappears | Mod/datapack tag loading and [LegacyTags.js](../kubejs/server_scripts/Tags/LegacyTags.js) deferred cleanup |
+| Legacy tag reappears | Mod/datapack tag loading and [LegacyTags.js](../../kubejs/server_scripts/Tags/LegacyTags.js) deferred cleanup |
 | No drops / changed loot odds | LootJS group/pool isolation, conditions, weights, set-count versus count clamping |
 | Recipe in scripts but absent in JEI | Registry IDs, guard/removal order, native serializer, category support and recipe manager |
 | GUI/inventory item shadow renders differently | Core shadow hooks/configuration; these apply in GUI display context |
@@ -808,10 +840,13 @@ stack validation so missing registrations do not change callback behavior.
 
 CWI Core owns supported machines, charged hammers and upgrades. Do not restore
 parallel MBD2 or old release/conversion runtimes. Schemas are data contracts;
-adding one does not implement a new machine. Arc-furnace operation, custom
-compound-mineral/budding viewer categories and the full old Ponder/quest/worldgen
-port are not supplied by this reference. A command requesting a structure is
-not proof that the structure data exists.
+adding one does not implement a new machine. Arc-furnace operation and the old
+compound-mineral viewer remain outside the current implementation. Native Core
+already supplies block-spouting/budding categories. Pack Ponder scripts and the
+quest book remain unported; CWI Worldgen and pack-owned structure data now exist
+as separate systems. Check the [current design review](../design/FACTORY_DESIGN_ANALYSIS.md#1211-causality-review--8-november-2026)
+for their inspected scope. A structure template's presence does not prove its
+placement rules or successful generation in a world.
 
 Retain the author's decisions: no new schematics, no revived firebox or removed
 blast-furnace diagnostics, no dried-microbe revival, no reverse rubber-to-resin
@@ -820,7 +855,7 @@ accepted chemistry/gameplay simplifications. These are development constraints,
 not APIs to work around. The [standards](DEVELOPMENT_STANDARDS.md) hold the
 complete rules.
 
-The historical [2101 Port Plan](superpowers/plans/KUBEJS_2101_PORT_PLAN.md),
-[Recipe Realism Audit](RECIPE_REALISM_AUDIT.md) and schema tutorial retain prior
-context. Their historical signatures, test counts or proposed features do not
-supersede this installed API baseline.
+The [Recipe Realism Audit](../design/RECIPE_REALISM_AUDIT.md) and
+[schema tutorial notes](KUBEJS_RECIPE_SCHEMA_GUIDE.md) retain prior context.
+Their historical signatures, test counts or proposed features do not supersede
+the installed API baseline.

@@ -10,7 +10,7 @@ current native APIs.
 
 ## Evidence And Scope
 
-The current API descriptions were checked against these installed files:
+The original API audit used the following files:
 
 - `mods/kubejs-neoforge-2101.7.2-build.377.jar`
 - `mods/kubejs-create-neoforge-2101.3.1-build.18.jar`
@@ -22,6 +22,13 @@ The current API descriptions were checked against these installed files:
   Generators, TFMG, Ratatouille, Rubberworks and NeoEcoAE
   integrations catalogued in [Recipe API](KUBEJS_RECIPE_API.md)
 - Current `kubejs/server_scripts/Recipes/BasicRecipe.js` and its consumers
+
+The 9 November 2026 documentation refresh found KubeJS
+`2101.7.2-build.381` installed and rechecked Core's schema resources and
+callable/native adapter bytecode in `build.20261108050558`. Preserve the earlier
+`.377` audit and isolated comparison as historical evidence; this refresh did
+not repeat their runtime verification. See
+[current callable coverage](KUBEJS_RECIPE_API.md#callable-adapter-coverage).
 
 Evidence consists of installed schema/recipe resources and Java signatures or
 bytecode for `RecipeSchemaStorage`, `RecipeSchemaRegistry`, `RecipeSchema`,
@@ -185,7 +192,17 @@ It also augments Create item application with manual interaction data.
 Core also patches selected existing schemas: empty outputs for certain Vintage
 recipes, optional smithing templates and empty entity-melting inputs. See
 [the exact catalogue](KUBEJS_RECIPE_API.md#core-addon-compatibility-schemas) and
-[CWI Core API](core_mods/CWI_CORE_API.md) before adding a competing schema.
+[CWI Core API](../core_mods/core/CWI_CORE_API.md) before adding a competing schema.
+
+The installed `CwiNativeProcessingSchemas` layer goes further for its
+[supported native types](KUBEJS_RECIPE_API.md#callable-adapter-coverage): it
+replaces `ingredients` / `results` components with Core machine item/fluid
+unions while preserving constructors and non-IO fields. It also adds priority
+and output-pool functions. Upstream Create/Metallurgy resources described above
+therefore remain useful evidence of their base schema, not the final registered
+IO contract. These patched mixed fields prioritize raw strings as items; use
+`Fluid(...)` or native typed fluid values to identify fluids, including tags.
+The earlier production-equivalence test did not validate this later patch.
 
 Changing an existing schema can affect every inherited recipe, matching and
 replacement, not just the new factory caller. `event.custom(...)` can still
@@ -274,8 +291,12 @@ Current CWI calls `event.recipes.createmetallurgy.casting_in_table(...)` and
 `casting_in_basin(...)` directly. Their casting-output component accepts a
 supported stack/string argument and writes the `result.item` envelope. The
 old `tableCasting`, `basinCasting` and `createRecipeOutput` functions are
-retired. Create chance outputs use `CreateItem.of(Item.of(id), chance)`;
-casting's specialized output is a separate contract.
+retired. In supported fields, chance outputs use `Item(id).withChance(chance)`
+and assembly final results use `Item(id).withWeight(weight)`. Outside callable
+coverage, retain the receiver's native representation, such as
+`CreateItem.of(Item.of(id), chance)` for an unsupported Create-style output.
+Casting's specialized output is a separate contract; callable support in
+melting or alloying does not imply casting-output support.
 
 ## Historical Tutorial And Helper Lessons
 
@@ -371,8 +392,13 @@ No native script-registration binding example is claimed as game-tested here.
 The public API, illustrative registration patterns and installed schema
 resources establish construction options; a future schema change still needs
 serializer and gameplay checks.
-Production recipes use native item strings, `Item.of`, `CreateItem.of`,
-`Fluid.of` and `Fluid.sizedIngredientOf` with the installed schemas. The old
+Production recipes prefer plain item/count strings and explicit fluid-amount
+strings where their receiver accepts them. Use callable `Item(...)` / `Fluid(...)`
+for supported metadata or mixed item/fluid identity, native `.of(...)` for real
+stacks, and `Fluid.sizedIngredientOf(...)` where the component requires a typed
+fluid-tag input. `Fluid.of(...)` does not turn tags into fluid ingredients.
+Inspect [the receiving component and current coverage](KUBEJS_RECIPE_API.md#values-counts-and-json)
+instead of applying one representation universally. The old
 `AddItem`, `AddFluid`, casting, melting and alloying wrappers are retired.
 `addFermentingRecipes`, storage/slab family generators and material/ore
 calculations retain logic beyond merely renaming a schema constructor.

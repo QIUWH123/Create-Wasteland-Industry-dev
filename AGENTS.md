@@ -1,8 +1,71 @@
-# Workspace Instructions
+# CWI Contributor Instructions
 
-- Read [development standards](docs/DEVELOPMENT_STANDARDS.md) and the [current KubeJS reference](docs/kubejs.md) before editing code, recipe data, configuration helpers, or documentation.
-- This workspace targets Minecraft 1.21.1. Treat imported 1.20.1 implementation reports and evidence as historical; verify current APIs and behavior before using them.
-- Keep the original CWI 1.20.1 instance unchanged unless the author explicitly requests edits there.
-- Store project documentation in `docs/`, use uppercase snake case Markdown filenames except `docs/README.md` and the approved `docs/kubejs.md`, and maintain [the documentation index](docs/README.md).
-- Keep runtime scripts, assets, and configuration in their existing functional directories. Prefer updating existing documents over adding duplicate reports; keep temporary analysis outside the project.
-- Preserve the author's decisions and requested exclusions. Documentation migration does not authorize gameplay changes or new schematics.
+These are the shared instructions for current CWI development. They apply to
+the modpack and its participating source projects; project-specific instructions
+remain in each project's own `AGENTS.md`.
+
+## Start Here
+
+- Read the relevant project's `AGENTS.md` and current handoff first, then follow
+  the linked subsystem documentation only as needed.
+- For native mod work, read [Modding Standards](docs/core_mods/MODDING_STANDARDS.md).
+  For pack scripts, recipes or data, read [Pack And KubeJS Standards](docs/kubejs/DEVELOPMENT_STANDARDS.md)
+  and the relevant parts of [the current API reference](docs/kubejs/kubejs.md).
+- Use [the documentation index](docs/README.md) and [mod guides](docs/core_mods/INDEX.md)
+  to find current ownership, dependencies, APIs and known limitations. Inspect
+  actual source and installed dependencies before relying on old examples.
+- The active pack is CWI 1.21.1. The original CWI 1.20.1 instance and separate
+  legacy source projects are read-only references unless the user requests edits.
+
+## Scope And Collaboration
+
+- Preserve existing uncommitted work, unrelated files and other agents' edits.
+  Review the current state before changing shared files; use backups and hash
+  comparisons when a project has no Git repository.
+- Ask about unclear behavior or conflicting requirements until the intended
+  result is understood. Proceed with already authorized work without repeatedly
+  requesting confirmation. Preserve accepted decisions and exclusions.
+- Keep work within the owning project. Coordinate interface changes; avoid
+  parallel implementations of the same feature. Contact other chats only when
+  the user authorizes that communication.
+- Keep CBJS an independent, reusable addon. CWI-specific progression, recipes,
+  registrations and artwork belong in Core or the pack rather than CBJS.
+- Do not create new schematics, restore retired features, alter dependencies,
+  launch a production game or modify saves as incidental cleanup or validation.
+  Honor each project's existing launch restrictions.
+
+## Files And Delivery
+
+- Keep source and tests in their IDEA/Gradle projects. Keep runtime scripts,
+  assets and configuration in their functional pack directories; do not rename
+  those paths merely for style.
+- Maintain native mod guides under `docs/core_mods/`, with topic subfolders where
+  useful, and update both indexes. Group other docs by purpose under `docs/`.
+  Keep documentation, private tools and evidence local, ignored and outside
+  distributable JARs. Use uppercase snake case Markdown names under `docs/`,
+  except `README.md`, `AGENTS.md` and the approved `kubejs/kubejs.md` reference.
+- After authorized mod implementation, run appropriate checks, build the actual
+  distribution JAR and directly replace that mod's old JAR in this pack's
+  `mods/`. No further installation confirmation is needed. Keep verified
+  rollback copies outside `mods/` and disposable build folders, preserve
+  unrelated mods, and verify the installed hash and one intended mod ID.
+- Installation requires the normal filesystem permissions. If blocked, retain
+  a concrete checked update and explain the blocker; do not bypass it or claim
+  delivery. Documentation-only work needs no mod build, install or game launch.
+- Report what changed, what was verified, what is installed, and what still
+  requires restart or runtime checking. Be concise. Compilation, installation
+  and graphical/gameplay acceptance are separate facts.
+
+## Documentation Maintenance
+
+- Update the existing authoritative guide rather than adding duplicate reports.
+  Keep general rules here, modding process in the modding standard, and feature
+  details or current version information in individual guides.
+- Consolidate duplicates and delete useless or redundant Markdown after checking
+  unique content, readers and build inputs. Retain sanitized history only for
+  useful decisions, research, provenance or limitations. Record concise portable
+  moves/deletions/replacements and repair links; keep recovery snapshots outside
+  maintained docs and publication paths. Historical plans do not authorize work.
+- Omit personal identifiers, home/temporary paths, account/contact details and
+  secrets from docs, evidence and retained history. Use relative paths or neutral
+  `PACK_ROOT`/`PROJECT_ROOT` placeholders; preserve required upstream attribution.

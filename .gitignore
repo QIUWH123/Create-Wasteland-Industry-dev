@@ -51,3 +51,6 @@
 
 # Local native-mod documentation
 /docs/core_mods/
+
+# Keep the local KubeJS API reference out of publication.
+/docs/kubejs/KUBEJS_EVENTS_AND_BUILDERS.md
