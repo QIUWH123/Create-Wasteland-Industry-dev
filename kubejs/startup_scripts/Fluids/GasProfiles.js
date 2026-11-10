@@ -5,7 +5,7 @@
 // Half Life Models Gameplay Dispersal, Including In Enclosed Spaces, Not Chemical Decomposition
 // Core Requires A Positive Finite Half Life; Sealed Room Conservation Needs Native Changes
 // Concentration Thresholds Are Core Gameplay Units, Not Atmospheric Safety Limits
-// Core Does Not Sum Oxygen Displacement Across Gases Or Model Oxygen Supply, Ignition Or Heat
+// Core Shares Oxygen Availability Across Gases; Ignition And Heat Remain Unimplemented
 // Existing Fluid Tints Identify Products; Most Real Gases Are Colorless
 // Visible Gas Opacity Leaves Room Above The Shader Cutoff For Particle Fading
 
@@ -23,16 +23,16 @@ const cwiGasProfiles = {
     ethylene: { buoyancy: cwiGasBuoyancy(28.054), hazard: 'asphyxiant' },
     propylene: { buoyancy: cwiGasBuoyancy(42.081), hazard: 'asphyxiant' },
     neon: { buoyancy: cwiGasBuoyancy(20.180), spreadRate: 0.3, hazard: 'asphyxiant' },
-    carbon_dioxide: { buoyancy: cwiGasBuoyancy(44.009), halfLife: 1200, hazard: 'native' },
-    oxygen: { buoyancy: cwiGasBuoyancy(31.998), hazard: 'none' },
+    carbon_dioxide: { buoyancy: cwiGasBuoyancy(44.009), halfLife: 1200, hazard: 'carbon_dioxide' },
+    oxygen: { buoyancy: cwiGasBuoyancy(31.998), oxygenFraction: 1, hazard: 'none' },
     nitrogen: { buoyancy: cwiGasBuoyancy(28.014), hazard: 'asphyxiant' },
     nitrogen_dioxide: { buoyancy: cwiGasBuoyancy(46.005), opacity: 0.25, particleDensity: 0.4, irritation: 0.05, hazard: 'irritant' },
-    ammonia: { buoyancy: cwiGasBuoyancy(17.031), halfLife: 400, hazard: 'native' },
-    chlorine: { buoyancy: cwiGasBuoyancy(70.900), opacity: 0.28, particleDensity: 0.4, hazard: 'native' },
+    ammonia: { buoyancy: cwiGasBuoyancy(17.031), halfLife: 400, hazard: 'ammonia' },
+    chlorine: { buoyancy: cwiGasBuoyancy(70.900), opacity: 0.28, particleDensity: 0.4, hazard: 'chlorine' },
     natural_gas: { buoyancy: 0.15, hazard: 'asphyxiant' },
     argon: { buoyancy: cwiGasBuoyancy(39.948), hazard: 'asphyxiant' },
     helium: { buoyancy: cwiGasBuoyancy(4.003), spreadRate: 0.4, hazard: 'asphyxiant' },
-    hydrogen_sulfide: { buoyancy: cwiGasBuoyancy(34.076), halfLife: 700, hazard: 'native' },
+    hydrogen_sulfide: { buoyancy: cwiGasBuoyancy(34.076), halfLife: 700, hazard: 'hydrogen_sulfide' },
     sulfur_dioxide: { buoyancy: cwiGasBuoyancy(64.058), irritation: 0.1, hazard: 'irritant' },
 
 // Steam Bias Describes Water Vapor; Particles Represent Condensation Without Heat Or Condensate Recovery
@@ -63,12 +63,15 @@ const cwiGasProfiles = {
     syngas: { buoyancy: 0.6, hazard: 'syngas' },
 
 // Existing Mod Fluids Retain Their Registrations
-    air: { buoyancy: 0, halfLife: 200, spreadRate: 0.4, opacity: 0, particleDensity: 0, hazard: 'none' },
+    air: { buoyancy: 0, oxygenFraction: 0.2095, halfLife: 200, spreadRate: 0.4, opacity: 0, particleDensity: 0, hazard: 'none' },
 
 // Bio Gas Shares Digestion And Wood Carbonization Sources; One Profile Cannot Distinguish Their Composition
 // The Asphyxiant Fallback Omits Possible Wood Gas CO Toxicity; Separate Streams Require Recipe And Fluid Changes
     bio_gas: { buoyancy: 0, hazard: 'asphyxiant' }
 }
+
+// Older Installed Core Keeps Its Presets Until The Updated Jar Is Installed
+let cwiScriptedGases = false
 
 function configureCwiGas(gas, name) {
     const profile = cwiGasProfiles[name]
@@ -84,21 +87,88 @@ function configureCwiGas(gas, name) {
         .particleDensity(profile.particleDensity === undefined ? 0.15 : profile.particleDensity)
         .targets('players')
 
-// Native Chlorine, Ammonia, Hydrogen Sulfide And Carbon Dioxide Already Have Core Hazards
-    if (profile.hazard === 'native' || profile.hazard === 'none') return
+// Retain Old Core Compatibility Until Its Shared Oxygen Build Is Installed
+    const sharedOxygen = typeof gas.oxygenFraction === 'function'
 
-// Ordinary Filters Do Not Supply Oxygen Or Remove Nitrous Oxide
-    if (profile.hazard === 'asphyxiant' || profile.hazard === 'anesthetic') {
+    if (sharedOxygen) {
+        gas.oxygenFraction(profile.oxygenFraction === undefined ? 0 : profile.oxygenFraction)
+    }
+
+    if (!cwiScriptedGases && ['chlorine', 'ammonia', 'hydrogen_sulfide', 'carbon_dioxide'].includes(name)) return
+    if (profile.hazard === 'none') return
+
+// Preserve The Existing CO2 Rules Alongside Core's Shared Oxygen Availability
+    if (profile.hazard === 'carbon_dioxide') {
         gas.route('inhalation', route => route.noProtection())
             .effect('minecraft:weakness', {
-                route: 'inhalation', threshold: 0.75, duration: '2s'
+                route: 'inhalation', threshold: 0.75, level: 1, duration: '2s'
             })
             .effect('minecraft:slowness', {
-                route: 'inhalation', threshold: 1, duration: '2s'
+                route: 'inhalation', threshold: 0.75, duration: '2s'
             })
             .damage({
                 route: 'inhalation', threshold: 1.5, damagePerSecond: 2, scaling: 'excess'
             })
+
+        for (let stage = 2; stage <= 4; stage++) {
+            gas.effect('minecraft:weakness', {
+                route: 'inhalation', threshold: (stage - 1) * 2, level: stage, duration: '2s'
+            })
+        }
+
+        return
+    }
+
+// Fixed Plus Excess Terms Preserve The Previous Concentration Scaled Damage At Its Threshold
+    if (profile.hazard === 'chlorine' || profile.hazard === 'ammonia') {
+        let airwayThreshold = profile.hazard === 'chlorine' ? 0.05 : 0.1
+        let airwayRate = profile.hazard === 'chlorine' ? 2 : 1.25
+
+        gas.effect('minecraft:blindness', {
+            route: 'eyes', threshold: 0.1, duration: '2s'
+        }).damage({
+            route: 'inhalation', threshold: airwayThreshold, damagePerSecond: airwayRate * airwayThreshold
+        }).damage({
+            route: 'inhalation', threshold: airwayThreshold, damagePerSecond: airwayRate, scaling: 'excess'
+        })
+
+        return
+    }
+
+// Saved Dose And Effect Ownership Import Once Through Generic Core Migration Fields
+    if (profile.hazard === 'hydrogen_sulfide') {
+        gas.effect('minecraft:blindness', {
+            route: 'eyes', threshold: 0.4, duration: '2s'
+        }).effect('cwi:neurotoxin', {
+            id: 'neurotoxin_dose', route: 'inhalation', threshold: 0.02, duration: '2s',
+            dose: {
+                gainPerSecond: 2, recoveryPerSecond: 1, levelThresholds: [10, 30, 60, 100],
+                legacyKey: 'cwi:airborne_neurotoxin', legacyOwnerKey: 'cwi:airborne_neurotoxin_level'
+            }
+        }).damage({
+            route: 'inhalation', threshold: 0.75, damagePerSecond: 4, scaling: 'excess'
+        })
+
+        return
+    }
+
+// Ordinary Filters Do Not Supply Oxygen Or Remove Nitrous Oxide
+    if (profile.hazard === 'asphyxiant' || profile.hazard === 'anesthetic') {
+        gas.route('inhalation', route => route.noProtection())
+
+// Updated Core Owns Suffocation; Keep Legacy Rules Only For The Previously Installed Build
+        if (!sharedOxygen) {
+            gas
+                .effect('minecraft:weakness', {
+                    route: 'inhalation', threshold: 0.75, duration: '2s'
+                })
+                .effect('minecraft:slowness', {
+                    route: 'inhalation', threshold: 1, duration: '2s'
+                })
+                .damage({
+                    route: 'inhalation', threshold: 1.5, damagePerSecond: 2, scaling: 'excess'
+                })
+        }
 
         if (profile.hazard === 'anesthetic') {
             gas.effect('minecraft:nausea', {
@@ -109,7 +179,7 @@ function configureCwiGas(gas, name) {
         return
     }
 
-// Each Route Has One Protection Policy; Filterable Toxins Do Not Also Model Oxygen Displacement
+// Toxin Protection Is Independent From Core's Unfiltered Shared Oxygen Check
     if (profile.hazard === 'irritant') {
         gas.effect('minecraft:blindness', {
             route: 'eyes', threshold: 0.1, duration: '2s'
@@ -137,7 +207,7 @@ function configureCwiGas(gas, name) {
 
 // Carbon Monoxide Exposure Accumulates; Ordinary Gas Filters Do Not Remove It
 // Separate Symptom Rules Use Matching Dose Rates And Caps; Existing Weakness ID Preserves Saves
-// Recovery Is A Gameplay Rate; Dose Damage And Oxygen Treatment Require Native Changes
+// Recovery Is A Gameplay Rate; Carbon Monoxide Dose Damage And Oxygen Treatment Remain Unimplemented
     if (profile.hazard === 'syngas') {
         gas.route('inhalation', route => route.noProtection())
             .effect('minecraft:weakness', {
@@ -162,13 +232,30 @@ function configureCwiGas(gas, name) {
 }
 
 CwiEvents.gases(event => {
-    event.modify('tfmg:air', gas => {
-        configureCwiGas(gas, 'air')
-        gas.color(0xFFFFFF)
-    })
+    cwiScriptedGases = typeof event.alias === 'function'
 
-    event.modify('ratatouille:bio_gas', gas => {
-        configureCwiGas(gas, 'bio_gas')
-        gas.color(0xFFFFFF)
-    })
+// Explicit Saved Cloud Aliases Preserve Both Previous Save Formats
+    if (cwiScriptedGases) {
+        for (const name of ['chlorine', 'ammonia', 'hydrogen_sulfide', 'carbon_dioxide']) {
+            event.alias(`cwi:${name}`, `kubejs:${name}`)
+        }
+
+        if (Platform.isLoaded('tfmg')) {
+            event.alias('tfmg:carbon_dioxide', 'kubejs:carbon_dioxide')
+        }
+    }
+
+    if (Platform.isLoaded('tfmg')) {
+        event.modify('tfmg:air', gas => {
+            configureCwiGas(gas, 'air')
+            gas.color(0xFFFFFF)
+        })
+    }
+
+    if (Platform.isLoaded('ratatouille')) {
+        event.modify('ratatouille:bio_gas', gas => {
+            configureCwiGas(gas, 'bio_gas')
+            gas.color(0xFFFFFF)
+        })
+    }
 })
