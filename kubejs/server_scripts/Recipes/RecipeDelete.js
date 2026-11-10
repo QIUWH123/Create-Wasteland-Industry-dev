@@ -44,13 +44,6 @@ ServerEvents.recipes(event => {
 
     const idsToRemove = [
 
-    // Bits N Bobs
-
-        'bits_n_bobs:item_application/chain_pulley_from_rope_pulley_using_deployer',
-        'bits_n_bobs:item_application/chain_pulley_from_rope_pulley',
-        'bits_n_bobs:splashing/weathered_girder',
-        'bits_n_bobs:splashing/weathered_girder_strut',
-
     // Create
 
         'create:compacting/andesite_from_flint',

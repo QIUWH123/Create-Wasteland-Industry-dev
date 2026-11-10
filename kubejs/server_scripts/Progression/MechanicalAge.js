@@ -502,20 +502,6 @@ ServerEvents.recipes(event => {
     )
 
     event.shaped(
-        'bits_n_bobs:chain_pulley',
-        [
-            'A',
-            'B',
-            'C'
-        ],
-        {
-            A: 'kubejs:andesite_machine',
-            B: 'minecraft:chain',
-            C: sheet('iron')
-        }
-    )
-
-    event.shaped(
         'create:rope_pulley',
         [
             'A',
