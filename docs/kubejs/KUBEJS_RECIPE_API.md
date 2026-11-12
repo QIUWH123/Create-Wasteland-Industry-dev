@@ -314,8 +314,8 @@ their outputs with the final product. Only serializers supported as sequence
 steps will work; the generic nested-recipe component does not prove that every
 recipe type can run on a belt.
 
-For a current complete example, see the lockbox sequence in
-[MechanicalAge.js](../../kubejs/server_scripts/Progression/MechanicalAge.js).
+For a current complete example, see the
+[lockbox sequence](../../kubejs/server_scripts/progression/mechanical/lockbox.js).
 Use `Item(id).withWeight(weight)` for final-pool entries that need a weight;
 ordinary deterministic values remain strings. Callable `Item(...)` is a Core
 recipe descriptor, separate from native `Item.of(...)`. Calling
@@ -523,7 +523,7 @@ Follow the Core reference for field bounds and actual machine storage limits.
 ### Native World Rule Recipes
 
 These recipe serializers are also authored by
-[WorldRules.js](../../kubejs/server_scripts/Interactions/WorldRules.js). They
+[World Rule Recipes](../../kubejs/server_scripts/recipes/world_rules/). They
 configure native interactions and hazards rather than ordinary machine IO.
 Use their dedicated fields; callable support in a processing recipe does not
 make arbitrary world-rule fields accept recipe descriptors.
@@ -550,7 +550,7 @@ when they calculate multiple related rules.
 Core extends `event.recipes.create.item_application` while retaining Create's
 ordinary `(results, [blockIngredient, heldIngredient])` constructor. Current
 manual recipes belong in
-[ItemApplication.js](../../kubejs/server_scripts/Recipes/ItemApplication.js):
+[Item Applications](../../kubejs/server_scripts/recipes/item_application.js):
 24 progression/resource interactions. The three temporary application examples
 were removed; examples in this guide are documentation only.
 Write each recipe directly with its builder.
@@ -695,17 +695,20 @@ the ordinary workstation schema.
 This reference classifies all current factory calls and custom serializer
 families found in uncommented pack source. Guarded generators indicate authored
 support, not proof that every route executes in a running game. Current recipe
-source is primarily [BasicRecipe.js](../../kubejs/server_scripts/Recipes/BasicRecipe.js),
-[Chemistry.js](../../kubejs/server_scripts/Recipes/Chemistry.js),
-[MicrobesRecipe.js](../../kubejs/server_scripts/Recipes/MicrobesRecipe.js), the
-progression scripts and [native machine scripts](../../kubejs/server_scripts/Machines/).
+source is grouped under [recipe domains](../../kubejs/server_scripts/recipes/),
+including [chemistry](../../kubejs/server_scripts/recipes/chemistry/),
+[metallurgy](../../kubejs/server_scripts/recipes/metallurgy/) and
+[biology](../../kubejs/server_scripts/recipes/biology/). Machine acquisition
+recipes live separately under [progression](../../kubejs/server_scripts/progression/).
+Native machine processing definitions remain ordinary recipe builders in their
+production domain. See [Script Organization](SCRIPT_ORGANIZATION.md) for ownership.
 
 Search results that are not added recipe families are explicitly separated:
 
 | Token or resource | Classification |
 | --- | --- |
 | `createdieselgenerators:compression_molding` | Current removal filter only; no pack recipe addition or builder contract is asserted. |
-| `minecraft:blasting` in `Experience.js` | Existing-recipe mutation filter; the installed cooking schema is documented above. |
+| `minecraft:blasting` in `world_rules/furnace_experience.js` | Existing-recipe mutation filter; the installed cooking schema is documented above. |
 | `minecraft:linear` in loot data | Loot number provider, not a recipe type. |
 | `neoforge:single`, `neoforge:tag` | Fluid ingredient codec types, not recipe types. |
 | `create:base/...`, `vintageimprovements:base/...`, `minecraft:cooking` | Reusable schema parents, not a claim of a corresponding usable machine. |

@@ -19,6 +19,10 @@ remain in each project's own `AGENTS.md`.
 
 ## Scope And Collaboration
 
+- Worldgen's primary source is `cwi-worldgen-classic-terrain-1.21.1`, as selected
+  by the user on 2026-11-13. The former `cwi-worldgen-1.21.1` project is reference-only.
+  Follow the primary project's guide and instructions for automatic verified
+  JAR replacement after completed implementations.
 - Preserve existing uncommitted work, unrelated files and other agents' edits.
   Review the current state before changing shared files; use backups and hash
   comparisons when a project has no Git repository.
@@ -37,8 +41,9 @@ remain in each project's own `AGENTS.md`.
 ## Files And Delivery
 
 - Keep source and tests in their IDEA/Gradle projects. Keep runtime scripts,
-  assets and configuration in their functional pack directories; do not rename
-  those paths merely for style.
+  assets and configuration in their functional pack directories. Follow the
+  approved [script layout](docs/kubejs/SCRIPT_ORGANIZATION.md); runtime moves
+  require an explicit organization task with verified lifecycle and load order.
 - Maintain native mod guides under `docs/core_mods/`, with topic subfolders where
   useful, and update both indexes. Group other docs by purpose under `docs/`.
   Keep documentation, private tools and evidence local, ignored and outside

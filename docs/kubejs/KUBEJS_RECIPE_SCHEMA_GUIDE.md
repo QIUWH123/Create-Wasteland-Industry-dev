@@ -21,7 +21,10 @@ The original API audit used the following files:
 - Installed CWI Core, Vintage Improvements, Create Addition, Create Diesel
   Generators, TFMG, Ratatouille, Rubberworks and NeoEcoAE
   integrations catalogued in [Recipe API](KUBEJS_RECIPE_API.md)
-- Current `kubejs/server_scripts/Recipes/BasicRecipe.js` and its consumers
+- The then-current `kubejs/server_scripts/Recipes/BasicRecipe.js` and its consumers
+  (historical audit paths; current recipes are split under
+  [the recipe directories](../../kubejs/server_scripts/recipes/) and
+  [paired-recipe helpers](../../kubejs/server_scripts/helpers/paired_recipes.js))
 
 The 9 November 2026 documentation refresh found KubeJS
 `2101.7.2-build.381` installed and rechecked Core's schema resources and

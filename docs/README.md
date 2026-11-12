@@ -34,6 +34,7 @@ own source projects; do not create a second implementation in pack scripts.
 | Guide | Purpose |
 | --- | --- |
 | [KubeJS Reference](kubejs/kubejs.md) | Main scripting entry point: lifecycle, installed integrations, material lookups, recipe values, generated families, helpers and development workflow. |
+| [Script Organization](kubejs/SCRIPT_ORGANIZATION.md) | Current directory ownership, naming and the explicit load-order contract for the approved reorganization. |
 | [Events And Builders](kubejs/KUBEJS_EVENTS_AND_BUILDERS.md) | Registration, components, events, interactions, loot, tooltips and recipe viewers. |
 | [Recipe API](kubejs/KUBEJS_RECIPE_API.md) | Installed recipe schemas, constructor order, fields, units, defaults and effective item/fluid component contracts. |
 | [Recipe Schema Guide](kubejs/KUBEJS_RECIPE_SCHEMA_GUIDE.md) | Schema registration and ownership; distinguishes a serializer schema from a machine implementation. |
@@ -49,10 +50,13 @@ for the reviewed versions; a shared development version does not identify a JAR.
 | --- | --- |
 | [CWI Core](core_mods/core/CWI_CORE.md) | Native machines, hammers, upgrades, world rules, dependencies, assets and maintenance. |
 | [Weathered Decoration](core_mods/core/WEATHERED_DECORATION.md) | Core weathered girder/bracket port, native interactions and external textures. |
+| [Chain Carriage](core_mods/core/CHAIN_CARRIAGE.md) | Conveyor-driven Create contraptions, usage, native lifecycle and boundaries. |
 | [CWI Core API](core_mods/core/CWI_CORE_API.md) | Script-facing builders, events, machine recipes, item properties and addon compatibility. |
 | [Gas Pollution](core_mods/core/GAS_POLLUTION.md) | Core gas simulation and startup profiles, exposure, protection, oxygen, saved data and container behavior. |
 | [Create Builder JS](core_mods/CREATE_BUILDER_JS.md) | Independent reusable Create builders, events, models, optional integrations and pack API migration limits. |
-| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Wasteland generation, saved generation profiles, water controls, external structure ownership and unresolved acceptance criteria. |
+| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Primary project, installed release, automatic verified JAR replacement, water controls and external structure ownership. |
+| [Worldgen Terrain And Scenery](core_mods/CWI_WORLDGEN_CLASSIC_TERRAIN.md) | Compact classic terrain, sparser trees on depleted dirt and current systems; detailed verification and saved-world behavior. |
+| [Worldgen Reference Project](core_mods/CWI_WORLDGEN_REFERENCE.md) | Former Worldgen source and historical artifact evidence, retained as read-only reference. |
 | [CWI Optimization](core_mods/CWI_OPTIMIZATION.md) | Scoped machine and optimizer repairs, exact compatibility gates, skipped integrations and verification limits. |
 | [CWI Menu](core_mods/CWI_MENU.md) | Title/loading presentation, external resources, interaction/accessibility findings and acceptance limits. |
 | [CWI Weather](core_mods/CWI_WEATHER.md) | Client ash preview and fog, commands, dependencies, resource ownership and verification limits. |

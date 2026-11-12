@@ -4,8 +4,8 @@ This document holds the detailed pack/KubeJS style rules, recipe safeguards and 
 
 ## Scope
 
-- Keep runtime code, assets, and configuration in their existing functional directories.
-- Do not rename KubeJS runtime files or directories as a style cleanup. Directory placement can affect KubeJS loading semantics.
+- Keep runtime code within its owning startup, server or client lifecycle. Keep assets and configuration in their existing functional locations.
+- Follow [Script Organization](SCRIPT_ORGANIZATION.md) for the approved layout. Runtime moves require an explicit organization task and verified loading/event order; do not rename paths incidentally during unrelated work.
 - Do not format generated files, caches, assets, `.DS_Store` files, or machine-generated evidence unless the file has been deliberately included for review.
 - Store project documentation, design proposals, audits, reviews, and working notes under `docs/`.
 - Use uppercase snake case for all Markdown filenames under `docs/`, except `docs/README.md` (the index) and the author-approved `docs/kubejs/kubejs.md` (the current KubeJS reference).
@@ -41,6 +41,7 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Use single quotes for ordinary JavaScript strings.
 - Preserve template literals and strings whose escaping or embedded content would change if the quote style changed.
 - Use `const` by default and `let` when reassignment is required. The installed Rhino also needs `let` at verified repeated-loop/callback sites that throw `redeclaration of var`; exercise the callback at runtime before choosing that workaround.
+- Use camelCase for local variables, parameters and functions; UPPER_SNAKE_CASE for named fixed constants; and `$PascalCase` for imported Java classes. Preserve established public API names and data keys.
 - Do not introduce new `var` declarations. Do not rename existing globals solely for style.
 - Preserve public global names, including `global.outPutMaterial` and `global.materialTypes`, and names of retained family generators. Recipe-only wrappers and their obsolete conversion helpers were intentionally removed; do not recreate them.
 - Keep KubeJS priority comments such as `// priority: 10000` as the exact first line of the file. Do not move, reword, or convert them to block comments.
@@ -50,6 +51,7 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Comments must be standalone and top-level: place them four spaces less indented than the code they describe.
 - Replace underscores in comments with spaces.
 - Capitalize the first letter of every word in ordinary comments.
+- Preserve exact resource IDs, formulas, acronyms, code identifiers and API names quoted in comments. These are technical references, not ordinary prose to respell.
 - Remove Chinese comments.
 - Remove separator comments and decorative comment banners.
 - Add or clarify a comment only when it explains non-obvious logic, an intentional gameplay abstraction, a known uncertainty, or an important operating limitation.
@@ -86,6 +88,8 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 ## Recipe Ordering And Organization
 
 - Group related recipes and helpers logically, with clear section comments.
+- Keep production routes under their subject in `server_scripts/recipes/`, including their different machine steps. Keep stage-specific acquisition recipes under `progression/`. Keep membership in `tags/` and runtime behavior in `interactions/`.
+- Split large files at responsibility boundaries. Keep useful generators cohesive. Separate ordered parts when merging them would alter tag replacement, loot or recipe registration order; avoid forwarding wrappers or a second dispatch framework.
 - Do not reorder runtime files, event handlers, global definitions, material or ore arrays, recipe registrations, generated data maps, sequenced-assembly steps, outputs, or creative-tab entries without verifying that order is semantically irrelevant.
 - `Object.values(...)` order, recipe conflict resolution, generated IDs, and event priority can depend on declaration order.
 - Sort recipe IDs alphabetically by mod, recipe type, and path only in independent recipe-removal lists where order cannot affect behavior.
@@ -95,6 +99,7 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 
 ## Naming And Documentation
 
+- Use lowercase snake case for JavaScript filenames and directories below the existing lifecycle roots. Retain the first-line explicit priorities that pin the approved execution order; filename order is only a tie-breaker.
 - Keep resource IDs in lowercase `namespace:path` format.
 - Use descriptive uppercase snake case for all Markdown files under `docs/`, for example `RECIPE_REALISM_AUDIT.md` and `STEEL_PRODUCTION_DESIGN.md`. Keep `docs/README.md` as the index and `docs/kubejs/kubejs.md` as the author-approved current reference exceptions.
 - Update `docs/README.md` and all internal links when a document is added, removed, or renamed.
@@ -117,7 +122,7 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Do not restore removed machines as disposal routes or revive an abandoned progression path to give a byproduct a use. Leave an unfinished route explicit until an intended consumer is approved.
 - Formatting changes must be functionally identical to the original code.
 - Do not change recipe logic, values, chances, counts, fluids, outputs, event priorities, event order, load order, or helper semantics while applying style rules.
-- Treat `Preload/Global.js`, `Fluids/fluid.js`, and other shared definition files as behavior-sensitive. Preserve their keys, order, and exported values unless the task explicitly changes them.
+- Treat `startup_scripts/data/`, `startup_scripts/helpers/fluid_registration.js`, `startup_scripts/fluids/registry.js` and other shared definition files as behavior-sensitive. Preserve their keys, order, and exported values unless the task explicitly changes them.
 - Preserve KubeJS directory semantics: startup scripts load once, server scripts reload with server events, and client scripts reload with the client.
 - If a requested simplification might affect behavior, keep the original form and record the reason in the review rather than guessing.
 
@@ -127,12 +132,13 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Preserve the existing `global.stoneTypes` and material/ore generators. Add required IDs and textures to those systems; do not introduce a parallel registry or import entire source-mod families for blocks the pack does not use. Raw stone textures belong in `assets/kubejs/textures/block/stones/`.
 - Keep Bits 'n' Bobs and Azimuth retired. Core owns the selected weathered girder, bracket and supporting shaft block under `cwi:`; retain the original pack artwork. Do not re-register those native blocks, restore `bits_n_bobs:` IDs or add bridge recipes/tags. Template migration and saved-world migration are separate from registration; consult [Weathered Decoration](../core_mods/core/WEATHERED_DECORATION.md) before changing their data.
 - Keep `tfmg:air`, `tfmg:liquid_asphalt`, and `tfmg:liquid_concrete` as their selected canonical fluids. Preserve the existing crude/heavy oil IDs. Use the KubeJS replacements elsewhere according to current registrations. Do not register duplicate air, asphalt or concrete, or restore removed molten plastic/furnace gas/hot-air production.
+- Use `kubejs:control_chip` for control-chip production, consumption, impact damage and advancement item predicates/icons. Keep the original Create Connected chip assembly removed and replace inherited recipe inputs; retain original recipe and advancement IDs.
 - Keep liquid silicon and molten slag in the molten-fluid handling paths. Do not make unrelated fluid-phase changes based only on their names or a reference equation.
 - For chemistry, preserve each registered substance's physical state. Register another ID before using a different state. Apply the stated 2 mB/mol gas and 1 mB/mol liquid conventions, define solid units and mixture composition where needed, balance reference equations, and separately check recipe quantities. Gameplay mixture/solution abstractions must be labeled rather than given an invented unique molecular equation.
 - Keep the author's accepted gameplay simplifications: returned soda/limestone in glass batches, the retained nitrate-bath abstraction, and simplified leaching/disinfection. Do not turn historical realism-review candidates into authorization to change recipes.
 - Do not restore rubber-to-resin reversal, dried Fermento/Carbofusor/Putrelys revival routes, firebox additions, removed blast-furnace diagnostics, duplicate-material bridge recipes, or new schematics.
 - Treat `forge:` and `c:` tags case by case using the installed resources and current custom tags; a namespace-wide search-and-replace is unsafe.
-- New shared tags use the verified modern common ID; pack-specific groups use `cwi:`. Do not introduce `forge:` tags or readers. `Tags/LegacyTags.js` removes legacy item, block and fluid tag definitions after other assignments; update supported data/configuration readers instead of editing Core or installed JARs.
+- New shared tags use the verified modern common ID; pack-specific groups use `cwi:`. Do not introduce `forge:` tags or readers. `tags/legacy_tags.js` removes legacy item, block and fluid tag definitions after other assignments; update supported data/configuration readers instead of editing Core or installed JARs.
 - Prefer data components and installed recipe-result APIs over old `.nbt`/callback examples. Prefer `NativeEvents` and NeoForge classes over obsolete Forge event bridges. Check [kubejs.md](kubejs.md) and [the schema guide](KUBEJS_RECIPE_SCHEMA_GUIDE.md) before applying old examples.
 
 ## Validation
@@ -151,7 +157,7 @@ For documentation-only work, validate links, filenames, JSON evidence, privacy, 
 - [ ] Only the intended files changed.
 - [ ] Formatting follows four-space indentation and has no trailing semicolons.
 - [ ] Comments follow the top-level, Title Case, no-underscore rule.
-- [ ] Priority comments, IDs, globals, retained generators, and runtime paths are preserved.
+- [ ] IDs, globals and retained generators are preserved; effective load/event order is verified. Runtime moves occur only within the authorized organization scope.
 - [ ] `Item.of(...)` changes were verified against the receiving API.
 - [ ] Recipe ordering changes are limited to behavior-independent removal lists.
 - [ ] Schema builders and native item/fluid values preserve the serializer contract and behavior.
