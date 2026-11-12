@@ -230,10 +230,6 @@ StartupEvents.registry('item', event => {
 
     event.create('engine_cylinder').texture('kubejs:item/machine_parts/engine_cylinder')
 
-    event.create('precise_optical_lens')
-        .texture('kubejs:item/machine_parts/precise_optical_lens')
-        .rarity('epic')
-
     event.create('robot_hand').texture('kubejs:item/machine_parts/robot_hand')
 
     event.create('robot_pipette').texture('kubejs:item/machine_parts/robot_pipette')
