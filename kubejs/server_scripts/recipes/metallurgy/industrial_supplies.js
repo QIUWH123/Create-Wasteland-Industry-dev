@@ -1,0 +1,72 @@
+// priority: 7100
+
+ServerEvents.recipes(event => {
+// Reagent Preparation
+
+// Soda Is Divided Into Four Precipitant Doses, Not Converted Into Four Full Soda Portions
+// Generic Precipitation And Subsequent Metal Recovery Remain The Ore Line's Gameplay Abstraction
+    event.shapeless('4x kubejs:precipitant', ['kubejs:soda_powder']).id('cwi:crafting/precipitant_from_soda')
+
+// Oil And Alcohol Form A Simplified Collector And Frother Blend On A Clay Carrier
+// This Unspecified Mixture Has No Unique Molecular Equation Or Universal Real World Selectivity
+    event.recipes.create
+        .mixing('4x kubejs:flotation_reagent', [
+            'minecraft:clay_ball',
+            '100x createdieselgenerators:plant_oil',
+            '50x createaddition:bioethanol'
+        ])
+        .processingTime(100)
+        .id('cwi:mixing/flotation_reagent')
+
+// Washed Mineral Recovery
+
+// Washed Silicate Fines Act As Aggregate And Filler, Compaction Also Abstracts Curing
+    event.recipes.create
+        .compacting('4x tfmg:concrete', [
+            '2x kubejs:silicate_residue',
+            'tfmg:cement',
+            'minecraft:gravel',
+            '250x #cwi:water'
+        ])
+        .processingTime(100)
+        .id('cwi:compacting/concrete_from_silicate_residue')
+
+// Plank Treatment
+
+    event.recipes.create
+        .filling('tfmg:hardened_planks', [Ingredient.of('#minecraft:planks'), '250x kubejs:creosote'])
+        .id('cwi:filling/hardened_planks')
+
+// Fire Extinguisher
+
+    event.replaceInput(
+        { id: 'tfmg:crafting/kinetics/fire_extinguisher' },
+        'tfmg:carbon_dioxide_bucket',
+        'kubejs:carbon_dioxide_bucket'
+    )
+
+    event.recipes.create
+        .filling(Item.of('tfmg:fire_extinguisher', { 'tfmg:amount': 500 }), [
+            'tfmg:fire_extinguisher',
+            '1000x kubejs:carbon_dioxide'
+        ])
+        .id('cwi:filling/fire_extinguisher')
+
+// Lubricating Oil Supply
+
+// Wax Oil Can Supply Lubricating Stock Instead Of Entering Catalytic Cracking
+// Fractionation And Lubricant Finishing Are Combined, Petroleum Mixtures Have No Unique Molecular Equation
+// Output Ratios Follow TFMG'S Native Heavy Oil Distillation, With All Registered Liquid States Preserved
+    event.recipes.tfmg
+        .distillation(
+            [
+                '500x kubejs:residual_oil',
+                '125x kubejs:lubrication_oil',
+                '250x kubejs:diesel',
+                '100x kubejs:kerosene',
+                '25x kubejs:naphtha'
+            ],
+            ['1000x kubejs:wax_oil']
+        )
+        .id('cwi:distillation/lubrication_oil_from_wax_oil')
+})

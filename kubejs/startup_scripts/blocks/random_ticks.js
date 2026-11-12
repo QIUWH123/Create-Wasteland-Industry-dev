@@ -1,0 +1,52 @@
+// priority: 8800
+
+// Core Owns Budding Blocks And Native Drying. Original IDs/Models/Textures Are Retained.
+StartupEvents.registry('block', event => {
+    event
+        .create('forming_fabric', 'cwi:drying')
+        .soundType('wood')
+        .hardness(1)
+        .resistance(1)
+        .mapColor('#FF5500')
+        .box(0, 0, 0, 16, 2, 16)
+        .tagBlock('minecraft:mineable/axe')
+        .notSolid()
+        .suffocating(false)
+        .defaultCutout()
+
+    event
+        .create('wet_web', 'cwi:drying')
+        .soundType('wood')
+        .hardness(1)
+        .resistance(1)
+        .mapColor('#FF5500')
+        .box(0, 0, 0, 16, 2, 16)
+        .tagBlock('minecraft:mineable/axe')
+        .notSolid()
+        .suffocating(false)
+        .defaultCutout()
+
+    event
+        .create('pressed_wet_web', 'cwi:drying')
+        .soundType('wood')
+        .hardness(1)
+        .resistance(1)
+        .mapColor('#FF5500')
+        .box(0, 0, 0, 16, 2, 16)
+        .tagBlock('minecraft:mineable/axe')
+        .notSolid()
+        .suffocating(false)
+        .defaultCutout()
+
+    event
+        .create('dried_web', 'cwi:drying')
+        .soundType('wood')
+        .hardness(1)
+        .resistance(1)
+        .mapColor('#FF5500')
+        .box(0, 0, 0, 16, 2, 16)
+        .tagBlock('minecraft:mineable/axe')
+        .notSolid()
+        .suffocating(false)
+        .defaultCutout()
+})
