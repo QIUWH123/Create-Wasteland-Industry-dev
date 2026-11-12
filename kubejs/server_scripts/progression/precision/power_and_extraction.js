@@ -4,7 +4,7 @@ ServerEvents.recipes(event => {
     event.recipes.create.mechanical_crafting('create_sa:brass_jetpack_chestplate', ['ABCBA', 'DEFED', ' BGB '], {
         A: 'kubejs:steam_apparatus',
         B: ingot('bronze'),
-        C: 'create_connected:control_chip',
+        C: 'kubejs:control_chip',
         D: 'create:encased_fan',
         E: 'createdieselgenerators:engine_piston',
         F: 'kubejs:precise_machine',
@@ -42,18 +42,18 @@ ServerEvents.recipes(event => {
         D: 'kubejs:precise_machine',
         E: 'kubejs:industrial_casing',
         F: sheet('brass'),
-        G: 'create_connected:control_chip'
+        G: 'kubejs:control_chip'
     })
 
     event.recipes.create.mechanical_crafting('kubejs:robot_hand', ['  A', 'BC ', 'DB '], {
         A: sheet('industrial_iron'),
         B: rod('brass'),
         C: ingot('industrial_iron'),
-        D: 'create_connected:control_chip'
+        D: 'kubejs:control_chip'
     })
 
     event.recipes.create.mechanical_crafting('kubejs:robot_pipette', [' BA', ' CB', 'D  '], {
-        A: 'create_connected:control_chip',
+        A: 'kubejs:control_chip',
         B: sheet('copper'),
         C: '#cwi:rubbers',
         D: 'create:fluid_pipe'

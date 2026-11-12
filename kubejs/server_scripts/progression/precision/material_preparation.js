@@ -4,7 +4,7 @@ ServerEvents.recipes(event => {
 // Filling
 
     event.recipes.create.filling('create:rose_quartz', ['500x kubejs:redstone_acid', 'minecraft:quartz'])
-    event.recipes.create.filling('create_connected:control_chip', [
+    event.recipes.create.filling('kubejs:control_chip', [
         '125x kubejs:redstone_acid',
         'kubejs:unfinished_control_chip'
     ])

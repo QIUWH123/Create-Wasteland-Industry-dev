@@ -49,7 +49,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:mechanical_arm_base', 'kubejs:precise_machine', [
             event.recipes.create.deploying('kubejs:incomplete_mechanical_arm_base', [
                 'kubejs:incomplete_mechanical_arm_base',
-                'create_connected:control_chip'
+                'kubejs:control_chip'
             ]),
             event.recipes.create.deploying('kubejs:incomplete_mechanical_arm_base', [
                 'kubejs:incomplete_mechanical_arm_base',
@@ -119,7 +119,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', [
                 'kubejs:incomplete_fluid_combustion_module',
-                'create_connected:control_chip'
+                'kubejs:control_chip'
             ]),
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', [
                 'kubejs:incomplete_fluid_combustion_module',

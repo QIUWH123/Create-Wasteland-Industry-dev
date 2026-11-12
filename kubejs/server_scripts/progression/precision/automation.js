@@ -14,19 +14,19 @@ ServerEvents.recipes(event => {
     })
 
     event.shaped('create:deployer', ['A', 'B', 'C'], {
-        A: 'create_connected:control_chip',
+        A: 'kubejs:control_chip',
         B: 'create:brass_casing',
         C: 'kubejs:rubber_hand'
     })
 
     event.shaped('create:brass_funnel', ['A', 'B', 'C'], {
-        A: 'create_connected:control_chip',
+        A: 'kubejs:control_chip',
         B: sheet('brass'),
         C: '#cwi:rubbers'
     })
 
     event.shaped('2x create:brass_tunnel', ['AD', 'BB', 'CC'], {
-        A: 'create_connected:control_chip',
+        A: 'kubejs:control_chip',
         B: sheet('brass'),
         C: '#cwi:rubbers',
         D: 'create:electron_tube'
@@ -41,11 +41,11 @@ ServerEvents.recipes(event => {
     event.shaped('create:smart_chute', ['A', 'B', 'C'], {
         A: sheet('brass'),
         B: 'create:chute',
-        C: 'create_connected:control_chip'
+        C: 'kubejs:control_chip'
     })
 
     event.shaped('3x create:mechanical_crafter', ['A', 'B', 'C'], {
-        A: 'create_connected:control_chip',
+        A: 'kubejs:control_chip',
         B: 'kubejs:precise_machine',
         C: 'create:brass_casing'
     })

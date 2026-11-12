@@ -138,7 +138,7 @@ ServerEvents.recipes(event => {
             ]
         ],
         [
-            'create_connected:control_chip',
+            'kubejs:control_chip',
             2,
             [
                 {

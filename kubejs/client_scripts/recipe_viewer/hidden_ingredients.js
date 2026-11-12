@@ -57,6 +57,7 @@ RecipeViewerEvents.removeEntries('item', event => {
         'fluid:redstone_valve',
         'fluid:redstone_triple_valve',
         'createaddition:electric_motor',
+        'create_connected:control_chip',
         'create_connected:cross_connector',
         'create_connected:charged_kinetic_battery',
 

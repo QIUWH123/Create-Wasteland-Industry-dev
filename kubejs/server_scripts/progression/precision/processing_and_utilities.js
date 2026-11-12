@@ -36,7 +36,7 @@ ServerEvents.recipes(event => {
     if (Platform.isLoaded('naturescompass')) {
         event.shaped('naturescompass:naturescompass', ['ABA', 'CDC', 'AEA'], {
             A: sheet('brass'),
-            B: 'create_connected:control_chip',
+            B: 'kubejs:control_chip',
             C: 'kubejs:integrated_electron_tube',
             D: 'create:precision_mechanism',
             E: ingot('brass')

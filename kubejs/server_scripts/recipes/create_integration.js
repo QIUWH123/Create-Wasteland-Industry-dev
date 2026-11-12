@@ -79,13 +79,13 @@ ServerEvents.recipes(event => {
         event.shaped('fluid:smart_fluid_interface', ['A', 'B', 'C'], {
             A: sheet('brass'),
             B: 'fluid:fluid_interface',
-            C: 'create_connected:control_chip'
+            C: 'kubejs:control_chip'
         })
 
         event.shaped('fluid:smart_gutter_outlet', ['A', 'B', 'C'], {
             A: sheet('brass'),
             B: 'fluid:gutter_outlet',
-            C: 'create_connected:control_chip'
+            C: 'kubejs:control_chip'
         })
 
         event.shaped('fluid:fluid_interface', ['ABC'], {
@@ -106,7 +106,7 @@ ServerEvents.recipes(event => {
             B: '#cwi:rubbers',
             C: sheet('copper'),
             D: sheet('brass'),
-            E: 'create_connected:control_chip'
+            E: 'kubejs:control_chip'
         })
     }
 

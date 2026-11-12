@@ -55,7 +55,7 @@ ServerEvents.recipes(event => {
         .loops(1)
 
     event.recipes.create
-        .sequenced_assembly('create_connected:control_chip', sheet('brass'), [
+        .sequenced_assembly('kubejs:control_chip', sheet('brass'), [
             event.recipes.create.cutting('kubejs:incomplete_control_chip', 'kubejs:incomplete_control_chip'),
             event.recipes.create.deploying('kubejs:incomplete_control_chip', [
                 'kubejs:incomplete_control_chip',

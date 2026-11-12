@@ -3,6 +3,11 @@
 // RecipeInputReplacements
 ServerEvents.recipes(event => {
     event.replaceInput(
+        { input: 'create_connected:control_chip' },
+        'create_connected:control_chip',
+        'kubejs:control_chip'
+    )
+    event.replaceInput(
         { input: 'createdeco:industrial_iron_ingot' },
         'createdeco:industrial_iron_ingot',
         ingot('industrial_iron')

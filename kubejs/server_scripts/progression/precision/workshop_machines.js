@@ -9,7 +9,7 @@ ServerEvents.recipes(event => {
         C: sheet('brass'),
         D: 'minecraft:glass_pane',
         E: 'kubejs:precise_machine',
-        F: 'create_connected:control_chip',
+        F: 'kubejs:control_chip',
         G: spring('industrial_iron')
     })
 
@@ -44,7 +44,7 @@ ServerEvents.recipes(event => {
         D: sheet('brass'),
         E: 'kubejs:industrial_iron_blade',
         F: sheet('industrial_iron'),
-        G: 'create_connected:control_chip'
+        G: 'kubejs:control_chip'
     })
 
     event.recipes.create.mechanical_crafting(

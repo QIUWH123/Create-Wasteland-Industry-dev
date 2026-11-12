@@ -232,7 +232,7 @@ ServerEvents.recipes(event => {
     event.recipes.create.mechanical_crafting('functionalstorage:storage_controller', ['BCB', 'DAD', 'BEB'], {
         A: 'kubejs:precise_machine',
         B: sheet('brass'),
-        C: 'create_connected:control_chip',
+        C: 'kubejs:control_chip',
         D: 'create_connected:inventory_access_port',
         E: 'create:brass_casing'
     })
@@ -242,7 +242,7 @@ ServerEvents.recipes(event => {
     event.recipes.create.mechanical_crafting('3x functionalstorage:controller_extension', ['BCB', 'DAD', 'BEB'], {
         A: 'create:brass_casing',
         B: sheet('brass'),
-        C: 'create_connected:control_chip',
+        C: 'kubejs:control_chip',
         D: 'create_connected:inventory_access_port',
         E: ingot('brass')
     })

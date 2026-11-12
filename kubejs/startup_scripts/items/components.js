@@ -203,6 +203,8 @@ StartupEvents.registry('item', event => {
 
     event.create('handle').texture('kubejs:item/machine_parts/handle')
 
+    event.create('control_chip').texture('kubejs:item/machine_parts/control_chip')
+
     event
         .create('industrial_iron_drill_head')
         .texture('kubejs:item/machine_parts/industrial_iron_drill_head')
