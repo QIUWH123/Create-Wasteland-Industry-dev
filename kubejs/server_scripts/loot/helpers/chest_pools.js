@@ -1,5 +1,10 @@
 // priority: 8800
 
+const DARK_ASH_BIOMES = [
+    'cwi:smoldering_barren',
+    'cwi:molten_caves'
+]
+
 const ash = 'kubejs:ash'
 const boneFragments = Platform.isLoaded('biomancy') ? 'biomancy:bone_fragments' : 'minecraft:bone'
 const GRENADE = [
@@ -160,6 +165,3 @@ const SMITHING_TEMPLATES = [
     LootEntry.of('minecraft:raiser_armor_trim_smithing_template').withWeight(100),
     LootEntry.of('minecraft:host_armor_trim_smithing_template').withWeight(100)
 ]
-
-// Reassigned By The First Chest Modifier Each Reload Before Other Chest Tables Use It
-let chestDarkAsh

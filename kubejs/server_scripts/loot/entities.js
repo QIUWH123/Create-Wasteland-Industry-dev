@@ -11,19 +11,19 @@ LootJS.modifiers(event => {
         .addLoot('minersdelight:squid')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.9))
+                .randomChance(0.9)
                 .addLoot('minersdelight:tentacles')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.7))
+                        .randomChance(0.7)
                         .addLoot('minersdelight:tentacles')
                         .group(bonus3 => {
                             bonus3
-                                .matchCustomCondition(linearLootingChance(0.5))
+                                .randomChance(0.5)
                                 .addLoot('minersdelight:tentacles')
                                 .group(bonus4 => {
                                     bonus4
-                                        .matchCustomCondition(linearLootingChance(0.3))
+                                        .randomChance(0.3)
                                         .addLoot('minersdelight:tentacles')
                                 })
                         })
@@ -33,18 +33,18 @@ LootJS.modifiers(event => {
     event
         .addTableModifier('minecraft:entities/squid')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.9))
+        .randomChance(0.9)
         .addLoot('minersdelight:tentacles')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.7))
+                .randomChance(0.7)
                 .addLoot('minersdelight:tentacles')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.5))
+                        .randomChance(0.5)
                         .addLoot('minersdelight:tentacles')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.3)).addLoot('minersdelight:tentacles')
+                            bonus3.randomChance(0.3).addLoot('minersdelight:tentacles')
                         })
                 })
         })
@@ -53,18 +53,18 @@ LootJS.modifiers(event => {
 
     event
         .addTableModifier('minecraft:entities/glow_squid')
-        .matchCustomCondition(linearLootingChance(0.9))
+        .randomChance(0.9)
         .addLoot('minersdelight:tentacles')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.7))
+                .randomChance(0.7)
                 .addLoot('minersdelight:tentacles')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.5))
+                        .randomChance(0.5)
                         .addLoot('minersdelight:tentacles')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.3)).addLoot('minersdelight:tentacles')
+                            bonus3.randomChance(0.3).addLoot('minersdelight:tentacles')
                         })
                 })
         })
@@ -72,18 +72,18 @@ LootJS.modifiers(event => {
     event
         .addTableModifier('minecraft:entities/glow_squid')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.9))
+        .randomChance(0.9)
         .addLoot('minersdelight:tentacles')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.7))
+                .randomChance(0.7)
                 .addLoot('minersdelight:tentacles')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.5))
+                        .randomChance(0.5)
                         .addLoot('minersdelight:tentacles')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.3)).addLoot('minersdelight:tentacles')
+                            bonus3.randomChance(0.3).addLoot('minersdelight:tentacles')
                         })
                 })
         })
@@ -94,13 +94,13 @@ LootJS.modifiers(event => {
         .addTableModifier('minecraft:entities/silverfish')
         .removeLoot('minersdelight:silverfish_eggs')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.5)).addLoot('minersdelight:silverfish_eggs')
+            bonus1.randomChance(0.5).addLoot('minersdelight:silverfish_eggs')
         })
 
     event
         .addTableModifier('minecraft:entities/silverfish')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.7))
+        .randomChance(0.7)
         .addLoot('minersdelight:silverfish_eggs')
 
 // Entity: Spider
@@ -111,23 +111,23 @@ LootJS.modifiers(event => {
         .removeLoot('minecraft:spider_eye')
         .removeLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.3)).addLoot('minecraft:spider_eye')
+            bonus1.randomChance(0.3).addLoot('minecraft:spider_eye')
         })
 
     event
         .addTableModifier('minecraft:entities/spider')
         .addLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.7)).addLoot('minecraft:string')
+            bonus1.randomChance(0.7).addLoot('minecraft:string')
         })
 
     event
         .addTableModifier('minecraft:entities/spider')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.7))
+        .randomChance(0.7)
         .addLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.7)).addLoot('minecraft:string')
+            bonus1.randomChance(0.7).addLoot('minecraft:string')
         })
 
 // Entity: Cave Spider
@@ -138,23 +138,23 @@ LootJS.modifiers(event => {
         .removeLoot('minecraft:spider_eye')
         .removeLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.3)).addLoot('minecraft:spider_eye')
+            bonus1.randomChance(0.3).addLoot('minecraft:spider_eye')
         })
 
     event
         .addTableModifier('minecraft:entities/cave_spider')
         .addLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.7)).addLoot('minecraft:string')
+            bonus1.randomChance(0.7).addLoot('minecraft:string')
         })
 
     event
         .addTableModifier('minecraft:entities/cave_spider')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.7))
+        .randomChance(0.7)
         .addLoot('minecraft:string')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.7)).addLoot('minecraft:string')
+            bonus1.randomChance(0.7).addLoot('minecraft:string')
         })
 
 // Entity: Bat
@@ -163,12 +163,12 @@ LootJS.modifiers(event => {
         .addTableModifier('minecraft:entities/bat')
         .removeLoot('minersdelight:bat_wing')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.7)).addLoot('minersdelight:bat_wing')
+            bonus1.randomChance(0.7).addLoot('minersdelight:bat_wing')
         })
 
     event
         .addTableModifier('minecraft:entities/bat')
         .matchMainHand('#farmersdelight:tools/knives')
-        .matchCustomCondition(linearLootingChance(0.7))
+        .randomChance(0.7)
         .addLoot('minersdelight:bat_wing')
 })

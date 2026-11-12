@@ -3,31 +3,13 @@
 // Keep Legacy Rolls Independent And Their Count And Damage Functions Isolated
 
 LootJS.modifiers(event => {
-    const biomeRegistryKey = Java.loadClass('net.minecraft.core.registries.Registries').BIOME
-    const $ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
-    const $ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-    const $ArrayList = Java.loadClass('java.util.ArrayList')
-    const biomeHolders = new $ArrayList()
-    const biomeLookup = Java.loadClass('com.almostreliable.lootjs.LootJS').lookup().lookupOrThrow(biomeRegistryKey)
-    const ashBiomes = ['cwi:smoldering_barren', 'cwi:molten_caves']
-
-    ashBiomes.forEach(id => {
-        biomeLookup
-            .get($ResourceKey.create(biomeRegistryKey, $ResourceLocation.parse(id)))
-            .ifPresent(holder => biomeHolders.add(holder))
-    })
-
-    chestDarkAsh = LootEntry.of('kubejs:dark_ash').matchBiome(
-        Java.loadClass('net.minecraft.core.HolderSet')['direct(java.util.List)'](biomeHolders)
-    )
-
     event
         .addTableModifier('cwi:chests/food/rich')
         .group(group => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })
@@ -212,7 +194,7 @@ LootJS.modifiers(event => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })
@@ -409,7 +391,7 @@ LootJS.modifiers(event => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })

@@ -9,7 +9,7 @@ LootJS.modifiers(event => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })
@@ -174,7 +174,7 @@ LootJS.modifiers(event => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })
@@ -339,7 +339,7 @@ LootJS.modifiers(event => {
             group.rolls(2)
             group.pool(pool => {
                 pool.rolls(1)
-                pool.addEntry(LootEntry.alternative(chestDarkAsh, ash))
+                pool.addEntry(LootEntry.alternative(LootEntry.of('kubejs:dark_ash').matchBiome(DARK_ASH_BIOMES), ash))
                 pool.apply(functions => {
                     functions.setCount([2, 5])
                 })

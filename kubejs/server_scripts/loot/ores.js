@@ -23,14 +23,14 @@ LootJS.modifiers(event => {
 
                 builder.group(extraOre => {
                     extraOre
-                        .matchCustomCondition(linearLootingChance(ore.dropChance))
+                        .randomChance(ore.dropChance)
                         .addLoot(dropOreId)
                         .group(firstDust => {
                             firstDust
-                                .matchCustomCondition(linearLootingChance(0.35))
+                                .randomChance(0.35)
                                 .addLoot(ore.dust)
                                 .group(secondDust => {
-                                    secondDust.matchCustomCondition(linearLootingChance(0.25)).addLoot(ore.dust)
+                                    secondDust.randomChance(0.25).addLoot(ore.dust)
                                 })
                         })
                 })
@@ -48,7 +48,7 @@ LootJS.modifiers(event => {
             .addLoot(oreId)
             .addLoot(oreId)
             .group(bonus1 => {
-                bonus1.matchCustomCondition(linearLootingChance(0.5)).addLoot(oreId)
+                bonus1.randomChance(0.5).addLoot(oreId)
             })
     })
 

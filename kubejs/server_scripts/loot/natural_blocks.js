@@ -10,14 +10,14 @@ LootJS.modifiers(event => {
         .replaceLoot('kubejs:dead_leaves', 'minecraft:stick')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.7))
+                .randomChance(0.7)
                 .addLoot('minecraft:stick')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.7))
+                        .randomChance(0.7)
                         .addLoot('minecraft:stick')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.5)).addLoot('minecraft:stick')
+                            bonus3.randomChance(0.5).addLoot('minecraft:stick')
                         })
                 })
         })
@@ -54,14 +54,14 @@ LootJS.modifiers(event => {
         .addBlockModifier('kubejs:crystalized_phyllite')
         .replaceLoot('kubejs:crystalized_phyllite', 'kubejs:cobbled_phyllite')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.3)).addLoot('kubejs:crystallum_coccus')
+            bonus1.randomChance(0.3).addLoot('kubejs:crystallum_coccus')
         })
 
     event
         .addBlockModifier('kubejs:quartzite_deepslate')
         .replaceLoot('minecraft:deepslate', 'minecraft:cobbled_deepslate')
         .group(bonus1 => {
-            bonus1.matchCustomCondition(linearLootingChance(0.5)).addLoot('kubejs:quartzite_powder')
+            bonus1.randomChance(0.5).addLoot('kubejs:quartzite_powder')
         })
 
 // Blocks: Ashen Depleted Dirt
@@ -71,10 +71,10 @@ LootJS.modifiers(event => {
         .replaceLoot('kubejs:ashen_depleted_dirt', 'kubejs:depleted_dirt')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.7))
+                .randomChance(0.7)
                 .addLoot('kubejs:dark_ash')
                 .group(bonus2 => {
-                    bonus2.matchCustomCondition(linearLootingChance(0.5)).addLoot('kubejs:dark_ash')
+                    bonus2.randomChance(0.5).addLoot('kubejs:dark_ash')
                 })
         })
 
@@ -85,14 +85,14 @@ LootJS.modifiers(event => {
         .replaceLoot('kubejs:ash_dirt', 'kubejs:dark_ash')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.9))
+                .randomChance(0.9)
                 .addLoot('kubejs:dark_ash')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.7))
+                        .randomChance(0.7)
                         .addLoot('kubejs:dark_ash')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.5)).addLoot('kubejs:dark_ash')
+                            bonus3.randomChance(0.5).addLoot('kubejs:dark_ash')
                         })
                 })
         })
@@ -104,14 +104,14 @@ LootJS.modifiers(event => {
         .replaceLoot('kubejs:ash_stone', 'kubejs:ash')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.9))
+                .randomChance(0.9)
                 .addLoot('kubejs:ash')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.7))
+                        .randomChance(0.7)
                         .addLoot('kubejs:ash')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.5)).addLoot('kubejs:ash')
+                            bonus3.randomChance(0.5).addLoot('kubejs:ash')
                         })
                 })
         })
@@ -123,14 +123,14 @@ LootJS.modifiers(event => {
         .replaceLoot('kubejs:dark_ash_stone', 'kubejs:dark_ash')
         .group(bonus1 => {
             bonus1
-                .matchCustomCondition(linearLootingChance(0.9))
+                .randomChance(0.9)
                 .addLoot('kubejs:dark_ash')
                 .group(bonus2 => {
                     bonus2
-                        .matchCustomCondition(linearLootingChance(0.7))
+                        .randomChance(0.7)
                         .addLoot('kubejs:dark_ash')
                         .group(bonus3 => {
-                            bonus3.matchCustomCondition(linearLootingChance(0.5)).addLoot('kubejs:dark_ash')
+                            bonus3.randomChance(0.5).addLoot('kubejs:dark_ash')
                         })
                 })
         })
