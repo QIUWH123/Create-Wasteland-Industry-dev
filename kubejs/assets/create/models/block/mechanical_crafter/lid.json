@@ -1,8 +1,10 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"3": "create:block/crafter_thingies"
+		"1": "create:block/mechanical_crafter",
+		"particle": "create:block/brass_casing"
 	},
 	"elements": [
 		{
@@ -10,7 +12,7 @@
 			"from": [-1, 5, 5],
 			"to": [0, 11, 11],
 			"faces": {
-				"west": {"uv": [0, 0, 6, 6], "rotation": 270, "texture": "#3"}
+				"west": {"uv": [8, 0, 11, 3], "rotation": 270, "texture": "#1"}
 			}
 		}
 	]
