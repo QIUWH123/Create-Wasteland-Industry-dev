@@ -1,11 +1,10 @@
 // priority: 6300
 
 ServerEvents.recipes(event => {
-    const hasFluidMod = Platform.isLoaded('fluid')
-
-    if (hasFluidMod) {
-        event.shapeless('fluid:fluid_manifest', 'fluid:fluid_manifest')
-    }
+// Deferred Fluid Mod Recipes
+/*
+    event.shapeless('fluid:fluid_manifest', 'fluid:fluid_manifest')
+*/
 
     event.shapeless('3x create:shaft', 'kubejs:small_pile_of_shafts')
 
@@ -63,52 +62,53 @@ ServerEvents.recipes(event => {
         B: 'kubejs:net'
     })
 
-    if (hasFluidMod) {
-        event.shaped('fluid:fluid_manifest', ['ABA'], {
-            A: rod('copper'),
-            B: 'kubejs:net'
-        })
+// Deferred Fluid Mod Recipes
+/*
+    event.shaped('fluid:fluid_manifest', ['ABA'], {
+        A: rod('copper'),
+        B: 'kubejs:net'
+    })
 
-        event.shaped('fluid:can_filler', [' A ', 'ABA', 'DCD'], {
-            A: sheet('copper'),
-            B: '#cwi:rubber_blocks',
-            C: 'kubejs:andesite_machine',
-            D: 'minecraft:redstone'
-        })
+    event.shaped('fluid:can_filler', [' A ', 'ABA', 'DCD'], {
+        A: sheet('copper'),
+        B: '#cwi:rubber_blocks',
+        C: 'kubejs:andesite_machine',
+        D: 'minecraft:redstone'
+    })
 
-        event.shaped('fluid:smart_fluid_interface', ['A', 'B', 'C'], {
-            A: sheet('brass'),
-            B: 'fluid:fluid_interface',
-            C: 'kubejs:control_chip'
-        })
+    event.shaped('fluid:smart_fluid_interface', ['A', 'B', 'C'], {
+        A: sheet('brass'),
+        B: 'fluid:fluid_interface',
+        C: 'kubejs:control_chip'
+    })
 
-        event.shaped('fluid:smart_gutter_outlet', ['A', 'B', 'C'], {
-            A: sheet('brass'),
-            B: 'fluid:gutter_outlet',
-            C: 'kubejs:control_chip'
-        })
+    event.shaped('fluid:smart_gutter_outlet', ['A', 'B', 'C'], {
+        A: sheet('brass'),
+        B: 'fluid:gutter_outlet',
+        C: 'kubejs:control_chip'
+    })
 
-        event.shaped('fluid:fluid_interface', ['ABC'], {
-            A: ingot('copper'),
-            B: '#cwi:rubbers',
-            C: sheet('copper')
-        })
+    event.shaped('fluid:fluid_interface', ['ABC'], {
+        A: ingot('copper'),
+        B: '#cwi:rubbers',
+        C: sheet('copper')
+    })
 
-        event.shaped('fluid:communicating_vessel', ['BCB', 'ADA', 'BCB'], {
-            A: '#cwi:rubbers',
-            B: rod('iron'),
-            C: sheet('copper'),
-            D: 'create:fluid_pipe'
-        })
+    event.shaped('fluid:communicating_vessel', ['BCB', 'ADA', 'BCB'], {
+        A: '#cwi:rubbers',
+        B: rod('iron'),
+        C: sheet('copper'),
+        D: 'create:fluid_pipe'
+    })
 
-        event.shaped('fluid:smart_fluid_interface', [' D ', 'ABC', ' E '], {
-            A: ingot('copper'),
-            B: '#cwi:rubbers',
-            C: sheet('copper'),
-            D: sheet('brass'),
-            E: 'kubejs:control_chip'
-        })
-    }
+    event.shaped('fluid:smart_fluid_interface', [' D ', 'ABC', ' E '], {
+        A: ingot('copper'),
+        B: '#cwi:rubbers',
+        C: sheet('copper'),
+        D: sheet('brass'),
+        E: 'kubejs:control_chip'
+    })
+*/
 
     event.shaped('create:schematicannon', ['ABA', 'FCF', 'EDE'], {
         A: sheet('andesite_alloy'),

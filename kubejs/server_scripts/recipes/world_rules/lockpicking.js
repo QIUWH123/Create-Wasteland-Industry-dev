@@ -345,10 +345,6 @@ ServerEvents.recipes(event => {
         'ae2:fluix_hoe': {
             'successChance': 0.3,
             'durabilityCost': 3
-        },
-        'clanginghowl:advanced_chainsword': {
-            'successChance': 1,
-            'durabilityCost': 3
         }
     }
     Object.entries(lockTools).forEach(([tool, config]) => {

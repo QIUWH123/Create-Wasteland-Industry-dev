@@ -51,11 +51,9 @@ PlayerEvents.loggedIn(event => {
         player.potionEffects.add('minecraft:slowness', 100, 0, false, false)
         player.potionEffects.add('minecraft:weakness', 100, 0, false, false)
 
-        if (Platform.isLoaded('clanginghowl')) {
-            server.runCommandSilent(
-                `playsound clanginghowl:electric_shock player @a ${playerX} ${playerY} ${playerZ} 2 2`
-            )
-        }
+        server.runCommandSilent(
+            `playsound cwi:electric_shock player @a ${playerX} ${playerY} ${playerZ} 2 2`
+        )
         server.runCommandSilent(
             `playsound minecraft:entity.generic.extinguish_fire player @a ${playerX} ${playerY} ${playerZ} 2 1`
         )

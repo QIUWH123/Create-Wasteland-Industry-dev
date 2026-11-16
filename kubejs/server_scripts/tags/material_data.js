@@ -19,14 +19,12 @@ const cobbledStones = [
     'kubejs:cobbled_conglomerate'
 ]
 
-if (hasAdAstra) {
-    cobbledStones.push(
-        'ad_astra:moon_cobblestone',
-        'ad_astra:glacio_cobblestone',
-        'ad_astra:mars_cobblestone',
-        'ad_astra:mercury_cobblestone'
-    )
-}
+cobbledStones.push(
+    'ad_astra:moon_cobblestone',
+    'ad_astra:glacio_cobblestone',
+    'ad_astra:mars_cobblestone',
+    'ad_astra:mercury_cobblestone'
+)
 
 // MoltenHotFluids
 const moltenHotFluids = [

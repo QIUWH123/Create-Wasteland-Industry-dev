@@ -17,24 +17,14 @@ ServerEvents.recipes(event => {
 // Whole Mod Remove
 
     const modsToRemove = [
-        'createaddon',
         'create_sa',
-        'constructionwand',
         'ad_astra',
         'functionalstorage',
-        'create_rns',
         'rubberworks',
         'ae2',
-        'neoecoae',
         'appflux',
-        'advanced_ae',
-        'naturescompass',
-        'sculkcatalyticchamber',
-        'expatternprovider',
         'sophisticatedbackpacks',
         'createmetallurgy',
-        'biomancy',
-        'clanginghowl',
         'vintageimprovements'
     ]
     modsToRemove.forEach(mod => event.remove({ mod: mod }))

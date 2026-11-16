@@ -1,8 +1,6 @@
 // priority: 9693
 
 ServerEvents.recipes(event => {
-    const hasFluid = Platform.isLoaded('fluid')
-
 // Item Application
     event.recipes.create.item_application(
         ['create:andesite_casing'],
@@ -23,8 +21,10 @@ ServerEvents.recipes(event => {
         ['create:mechanical_arm'],
         ['kubejs:mechanical_arm_base', 'kubejs:robot_hand']
     )
-    if (hasFluid)
-        event.recipes.create.item_application(['fluid:pipette'], ['kubejs:mechanical_arm_base', 'kubejs:robot_pipette'])
+// Deferred Fluid Mod Recipe
+/*
+    event.recipes.create.item_application(['fluid:pipette'], ['kubejs:mechanical_arm_base', 'kubejs:robot_pipette'])
+*/
     event.recipes.create.item_application(
         ['createdieselgenerators:chemical_turret'],
         ['kubejs:mechanical_arm_base', Ingredient.of('#cwi:chemical_sprayer')]

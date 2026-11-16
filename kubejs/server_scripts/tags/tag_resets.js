@@ -1,22 +1,14 @@
 // priority: 4799
 
-const hasAccessories = Platform.isLoaded('accessories')
-const hasAdAstra = Platform.isLoaded('ad_astra')
-const hasBiomancy = Platform.isLoaded('biomancy')
-const hasClangingHowl = Platform.isLoaded('clanginghowl')
-
 // ItemTagRemoval
 ServerEvents.tags('item', event => {
-    if (hasAccessories) event.removeAll('accessories:back')
-    if (hasAdAstra) {
-        event.removeAll('ad_astra:iron_plates')
-        event.removeAll('ad_astra:iron_rods')
-        event.removeAll('ad_astra:steel_blocks')
-        event.removeAll('ad_astra:steel_ingots')
-        event.removeAll('ad_astra:steel_nuggets')
-        event.removeAll('ad_astra:steel_rods')
-        event.removeAll('ad_astra:steel_plates')
-    }
+    event.removeAll('ad_astra:iron_plates')
+    event.removeAll('ad_astra:iron_rods')
+    event.removeAll('ad_astra:steel_blocks')
+    event.removeAll('ad_astra:steel_ingots')
+    event.removeAll('ad_astra:steel_nuggets')
+    event.removeAll('ad_astra:steel_rods')
+    event.removeAll('ad_astra:steel_plates')
     event.removeAll('tfmg:spools')
     event.removeAll('ae2:quartz_sword')
     event.removeAll('ae2:quartz_axe')
@@ -35,13 +27,13 @@ ServerEvents.tags('item', event => {
 
 // BlockTagRemoval
 ServerEvents.tags('block', event => {
-    if (hasAdAstra) event.removeAll('ad_astra:steel_blocks')
+    event.removeAll('ad_astra:steel_blocks')
 })
 
 // FluidTagRemoval
 ServerEvents.tags('fluid', event => {
     event.removeAll('tfmg:blast_stove_fuel')
-    if (hasAdAstra) event.removeAll('ad_astra:oil')
+    event.removeAll('ad_astra:oil')
     event.removeAll('create:bottomless/deny')
     event.add('tfmg:gasoline', ['kubejs:gasoline'])
     event.add('tfmg:diesel', ['kubejs:diesel'])

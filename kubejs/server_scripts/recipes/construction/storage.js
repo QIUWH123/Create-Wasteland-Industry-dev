@@ -1,8 +1,6 @@
 // priority: 6100
 
 ServerEvents.recipes(event => {
-    const hasFluidMod = Platform.isLoaded('fluid')
-
 // Backpacks Extension Recipes
 
     event.shaped('kubejs:backpack_extension', ['BA', 'CB'], {
@@ -177,15 +175,16 @@ ServerEvents.recipes(event => {
         E: 'sophisticatedbackpacks:advanced_filter_upgrade'
     })
 
-    if (hasFluidMod) {
-        event.shaped('sophisticatedbackpacks:advanced_alchemy_upgrade', ['CBC', 'DAD', 'CEC'], {
-            A: 'sophisticatedbackpacks:upgrade_base',
-            B: 'kubejs:integrated_electron_tube',
-            C: 'create:precision_mechanism',
-            D: 'fluid:pipette',
-            E: 'sophisticatedbackpacks:advanced_filter_upgrade'
-        })
-    }
+// Deferred Fluid Mod Recipes
+/*
+    event.shaped('sophisticatedbackpacks:advanced_alchemy_upgrade', ['CBC', 'DAD', 'CEC'], {
+        A: 'sophisticatedbackpacks:upgrade_base',
+        B: 'kubejs:integrated_electron_tube',
+        C: 'create:precision_mechanism',
+        D: 'fluid:pipette',
+        E: 'sophisticatedbackpacks:advanced_filter_upgrade'
+    })
+*/
 
 // Functional Storage Tier 4 Fluid Drawer
 
