@@ -1,8 +1,8 @@
 // priority: 7700
 
 StartupEvents.registry('item', event => {
-    event.create('brass_lockbox').texture('kubejs:item/plots/brass_lockbox').tag('cwi:plot_items')
-    event.create('cracked_brass_lockbox').texture('kubejs:item/plots/cracked_brass_lockbox').tag('cwi:plot_items')
+    event.create('lockbox').texture('kubejs:item/plots/lockbox').tag('cwi:plot_items')
+    event.create('cracked_lockbox').texture('kubejs:item/plots/cracked_lockbox').tag('cwi:plot_items')
     event.create('package').texture('kubejs:item/plots/package').tag('cwi:plot_items')
     event.create('second_package').texture('kubejs:item/plots/second_package').tag('cwi:plot_items')
 
