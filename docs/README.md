@@ -54,12 +54,14 @@ for the reviewed versions; a shared development version does not identify a JAR.
 | [CWI Core API](core_mods/core/CWI_CORE_API.md) | Script-facing builders, events, machine recipes, item properties and addon compatibility. |
 | [Gas Pollution](core_mods/core/GAS_POLLUTION.md) | Core gas simulation and startup profiles, exposure, protection, oxygen, saved data and container behavior. |
 | [Create Builder JS](core_mods/CREATE_BUILDER_JS.md) | Independent reusable Create builders, events, models, optional integrations and pack API migration limits. |
-| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Primary project, installed release, automatic verified JAR replacement, water controls and external structure ownership. |
-| [Worldgen Terrain And Scenery](core_mods/CWI_WORLDGEN_CLASSIC_TERRAIN.md) | Compact classic terrain, sparser trees on depleted dirt and current systems; detailed verification and saved-world behavior. |
+| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Worldgen Dev primary project, installed release, GitHub publication and pending license review for authorized public access, original crystal replacement with Core/pack ownership, asynchronous biome/landform/structure locate with optional range (default 8192) and no total timeout, climate/drainage optimization, density/river/water reuse, concurrent pond planning, installed-optimizer research, automatic verified JAR replacement, water controls and external structure ownership. |
+| [Worldgen Terrain And Scenery](core_mods/CWI_WORLDGEN_CLASSIC_TERRAIN.md) | Classic terrain with smaller mountain-owned regions, shorter chains, lower relief, corrected dry river-bank fill, sparser trees on depleted dirt and soil-only ash patches; detailed verification and saved-world behavior. |
+| [Worldgen Geode Plus Inventory](core_mods/worldgen/GEODE_PLUS_INVENTORY.md) | Historical code/resource and pack/Core scope, active versus dormant generation, and the installed original crystal replacement. |
 | [Worldgen Reference Project](core_mods/CWI_WORLDGEN_REFERENCE.md) | Former Worldgen source and historical artifact evidence, retained as read-only reference. |
 | [CWI Optimization](core_mods/CWI_OPTIMIZATION.md) | Scoped machine and optimizer repairs, exact compatibility gates, skipped integrations and verification limits. |
 | [CWI Menu](core_mods/CWI_MENU.md) | Title/loading presentation, external resources, interaction/accessibility findings and acceptance limits. |
-| [CWI Weather](core_mods/CWI_WEATHER.md) | Client ash preview and fog, commands, dependencies, resource ownership and verification limits. |
+| [CWI Visual](core_mods/CWI_VISUAL.md) | Native synchronized ash weather, fog/mist, configurable firelight and world colours; measured bookkeeping optimizations for the installed rendering stack. Public GPL-3.0-only source and verified 0.2.5-dev prerelease for installed AsyncParticles .12, with Firelight MIT notices preserved and anonymous downloads checked. |
+| [Visual Ash Weather](core_mods/visual/ASH_WEATHER.md) | Indefinite `/weather ashstorm` with clear-only stop, client fog/mist tuning, Particle Rain compatibility and historical verification. |
 
 [Bits n Bobs Research](core_mods/integrations/BITS_N_BOBS.md) documents the
 installed upstream addon, its CWI/CBJS integration and static findings. This is

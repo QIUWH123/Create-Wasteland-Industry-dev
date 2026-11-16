@@ -19,6 +19,10 @@ remain in each project's own `AGENTS.md`.
 
 ## Scope And Collaboration
 
+- CWI Visual in `cwi-visuals-1.21.1` combines the former CWI Weather ash,
+  particles and fog/mist with persistent appearance, as requested on 2026-11-13.
+  `cwi-weather-1.21.1` is reference-only; implement and deploy the combined mod
+  from Visual. Core retains gameplay/pollution and Menu title/loading screens.
 - Worldgen's primary source is `cwi-worldgen-classic-terrain-1.21.1`, as selected
   by the user on 2026-11-13. The former `cwi-worldgen-1.21.1` project is reference-only.
   Follow the primary project's guide and instructions for automatic verified
@@ -40,6 +44,9 @@ remain in each project's own `AGENTS.md`.
 
 ## Files And Delivery
 
+- Use the mod name and its own release version for CWI mod names and JARs; omit
+  the redundant `+1.21.1` suffix in future releases. Keep Minecraft compatibility
+  declared in loader metadata and documentation; preserve historical artifacts.
 - Keep source and tests in their IDEA/Gradle projects. Keep runtime scripts,
   assets and configuration in their functional pack directories. Follow the
   approved [script layout](docs/kubejs/SCRIPT_ORGANIZATION.md); runtime moves
@@ -57,6 +64,11 @@ remain in each project's own `AGENTS.md`.
 - Installation requires the normal filesystem permissions. If blocked, retain
   a concrete checked update and explain the blocker; do not bypass it or claim
   delivery. Documentation-only work needs no mod build, install or game launch.
+- Clean up completed work: remove obsolete generated workspaces, copied pack
+  baselines, temporary runs, duplicate outputs and superseded raw logs after
+  checking active consumers. Ignored files still consume storage. Follow
+  [Workspace Cleanup](docs/core_mods/MODDING_STANDARDS.md#workspace-cleanup);
+  preserve real source, maintained fixtures and required release/rollback files.
 - Report what changed, what was verified, what is installed, and what still
   requires restart or runtime checking. Be concise. Compilation, installation
   and graphical/gameplay acceptance are separate facts.
