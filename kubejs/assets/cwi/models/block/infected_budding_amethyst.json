@@ -1,0 +1,17 @@
+{
+    "parent": "minecraft:block/budding_amethyst",
+    "loader": "cwi:model_layers",
+    "transform": "identity",
+    "children": {
+        "base": {
+            "parent": "minecraft:block/budding_amethyst"
+        },
+        "infection": {
+            "parent": "kubejs:block/crystal_infected_overlay"
+        }
+    },
+    "item_render_order": [
+        "base",
+        "infection"
+    ]
+}

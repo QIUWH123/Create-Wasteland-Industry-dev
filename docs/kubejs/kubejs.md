@@ -567,6 +567,21 @@ even though the block IDs use `cwi:`. No Geode Plus code or artwork is reused.
 Keep the authored budding-echo animation and its metadata when changing other
 family assets.
 
+The pack's `assets/cwi/models/block/infected_budding_amethyst.json` and
+`infected_budding_quartz.json` overrides combine the ordinary budding model with
+the shared `assets/kubejs/models/block/crystal_infected_overlay.json` model.
+Core's `cwi:model_layers` loader renders the base first and the infection second;
+native item models inherit the same layers. The shared cutout overlay uses
+`crystal_infected_overlay.png` with its existing five-frame animation,
+interpolation and emissive metadata. The base retains ordinary lighting.
+Core build `20261116060644` or later supplies this loader; restart after installing
+it, then resource reload applies later model/texture changes. These native blocks
+are not re-registered, and no separate complete infected PNGs are needed.
+Offline checks confirm native parsing, parent resolution, generated quartz base
+and shared sprite loading. Full baking stopped at missing client render-type
+initialization in the standalone harness; block/item appearance remains unverified
+in game. That harness limitation is not evidence of an in-game rendering failure.
+
 Quartz attempts one randomly chosen face with probability `0.2` per source
 random tick; echo uses `1 / 15`. These are attempts, not guaranteed advances or
 wall-clock growth periods. Native stage defaults supply six-direction placement,
