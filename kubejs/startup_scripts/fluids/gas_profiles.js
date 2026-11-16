@@ -75,7 +75,6 @@ const cwiGasProfiles = {
 // Syngas Represents Carbon Monoxide And Hydrogen Without An Exact Mixture Ratio
     syngas: { buoyancy: 0.6, hazard: 'syngas' },
 
-// Existing Mod Fluids Retain Their Registrations
     air: {
         buoyancy: 0,
         oxygenFraction: 0.2095,
@@ -90,9 +89,6 @@ const cwiGasProfiles = {
 // The Asphyxiant Fallback Omits Possible Wood Gas CO Toxicity; Separate Streams Require Recipe And Fluid Changes
     bio_gas: { buoyancy: 0, hazard: 'asphyxiant' }
 }
-
-// Older Installed Core Keeps Its Presets Until The Updated Jar Is Installed
-let cwiScriptedGases = false
 
 function configureCwiGas(gas, name) {
     const profile = cwiGasProfiles[name]
@@ -115,7 +111,6 @@ function configureCwiGas(gas, name) {
         gas.oxygenFraction(profile.oxygenFraction === undefined ? 0 : profile.oxygenFraction)
     }
 
-    if (!cwiScriptedGases && ['chlorine', 'ammonia', 'hydrogen_sulfide', 'carbon_dioxide'].includes(name)) return
     if (profile.hazard === 'none') return
 
 // Preserve The Existing CO2 Rules Alongside Core's Shared Oxygen Availability
@@ -320,32 +315,3 @@ function configureCwiGas(gas, name) {
 
     throw new Error(`Unknown CWI Gas Hazard: ${profile.hazard}`)
 }
-
-CwiEvents.gases(event => {
-    cwiScriptedGases = typeof event.alias === 'function'
-
-// Explicit Saved Cloud Aliases Preserve Both Previous Save Formats
-    if (cwiScriptedGases) {
-        for (const name of ['chlorine', 'ammonia', 'hydrogen_sulfide', 'carbon_dioxide']) {
-            event.alias(`cwi:${name}`, `kubejs:${name}`)
-        }
-
-        if (Platform.isLoaded('tfmg')) {
-            event.alias('tfmg:carbon_dioxide', 'kubejs:carbon_dioxide')
-        }
-    }
-
-    if (Platform.isLoaded('tfmg')) {
-        event.modify('tfmg:air', gas => {
-            configureCwiGas(gas, 'air')
-            gas.color(0xffffff)
-        })
-    }
-
-    if (Platform.isLoaded('ratatouille')) {
-        event.modify('ratatouille:bio_gas', gas => {
-            configureCwiGas(gas, 'bio_gas')
-            gas.color(0xffffff)
-        })
-    }
-})

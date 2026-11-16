@@ -6,7 +6,7 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['500x kubejs:condensed_air', 'minecraft:ice'],
-            ['minecraft:blue_ice', '1000x tfmg:air'],
+            ['minecraft:blue_ice', '1000x kubejs:air'],
             200
         )
         .set('min_size', 1)

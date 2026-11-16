@@ -37,7 +37,7 @@ ServerEvents.recipes(function (event) {
         ['ratatouille:compost_mass', '100x createdieselgenerators:plant_oil', 'kubejs:putrelys_sporogenes'],
         [
             'ratatouille:compost_residue',
-            '50x ratatouille:bio_gas',
+            '50x kubejs:bio_gas',
             '100x ratatouille:compost_tea',
             'kubejs:putrelys_sporogenes'
         ],
@@ -49,7 +49,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['ratatouille:compost_residue', 'kubejs:putrelys_sporogenes'],
-        ['kubejs:peat', '25x ratatouille:bio_gas', 'kubejs:putrelys_sporogenes'],
+        ['kubejs:peat', '25x kubejs:bio_gas', 'kubejs:putrelys_sporogenes'],
         1200,
         undefined,
         ['basin', 'bulk']

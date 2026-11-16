@@ -77,7 +77,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['ratatouille:compost_mass', '100x createdieselgenerators:plant_oil'],
-        ['ratatouille:compost_residue', '50x ratatouille:bio_gas', '100x ratatouille:compost_tea'],
+        ['ratatouille:compost_residue', '50x kubejs:bio_gas', '100x ratatouille:compost_tea'],
         2400,
         undefined,
         ['basin', 'bulk']
@@ -87,7 +87,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['#minecraft:logs'],
-        ['kubejs:charcoal_powder', '200x kubejs:wood_vinegar', '75x ratatouille:bio_gas'],
+        ['kubejs:charcoal_powder', '200x kubejs:wood_vinegar', '75x kubejs:bio_gas'],
         1800,
         'heated',
         ['bulk']
@@ -100,7 +100,7 @@ ServerEvents.recipes(function (event) {
             'kubejs:dark_ash',
             CreateItem.of(Item.of('kubejs:dark_ash'), 0.5),
             '60x kubejs:wood_vinegar',
-            '30x ratatouille:bio_gas'
+            '30x kubejs:bio_gas'
         ],
         1200,
         'heated',
@@ -110,7 +110,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['createdieselgenerators:chip_wood_block'],
-        ['kubejs:dark_ash', '30x kubejs:wood_vinegar', '15x ratatouille:bio_gas'],
+        ['kubejs:dark_ash', '30x kubejs:wood_vinegar', '15x kubejs:bio_gas'],
         900,
         'heated',
         ['bulk']

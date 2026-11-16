@@ -47,7 +47,11 @@ ServerEvents.tags('fluid', event => {
     event.removeAll('minecraft:water')
 })
 
-// Gas Profiles And Machine Phase Tags Are Separate
+// Canonical Gas Fluids
 ServerEvents.tags('fluid', event => {
-    event.add('cwi:gases', ['ratatouille:bio_gas', 'ratatouille:flowing_bio_gas'])
+    event.remove('c:air', ['tfmg:air', 'tfmg:flowing_air'])
+    event.remove('c:bio_gas', ['ratatouille:bio_gas', 'ratatouille:flowing_bio_gas'])
+    event.remove('cwi:gases', ['tfmg:air', 'tfmg:flowing_air'])
+    event.add('c:bio_gas', ['kubejs:bio_gas', 'kubejs:flowing_bio_gas'])
+    event.add('c:air', ['kubejs:air', 'kubejs:flowing_air'])
 })

@@ -70,6 +70,8 @@ RecipeViewerEvents.removeEntries('item', event => {
         'fluid:quicksand_bucket',
         'fluid:slime_fluid_bucket',
         'createaddition:seed_oil_bucket',
+        'ratatouille:bio_gas_bucket',
+        'tfmg:air_bucket',
         'sophisticatedcore:xp_bucket'
     ]
 
@@ -85,6 +87,10 @@ RecipeViewerEvents.removeEntries('fluid', event => {
         'fluid:quicksand',
         'fluid:slime_fluid',
         'createaddition:seed_oil',
+        'ratatouille:bio_gas',
+        'ratatouille:flowing_bio_gas',
+        'tfmg:air',
+        'tfmg:flowing_air',
         'sophisticatedcore:xp_still'
     ]
 

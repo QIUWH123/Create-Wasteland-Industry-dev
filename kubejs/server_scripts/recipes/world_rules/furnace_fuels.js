@@ -16,6 +16,7 @@ ServerEvents.generateData('after_mods', event => {
         'create:blaze_cake',
         'create:creative_blaze_cake',
         'createmetallurgy:coke',
+        'kubejs:bio_gas_bucket',
         'ratatouille:bio_gas_bucket'
     ]
 

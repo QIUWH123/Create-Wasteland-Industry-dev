@@ -74,7 +74,7 @@ ServerEvents.recipes(event => {
             [
                 Fluid('900x kubejs:molten_pig_iron'),
                 'kubejs:limestone_powder',
-                Fluid('1500x tfmg:air'),
+                Fluid('1500x kubejs:air'),
                 Fluid(molten('silicon', 5))
             ]
         )

@@ -240,5 +240,7 @@ global.gases = [
     ['dry_gas', 0xc0c0c0],
     ['cracked_gas', 0xc8c0b0],
     ['natural_gas_depleted', 0xc8d0c8],
-    ['syngas', 0xb09070]
+    ['syngas', 0xb09070],
+    ['air', 0xffffff],
+    ['bio_gas', 0xffffff]
 ]
