@@ -2,8 +2,8 @@
 
 // Fluid Hazard Settings
 
-ServerEvents.recipes(event => {
-    const recipeId = id => id.replace(':', '/')
+CwiEvents.hazards(event => {
+    const hazardId = id => id.replace(':', '/')
     const hasFluid = id => Fluid.exists(id)
 
     const molten = [
@@ -31,13 +31,14 @@ ServerEvents.recipes(event => {
         'kubejs:molten_glass'
     ]
     molten.filter(hasFluid).forEach(fluid => {
-        event.recipes.cwi
-            .fluid_hazard(fluid, 7)
+        const id = `cwi:world/molten/${hazardId(fluid)}`
+        event.hazard(id)
+            .damage(7)
             .interval(10)
             .damageType('minecraft:lava')
             .fireTicks(60)
             .effects([{ id: 'minecraft:slowness', duration: 10, amplifier: 6 }])
-            .id(`cwi:world/molten/${recipeId(fluid)}`)
+        event.fluid(fluid).hazard(id)
     })
     const acids = [
         ['kubejs:redstone_acid', 3],
@@ -54,14 +55,11 @@ ServerEvents.recipes(event => {
     acids
         .filter(([fluid]) => hasFluid(fluid))
         .forEach(([fluid, damage]) => {
-            event.recipes.cwi
-                .fluid_hazard(fluid, damage)
+            const id = `cwi:world/acid/${hazardId(fluid)}`
+            event.hazard(id)
+                .damage(damage)
                 .interval(10)
                 .damageType('minecraft:magic')
-                .effects([
-                    { id: 'biomancy:armor_shred', duration: 100, amplifier: 1 },
-                    { id: 'biomancy:corrosive', duration: 20, amplifier: 1 }
-                ])
-                .id(`cwi:world/acid/${recipeId(fluid)}`)
+            event.fluid(fluid).hazard(id)
         })
 })

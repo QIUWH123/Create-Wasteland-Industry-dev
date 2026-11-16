@@ -2,25 +2,21 @@
 
 // Inventory Hazard Settings
 
-ServerEvents.recipes(event => {
-    event.recipes.cwi
-        .inventory_hazard('#cwi:hot_items', 1)
+CwiEvents.hazards(event => {
+    event.hazard('cwi:world/hot_items')
+        .damage(1)
         .interval(10)
         .damageType('minecraft:in_fire')
-        .id('cwi:world/hot_items')
-    event.recipes.cwi
-        .toxin_exposure('#cwi:neurotoxin', 'clanginghowl:neurotoxin')
-        .additionalInput('#cwi:neurotoxin_lv2')
-        .additionalWeight(9)
+    event.inventory('#cwi:hot_items').hazard('cwi:world/hot_items')
+
+    event.hazard('cwi:lead_poisoning')
+        .effect('cwi:neurotoxin')
         .interval(10)
+        .accumulation()
         .retention(0.85)
-        .scale(0.02)
-        .threshold(1.5)
+        .effectThresholds([1.5, 2.5, 4, 6])
         .stateKey('neurotoxinAmount')
-        .duration(11)
-        .meleeChance(0.2)
-        .meleeDuration(100)
-        .strongMeleeChance(0.4)
-        .strongMeleeDuration(200)
-        .id('cwi:world/neurotoxin')
+    event.inventory('#cwi:neurotoxin').hazard('cwi:lead_poisoning', 0.02)
+    event.inventory('#cwi:neurotoxin_lv2').hazard('cwi:lead_poisoning', 0.2)
+    event.melee('#cwi:neurotoxin').hazard('cwi:lead_poisoning', 0.8).chance(0.2)
 })

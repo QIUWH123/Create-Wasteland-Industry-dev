@@ -48,10 +48,10 @@ StartupEvents.registry('item', event => {
 
         if (name === 'lead_hammer') {
             hammer.afterImpact(impact => {
-            // The Original Neurotoxin Requires Its Effect Provider To Be Installed
+            // Apply Core Neurotoxin After A Successful Impact
 
                 let effect = $HammerRegistries.MOB_EFFECT.getHolder(
-                    $HammerResourceLocation.parse('clanginghowl:neurotoxin')
+                    $HammerResourceLocation.parse('cwi:neurotoxin')
                 )
                 if (effect.isEmpty()) return
 
