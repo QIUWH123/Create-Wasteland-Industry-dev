@@ -511,6 +511,7 @@ the current camelCase names listed below.
 | `global.oreTypes` | Existing ore variant/drop/crushed/powder definitions consumed by compatibility processing |
 | `global.microbes` | Species name/colors and `variants` with trait, time, count and ordered deploying/filling `steps`; incubator recipes and item families |
 | `global.apples` | Material apple definitions and their normal/charged/enchanted food effects; see [foods.js](../../kubejs/startup_scripts/items/foods.js) |
+| `global.crystalFamilies` | Quartz/echo `cwi:` IDs, ordered stages, shard products and growth rates; [crystal declarations](../../kubejs/startup_scripts/data/crystals.js) |
 | `global.hammers` | Native hammer material stats, tiers and cooldowns; [Core API](../core_mods/core/CWI_CORE_API.md) |
 | `global.pipePileDefinitions`, `global.frameMaterials`, `global.variantSettings`, `global.colors` | Generated building shapes, frame material lists and variants; definitions alone do not imply independent mechanics |
 | `global.moltenMetals`, `specialFluids`, `thickFluids`, `thinFluids`, `normalFluids`, `chemicalFluids`, `gases` | Ordered fluid-family definitions consumed by [Fluid Registry](../../kubejs/startup_scripts/fluids/registry.js) |
@@ -549,6 +550,54 @@ four stones. Existing quartzite deepslate, mossy/crystalized phyllite and
 acidified darkslate are separate pack blocks with existing consumers.
 A texture namespace is a resource lookup, not proof that the named mod or
 worldgen exists; some retained stone assets refer to `tfc:` resources.
+
+### Quartz And Echo Crystal Families
+
+Pack [family data](../../kubejs/startup_scripts/data/crystals.js) and
+[registrations](../../kubejs/startup_scripts/blocks/crystals.js) own eleven
+canonical `cwi:` blocks and their items. Each family contains a budding source,
+small/medium/large buds and a mature `quartz_crystal` or `echo_crystal`.
+Only quartz has a solid crystal block; echo formations use vanilla sculk.
+Core supplies the unprefixed `budding` and `crystal_cluster`
+builder types; definitions remain outside CBJS.
+
+The eleven crystal-family textures live directly under
+`kubejs/assets/kubejs/textures/block/`. Their references use `kubejs:block/...`
+even though the block IDs use `cwi:`. No Geode Plus code or artwork is reused.
+Keep the authored budding-echo animation and its metadata when changing other
+family assets.
+
+Quartz attempts one randomly chosen face with probability `0.2` per source
+random tick; echo uses `1 / 15`. These are attempts, not guaranteed advances or
+wall-clock growth periods. Native stage defaults supply six-direction placement,
+support checks, waterlogging, collision shapes and light levels 1/2/4/5. Both
+sources permit growth into suitable water. Optional growth sounds, particles and
+effects are unset; the former echo Darkness pulses are not reproduced.
+
+Core's default cluster loot supplies Silk Touch collection, four shard products
+with a maximum-harvest tool plus native Fortune scaling, or two without that
+tool. [Pack loot rules](../../kubejs/server_scripts/loot/crystals.js) replace only
+the amethyst product with vanilla quartz or echo shards, preserving the rolled
+count and explosion behavior. Budding sources do not drop themselves. Solids
+require the family's configured stone/iron harvest tier. Small/medium/large buds
+retain Silk Touch-only collection.
+
+Crystal blocks and items use only `cwi:`. The former `cwi_worldgen:` crystal
+registrations, translation overrides and recipe-viewer compatibility script
+have been removed at the author's request. Old saved blocks/items using those
+IDs are not migrated or retained. The echo solid block is also absent.
+Worldgen's own feature/structure serializer IDs keep their native namespace;
+they are separate from the pack's crystal block IDs.
+
+Existing quartz crafting, polishing, Crystallum infection and spout-catalysis
+routes now use the canonical family, retaining their prior quantities and
+settings. Core alone registers `cwi:infected_budding_quartz` and targets the new
+canonical quartz stages. Powder-to-vanilla-quartz fermentation remains separate.
+No echo infection/catalysis recipe or natural quartz placement is introduced.
+Worldgen owns the independently implemented geodes/spires and uses canonical IDs
+for new placements. Restart after registration changes; ordinary server reloads
+only rebuild the recipe/loot portions. Isolated script/native checks are distinct
+from saved-world and visual acceptance.
 
 ### Fluid Family Helpers
 

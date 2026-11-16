@@ -118,5 +118,16 @@
   "menu.cwi.singleplayer": "单人游戏",
   "menu.cwi.multiplayer": "多人游戏",
   "menu.cwi.option": "选项",
-  "menu.cwi.quit": "退出游戏"
+  "menu.cwi.quit": "退出游戏",
+  "block.cwi.budding_quartz": "石英母岩",
+  "block.cwi.small_quartz_bud": "小型石英晶芽",
+  "block.cwi.medium_quartz_bud": "中型石英晶芽",
+  "block.cwi.large_quartz_bud": "大型石英晶芽",
+  "block.cwi.quartz_crystal": "石英晶簇",
+  "block.cwi.quartz_crystal_block": "石英晶体块",
+  "block.cwi.budding_echo": "回响母岩",
+  "block.cwi.small_echo_bud": "小型回响晶芽",
+  "block.cwi.medium_echo_bud": "中型回响晶芽",
+  "block.cwi.large_echo_bud": "大型回响晶芽",
+  "block.cwi.echo_crystal": "回响晶簇"
 }

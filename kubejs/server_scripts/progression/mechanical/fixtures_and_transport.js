@@ -48,11 +48,9 @@ ServerEvents.recipes(event => {
         B: 'create:chute'
     })
 
-    if (Platform.isLoaded('geode_plus')) {
-        event.shaped('geode_plus:nether_quartz_crystal_block', ['AA', 'AA'], {
-            A: 'minecraft:quartz'
-        })
-    }
+    event.shaped('cwi:quartz_crystal_block', ['AA', 'AA'], {
+        A: 'minecraft:quartz'
+    })
 
     event.shaped('2x minecraft:oak_trapdoor', ['AAA', 'AAA'], {
         A: 'createdieselgenerators:chip_wood_block'

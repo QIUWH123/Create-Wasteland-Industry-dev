@@ -1,7 +1,6 @@
 // priority: 6694
 
 ServerEvents.recipes(function (event) {
-    const buddingNamespace = Platform.isLoaded('cwi') ? 'cwi' : 'kubejs'
 
 // Crystallum Coccus
     addFermentingRecipes(
@@ -12,7 +11,7 @@ ServerEvents.recipes(function (event) {
             'minecraft:budding_amethyst',
             'kubejs:crystallum_coccus'
         ],
-        [`${buddingNamespace}:infected_budding_amethyst`],
+        ['cwi:infected_budding_amethyst'],
         2400,
         'heated',
         ['basin', 'bulk']
@@ -23,10 +22,10 @@ ServerEvents.recipes(function (event) {
         [
             '1000x kubejs:redstone_acid',
             '1000x kubejs:caustic_soda',
-            'geode_plus:budding_nether_quartz',
+            'cwi:budding_quartz',
             'kubejs:crystallum_coccus'
         ],
-        [`${buddingNamespace}:infected_budding_quartz`],
+        ['cwi:infected_budding_quartz'],
         2400,
         'heated',
         ['basin', 'bulk']

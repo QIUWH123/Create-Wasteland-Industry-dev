@@ -28,23 +28,23 @@ ServerEvents.recipes(event => {
             ]
         ],
         [
-            'geode_plus:budding_nether_quartz',
+            'cwi:budding_quartz',
             1,
             [
-                'geode_plus:small_nether_quartz_bud',
-                'geode_plus:medium_nether_quartz_bud',
-                'geode_plus:large_nether_quartz_bud',
-                'geode_plus:nether_quartz_crystal'
+                'cwi:small_quartz_bud',
+                'cwi:medium_quartz_bud',
+                'cwi:large_quartz_bud',
+                'cwi:quartz_crystal'
             ]
         ],
         [
             'cwi:infected_budding_quartz',
             2,
             [
-                'geode_plus:small_nether_quartz_bud',
-                'geode_plus:medium_nether_quartz_bud',
-                'geode_plus:large_nether_quartz_bud',
-                'geode_plus:nether_quartz_crystal'
+                'cwi:small_quartz_bud',
+                'cwi:medium_quartz_bud',
+                'cwi:large_quartz_bud',
+                'cwi:quartz_crystal'
             ]
         ]
     ]

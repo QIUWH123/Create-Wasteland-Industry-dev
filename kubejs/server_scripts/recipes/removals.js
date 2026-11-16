@@ -452,10 +452,6 @@ ServerEvents.recipes(event => {
 
         'ftbquests:loot_crate_opener',
 
-    // Geode Plus
-
-        'geode_plus:nether_quartz_crystal_block',
-
     // Miners Delight
 
         'minersdelight:copper_pot',
