@@ -8,7 +8,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.47),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.23),
-            { id: 'biomancy:stone_powder', chance: 0.13 },
+            { id: 'kubejs:lithic_powder', chance: 0.13 },
             'kubejs:acidolys_bacillus'
         ],
         500,
@@ -22,7 +22,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.47),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.23),
-            { id: 'biomancy:stone_powder', chance: 0.13 },
+            { id: 'kubejs:lithic_powder', chance: 0.13 },
             'kubejs:acidolys_bacillus'
         ],
         750,
@@ -36,7 +36,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.47),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.23),
-            { id: 'biomancy:stone_powder', chance: 0.13 },
+            { id: 'kubejs:lithic_powder', chance: 0.13 },
             'kubejs:acidolys_bacillus'
         ],
         1000,
@@ -50,7 +50,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.67),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.33),
-            { id: 'biomancy:stone_powder', chance: 0.17 },
+            { id: 'kubejs:lithic_powder', chance: 0.17 },
             'kubejs:acidolys_bacillus'
         ],
         500,
@@ -64,7 +64,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.67),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.33),
-            { id: 'biomancy:stone_powder', chance: 0.17 },
+            { id: 'kubejs:lithic_powder', chance: 0.17 },
             'kubejs:acidolys_bacillus'
         ],
         750,
@@ -78,7 +78,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.67),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.33),
-            { id: 'biomancy:stone_powder', chance: 0.17 },
+            { id: 'kubejs:lithic_powder', chance: 0.17 },
             'kubejs:acidolys_bacillus'
         ],
         1000,
@@ -92,7 +92,7 @@ ServerEvents.recipes(function (event) {
         [
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.67),
             CreateItem.of(Item.of('kubejs:flint_powder'), 0.33),
-            { id: 'biomancy:stone_powder', chance: 0.17 },
+            { id: 'kubejs:lithic_powder', chance: 0.17 },
             'kubejs:acidolys_bacillus'
         ],
         1250,
@@ -105,7 +105,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', '4x kubejs:schist_powder'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.5),
-            { id: 'biomancy:stone_powder', chance: 0.2 },
+            { id: 'kubejs:lithic_powder', chance: 0.2 },
             CreateItem.of(Item.of(powder('iron')), 0.15),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -120,7 +120,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:schist_gravel'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.5),
-            { id: 'biomancy:stone_powder', chance: 0.2 },
+            { id: 'kubejs:lithic_powder', chance: 0.2 },
             CreateItem.of(Item.of(powder('iron')), 0.15),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -135,7 +135,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:cobbled_schist'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.5),
-            { id: 'biomancy:stone_powder', chance: 0.2 },
+            { id: 'kubejs:lithic_powder', chance: 0.2 },
             CreateItem.of(Item.of(powder('iron')), 0.15),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -150,7 +150,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:schist'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.5),
-            { id: 'biomancy:stone_powder', chance: 0.2 },
+            { id: 'kubejs:lithic_powder', chance: 0.2 },
             CreateItem.of(Item.of(powder('iron')), 0.15),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -165,7 +165,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', '4x kubejs:gneiss_powder'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.8),
-            { id: 'biomancy:stone_powder', chance: 0.1 },
+            { id: 'kubejs:lithic_powder', chance: 0.1 },
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -180,7 +180,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:gneiss_gravel'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.8),
-            { id: 'biomancy:stone_powder', chance: 0.1 },
+            { id: 'kubejs:lithic_powder', chance: 0.1 },
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -195,7 +195,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:cobbled_gneiss'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.8),
-            { id: 'biomancy:stone_powder', chance: 0.1 },
+            { id: 'kubejs:lithic_powder', chance: 0.1 },
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -210,7 +210,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:gneiss'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.8),
-            { id: 'biomancy:stone_powder', chance: 0.1 },
+            { id: 'kubejs:lithic_powder', chance: 0.1 },
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('nickel')), 0.1),
             'kubejs:acidolys_bacillus'
@@ -225,7 +225,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', '4x kubejs:rhyolite_powder'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.9),
-            { id: 'biomancy:stone_powder', chance: 0.05 },
+            { id: 'kubejs:lithic_powder', chance: 0.05 },
             CreateItem.of(Item.of(powder('lithium')), 0.05),
             'kubejs:acidolys_bacillus'
         ],
@@ -239,7 +239,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:rhyolite_gravel'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.9),
-            { id: 'biomancy:stone_powder', chance: 0.05 },
+            { id: 'kubejs:lithic_powder', chance: 0.05 },
             CreateItem.of(Item.of(powder('lithium')), 0.05),
             'kubejs:acidolys_bacillus'
         ],
@@ -253,7 +253,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:cobbled_rhyolite'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.9),
-            { id: 'biomancy:stone_powder', chance: 0.05 },
+            { id: 'kubejs:lithic_powder', chance: 0.05 },
             CreateItem.of(Item.of(powder('lithium')), 0.05),
             'kubejs:acidolys_bacillus'
         ],
@@ -267,7 +267,7 @@ ServerEvents.recipes(function (event) {
         ['kubejs:acidolys_bacillus', 'kubejs:rhyolite'],
         [
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.9),
-            { id: 'biomancy:stone_powder', chance: 0.05 },
+            { id: 'kubejs:lithic_powder', chance: 0.05 },
             CreateItem.of(Item.of(powder('lithium')), 0.05),
             'kubejs:acidolys_bacillus'
         ],
@@ -336,7 +336,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', '4x kubejs:conglomerate_powder'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.2),
             'kubejs:acidolys_bacillus'
@@ -350,7 +350,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:conglomerate_gravel'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.2),
             'kubejs:acidolys_bacillus'
@@ -364,7 +364,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:cobbled_conglomerate'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.2),
             'kubejs:acidolys_bacillus'
@@ -378,7 +378,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:conglomerate'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of('kubejs:quartz_powder'), 0.2),
             'kubejs:acidolys_bacillus'
@@ -448,7 +448,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', '4x kubejs:darkslate_powder'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('copper')), 0.1),
@@ -463,7 +463,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:darkslate_gravel'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('copper')), 0.1),
@@ -478,7 +478,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:cobbled_darkslate'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('copper')), 0.1),
@@ -493,7 +493,7 @@ ServerEvents.recipes(function (event) {
         event,
         ['kubejs:acidolys_bacillus', 'kubejs:darkslate'],
         [
-            { id: 'biomancy:stone_powder', chance: 0.5 },
+            { id: 'kubejs:lithic_powder', chance: 0.5 },
             CreateItem.of(Item.of('kubejs:clay_powder'), 0.3),
             CreateItem.of(Item.of(powder('iron')), 0.2),
             CreateItem.of(Item.of(powder('copper')), 0.1),

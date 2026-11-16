@@ -8,7 +8,6 @@ ServerEvents.tags('item', event => {
 
 // StringMaterials
     event.add('cwi:string', ['tfmg:synthetic_string', 'minecraft:string'])
-    if (hasBiomancy) event.add('cwi:string', 'biomancy:mob_sinew')
 
 // RubberBlock
     event.add('cwi:rubber_blocks', ['kubejs:rubber_block', 'kubejs:industrial_rubber_block'])

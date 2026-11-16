@@ -1,8 +1,6 @@
 // priority: 5900
 
 ServerEvents.recipes(event => {
-    const hasBiomancy = Platform.isLoaded('biomancy')
-
     event.recipes.create.mixing(
         ['kubejs:glass_batch', 'kubejs:soda_powder', 'kubejs:limestone_powder'],
         ['2x minecraft:sand', 'kubejs:soda_powder', 'kubejs:limestone_powder']
@@ -14,14 +12,13 @@ ServerEvents.recipes(event => {
             ['kubejs:heated_glass', '100x kubejs:molten_saltpeter']
         )
         .processingTime(800)
-    if (hasBiomancy)
-        event.recipes.create
-            .mixing('100x kubejs:molten_saltpeter', [
-                'biomancy:stone_powder',
-                '100x kubejs:molten_potassium_sodium_nitrate'
-            ])
-            .processingTime(800)
-            .heatRequirement('superheated')
+    event.recipes.create
+        .mixing('100x kubejs:molten_saltpeter', [
+            'kubejs:lithic_powder',
+            '100x kubejs:molten_potassium_sodium_nitrate'
+        ])
+        .processingTime(800)
+        .heatRequirement('superheated')
 
     event.smelting('kubejs:sintered_glass_blank', 'kubejs:glass_batch')
     event.blasting('kubejs:sintered_glass_blank', 'kubejs:glass_batch')
@@ -83,18 +80,16 @@ ServerEvents.recipes(event => {
         .set('allowed_vat_types', ['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
         .set('machines', [])
 
-    if (hasBiomancy) {
-        event.recipes.tfmg
-            .vat_machine_recipe(
-                ['100x kubejs:molten_saltpeter'],
-                ['100x kubejs:molten_potassium_sodium_nitrate', 'biomancy:stone_powder'],
-                600
-            )
-            .set('min_size', 1)
-            .set('allowed_vat_types', ['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
-            .set('machines', [])
-            .set('heat_level', 3)
-    }
+    event.recipes.tfmg
+        .vat_machine_recipe(
+            ['100x kubejs:molten_saltpeter'],
+            ['100x kubejs:molten_potassium_sodium_nitrate', 'kubejs:lithic_powder'],
+            600
+        )
+        .set('min_size', 1)
+        .set('allowed_vat_types', ['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
+        .set('machines', [])
+        .set('heat_level', 3)
 
     event.recipes.create.milling(
         [

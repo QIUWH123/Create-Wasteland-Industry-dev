@@ -24,6 +24,7 @@ StartupEvents.registry('item', event => {
     event.create('nylon_salt_crystal')
     event.create('carborundum')
     event.create('ash_brick')
+    event.create('bone_fragments')
     event.create('fat')
     event.create('yeast_paste')
     event.create('quality_tool_handle')

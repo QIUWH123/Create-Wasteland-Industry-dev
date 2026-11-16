@@ -1,8 +1,6 @@
 // priority: 7281
 
 ServerEvents.recipes(event => {
-    const hasBiomancy = Platform.isLoaded('biomancy')
-
 // Crushing
 
     event.recipes.create.crushing(
@@ -35,17 +33,15 @@ ServerEvents.recipes(event => {
         CreateItem.of(Item.of('kubejs:muddy_bamboo'), 0.17),
         CreateItem.of(Item.of('kubejs:nitrofix_rhizobium'), 0.11)
     ]
-    if (hasBiomancy) {
-        claySedimentOutputs.push(CreateItem.of(Item.of('biomancy:bone_fragments'), 0.73))
-        drySedimentOutputs.push(
-            CreateItem.of(Item.of('biomancy:stone_powder'), 0.27),
-            CreateItem.of(Item.of('biomancy:bone_fragments'), 0.43)
-        )
-        wetSedimentOutputs.push(
-            CreateItem.of(Item.of('biomancy:stone_powder'), 0.57),
-            CreateItem.of(Item.of('biomancy:bone_fragments'), 0.43)
-        )
-    }
+    claySedimentOutputs.push(CreateItem.of(Item.of('kubejs:bone_fragments'), 0.73))
+    drySedimentOutputs.push(
+        CreateItem.of(Item.of('kubejs:lithic_powder'), 0.27),
+        CreateItem.of(Item.of('kubejs:bone_fragments'), 0.43)
+    )
+    wetSedimentOutputs.push(
+        CreateItem.of(Item.of('kubejs:lithic_powder'), 0.57),
+        CreateItem.of(Item.of('kubejs:bone_fragments'), 0.43)
+    )
     event.recipes.create.crushing(claySedimentOutputs, 'kubejs:claystone_biological_sediment')
     event.recipes.create.crushing(drySedimentOutputs, 'kubejs:dry_biological_sediment')
     event.recipes.create.crushing(wetSedimentOutputs, 'kubejs:wet_biological_sediment')

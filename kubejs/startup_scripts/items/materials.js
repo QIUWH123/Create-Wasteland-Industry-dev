@@ -63,6 +63,7 @@ StartupEvents.registry('item', event => {
     const darkColorPowders = []
 
     const powders = [
+        'lithic_powder',
         'bone_powder',
         'quartz_powder',
         'fluorite_powder',

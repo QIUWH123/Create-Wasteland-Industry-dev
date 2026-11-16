@@ -6,7 +6,7 @@ const DARK_ASH_BIOMES = [
 ]
 
 const ash = 'kubejs:ash'
-const boneFragments = Platform.isLoaded('biomancy') ? 'biomancy:bone_fragments' : 'minecraft:bone'
+const boneFragments = 'kubejs:bone_fragments'
 const GRENADE = [
     LootEntry.of('tfmg:copper_grenade').withWeight(100),
     LootEntry.of('tfmg:zinc_grenade').withWeight(100),

@@ -1,8 +1,6 @@
 // priority: 7294
 
 ServerEvents.recipes(event => {
-    const hasBiomancy = Platform.isLoaded('biomancy')
-
 // Mixing
 
     event.recipes.create
@@ -29,6 +27,5 @@ ServerEvents.recipes(event => {
         'minecraft:dirt',
         '250x minecraft:water'
     ])
-    if (hasBiomancy)
-        event.recipes.create.mixing('3x minecraft:bone_meal', ['2x kubejs:bone_powder', 'biomancy:stone_powder'])
+    event.recipes.create.mixing('3x minecraft:bone_meal', ['2x kubejs:bone_powder', 'kubejs:lithic_powder'])
 })

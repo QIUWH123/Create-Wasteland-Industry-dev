@@ -1,7 +1,6 @@
 // priority: 6699
 
 ServerEvents.recipes(function (event) {
-    const buddingNamespace = Platform.isLoaded('cwi') ? 'cwi' : 'kubejs'
 
 // General Recipes
     addFermentingRecipes(
@@ -46,7 +45,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['500x kubejs:raw_brine'],
-        ['3x ratatouille:salt', 'biomancy:stone_powder'],
+        ['3x ratatouille:salt', 'kubejs:lithic_powder'],
         300,
         'heated',
         ['basin', 'bulk']
@@ -55,7 +54,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['500x kubejs:alkaline_brine'],
-        ['2x ratatouille:salt', 'kubejs:soda_powder', 'biomancy:stone_powder'],
+        ['2x ratatouille:salt', 'kubejs:soda_powder', 'kubejs:lithic_powder'],
         300,
         'heated',
         ['basin', 'bulk']
@@ -64,7 +63,7 @@ ServerEvents.recipes(function (event) {
     addFermentingRecipes(
         event,
         ['500x minecraft:water'],
-        [CreateItem.of(Item.of('ratatouille:salt'), 0.13), { id: 'biomancy:stone_powder', chance: 0.6 }],
+        [CreateItem.of(Item.of('ratatouille:salt'), 0.13), { id: 'kubejs:lithic_powder', chance: 0.6 }],
         300,
         'heated',
         ['basin', 'bulk']
