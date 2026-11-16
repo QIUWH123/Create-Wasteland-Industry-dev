@@ -190,8 +190,8 @@ native contract. Registering replacement blocks does not migrate old saved IDs.
 
 FluidJS, KubeJS Additions, MBD2 and the old `JEIAddedEvents` bridge are absent.
 Do not copy their 1.20.1 APIs into new scripts. Old `ForgeEvents` examples are
-commented historical code. Guarded recipe branches for Biomancy, Geode Plus,
-Ad Astra and other absent mods do not install those mods or their API.
+commented historical code. Guarded recipe branches for Ad Astra and other
+absent mods do not install those mods or their API.
 
 The reference excludes optional Dank Storage/Extended Crafting schemas without
 installed targets, unused GUI widget internals, arbitrary rendering internals,
@@ -390,12 +390,10 @@ ingredients and native chance outputs. It returns no recipe. Its capacity
 calculation excludes registered raw fluid IDs and retains native fluid values,
 so mB quantities do not count as item slots.
 
-The generator skips item inputs from absent Biomancy or Geode Plus, removes
-their absent item outputs, and skips empty results. It also skips `bulk` variants
-above nine counted item inputs. This guard does not reduce quantities or split
-an oversized recipe. Optional outputs must remain unresolved strings or
-`{ id, chance }` data until this filter runs; constructing an absent item stack
-before filtering would lose the optional-mod behavior.
+The generator skips `bulk` variants above nine counted item inputs. This guard
+does not reduce quantities or split an oversized recipe. Its mineral and bone
+products use the pack's registered `kubejs:lithic_powder` and
+`kubejs:bone_fragments` items.
 
 Keep functions that generate a family, enforce a shared constraint or calculate
 pack data. Casting/melting loops, fermentation variants, storage/slab pairs and
@@ -640,30 +638,40 @@ fluid tag in a special definition is not automatically an item tag on its
 bucket. Heavy/chemical/normal are primarily family conventions; their names
 alone do not impose additional density or gameplay effects.
 
-Preserve `tfmg:air`, `tfmg:liquid_asphalt`, `tfmg:liquid_concrete`, and the
-selected crude/heavy oil IDs. Liquid silicon uses special art and participates
-in molten handling; molten slag also belongs there. Do not recreate the removed
-KubeJS air/asphalt/concrete duplicates, molten plastic, furnace gas or hot air.
+Use `kubejs:air` and `kubejs:bio_gas` for pack recipes and selected common tags.
+The former native fluids and buckets remain registered by their mods and are
+hidden from the recipe viewer. The old biogas bucket-emptying and native air
+bucket-filling recipes are removed;
+no conversion recipe or saved-fluid migration is supplied. TFMG's intake still
+outputs `tfmg:air` in Java. Core must change that output before the intake can
+supply the new air-consuming recipes; tag changes do not redirect it.
+
+Preserve `tfmg:liquid_asphalt`, `tfmg:liquid_concrete`, and the selected
+crude/heavy oil IDs. Liquid silicon uses special art and participates in molten
+handling; molten slag also belongs there. Do not recreate the removed KubeJS
+asphalt/concrete duplicates, molten plastic, furnace gas or hot air.
 
 ### Gas Profiles
 
 [Gas Profiles](../../kubejs/startup_scripts/fluids/gas_profiles.js) loads before
 fluid registration with its explicit order pin. Its startup-local definitions
-configure the existing 34 entries
-of `global.gases` through `registerGas`; it does not register a second fluid
-family. `CwiEvents.gases` configures the existing `tfmg:air` and
-`ratatouille:bio_gas` fluids. Restart to change these definitions.
+configure all 36 entries of `global.gases` through `registerGas`, including
+`kubejs:air` and `kubejs:bio_gas`. All use the fluid-builder `.gas(...)` path;
+the pack no longer registers a `CwiEvents.gases` handler or detects a separate
+scripted-gas API flag. The installed Core gas API is required. Restart to change
+these definitions.
 
 Core owns cloud transport, saving, pipe emissions, rule evaluation and protection. Startup scripts own all gas profiles and chemical rules. No
 JavaScript tick handler is needed. Buckets and tank/recipe identities remain;
 configured gases cannot be placed as world liquids. The existing
-`cwi:gasses` fluid tag still feeds Core's `cwi:gases` machine filter. Biogas
-source/flowing forms are added to `cwi:gases` separately; a profile alone does
-not add machine tags.
+`cwi:gasses` fluid tag still feeds Core's `cwi:gases` machine filter. Air and
+biogas now receive the same family tags through `registerGas`; a profile alone
+does not add machine tags. The selected `c:air` and `c:bio_gas` memberships use
+the new KubeJS source/flowing forms.
 
 | Profile group | Pack behavior |
 | --- | --- |
-| Chlorine, ammonia, hydrogen sulfide, carbon dioxide | Scripted damage/eye/dose rules for the first three; CO2 retains its existing symptoms/damage alongside shared oxygen. Script aliases and dose migration fields preserve old saves. |
+| Chlorine, ammonia, hydrogen sulfide, carbon dioxide | Existing scripted damage/eye/dose rules are retained; CO2 keeps its symptoms/damage alongside shared oxygen. Only H2S's optional legacy dose/ownership fields remain as migration data. |
 | Inert gases, simple hydrocarbons and unspecified refinery/biogas mixtures | Weakness from 0.75, slowness from 1, damage above 1.5; ordinary filtration cannot prevent this oxygen-displacement abstraction. |
 | Nitrogen dioxide, sulfur dioxide | Eye irritation from 0.1; respiratory damage above 0.05/0.1 respectively; native gas/eye protection applies. |
 | Benzene, toluene, xylene, butadiene | Acute weakness, nausea and eye irritation; severe exposure damages. These do not simulate chronic disease. |
@@ -685,9 +693,19 @@ intentionally invisible. Fluid tints remain product identification colors.
 
 Updated Core shares oxygen availability across all gases. `.oxygenFraction(1)` marks oxygen, `.oxygenFraction(0.2095)` marks air, and the default is zero. Toxin filtration cannot provide oxygen. The helper omits redundant scripted suffocation rules on that build; anesthetic/toxin rules remain independent. Ignition, oxygen consumption, explosions, reactions and corrosion remain unimplemented.
 
-The scripted-gas migration removes Java chemical presets and dedicated particle providers. `CwiEvents.gases` also exposes `event.alias(oldId, configuredFluidId)` to preserve cloud identity without registering fluids. H2S dose rules use optional `legacyKey`/`legacyOwnerKey` fields to import saved amount/ownership once. All protection stays on routes. See [Gas Pollution](../core_mods/core/GAS_POLLUTION.md) for exact API and validation status.
+Core exposes `CwiEvents.gases` and `event.alias(oldId, configuredFluidId)` for
+optional existing-fluid profiles and cloud aliases. The pack no longer uses
+that handler or declares aliases. Old `cwi:` chemical cloud IDs and native gas
+IDs formerly covered by aliases no longer resolve to configured profiles.
+H2S dose rules retain `legacyKey`/`legacyOwnerKey` to import saved amount and
+ownership once; that does not migrate cloud IDs or stored fluid stacks. All
+protection stays on routes. See [Gas Pollution](../core_mods/core/GAS_POLLUTION.md)
+for exact API and save limitations.
 
-The helper detects older installed Core APIs and keeps their existing behavior until the updated JAR is installed. Both the new Core and a restart are required to activate the migration. Script validation does not replace graphical pack acceptance or FPS/TPS measurement.
+The existing `oxygenFraction` capability check still retains older shared-oxygen
+behavior where needed; it does not bypass gas registration. Restart after these
+registration changes. Historical gas test results do not validate the new IDs,
+the pending air-intake change, graphical acceptance or FPS/TPS.
 
 ### Other Registration Helpers
 

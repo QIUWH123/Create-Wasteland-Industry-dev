@@ -1,5 +1,5 @@
 {
-    "scope": "Static source and installed JAR audit for CWI 1.21.1. Comment-only code excluded; guarded source calls are not proof of runtime execution. Template interpolation bodies are not parsed. This is not a runtime registry dump.",
+    "scope": "Static source and installed JAR audit for CWI 1.21.1. Comment-only code excluded; guarded source calls are not proof of runtime execution. Template interpolation bodies are not parsed. This is not a runtime registry dump. Retired integration references are omitted; fingerprints and counts retain their original reviewed scope.",
     "minecraft": "1.21.1",
     "loader": "NeoForge",
     "script_counts": {
@@ -4955,14 +4955,6 @@
         "alloyed": [
             "kubejs/startup_scripts/Items/MaterialsRegistry.js"
         ],
-        "biomancy": [
-            "kubejs/server_scripts/Interactions/PlayerEvents.js",
-            "kubejs/server_scripts/Loots/Chest.js",
-            "kubejs/server_scripts/Recipes/Geology.js",
-            "kubejs/server_scripts/Recipes/MicrobesRecipe.js",
-            "kubejs/server_scripts/Recipes/ProcessingLine.js/Glass.js",
-            "kubejs/server_scripts/Tags/tags.js"
-        ],
         "bits_n_bobs": [
             "kubejs/server_scripts/Progression/MechanicalAge.js",
             "kubejs/server_scripts/Recipes/RecipeDelete.js"
@@ -4971,14 +4963,6 @@
             "kubejs/server_scripts/Recipes/Geology.js",
             "kubejs/server_scripts/Recipes/Mods/Storage.js",
             "kubejs/server_scripts/Tags/tags.js"
-        ],
-        "clanginghowl": [
-            "kubejs/server_scripts/Interactions/Lock.js",
-            "kubejs/server_scripts/Interactions/PlayerEvents.js",
-            "kubejs/server_scripts/Interactions/ToolsEffect.js",
-            "kubejs/server_scripts/Tags/CustomTags.js",
-            "kubejs/server_scripts/Tags/tags.js",
-            "kubejs/startup_scripts/Items/hammers.js"
         ],
         "constructionwand": [
             "kubejs/server_scripts/Recipes/Mods/ConstructionWand.js"
@@ -5039,10 +5023,6 @@
             "kubejs/server_scripts/Progression/MechanicalAge.js",
             "kubejs/server_scripts/Progression/PrecisionAge.js",
             "kubejs/server_scripts/Recipes/RecipeDelete.js"
-        ],
-        "create_rns": [
-            "kubejs/server_scripts/Interactions/ToolsEffect.js",
-            "kubejs/startup_scripts/Ores.js"
         ],
         "create_sa": [
             "kubejs/client_scripts/JEI/JEIHide.js",

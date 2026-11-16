@@ -484,11 +484,12 @@ vat type IDs instead of the former helper's legacy block-name inputs:
 and `tfmg:cast_iron_vat` → `tfmg:cast_iron`. Those old names required explicit
 translation; the native serializer does not promise universal aliases.
 
-Fermentation retains the meaningful `addFermentingRecipes` generator. It
-calls the `basin_fermenting` and `bulk_fermenting` schema builders, guards
-optional mod availability and omits the bulk form when expanded item
-ingredients exceed nine. Do not add an oversized bulk variant merely because
-the schema parses it.
+Core now provides `event.recipes.cwi.fermenting(outputs, inputs, processingTime?)`
+for one declaration generating both native fermentation variants. Chained heat,
+time and IO apply to both; bulk is skipped above nine expanded item inputs.
+See [the complete contract](../core_mods/core/CWI_CORE_API.md#combined-fermenting-builder).
+The existing `addFermentingRecipes` pack helper and its callers remain unchanged;
+use the native single-variant builders when only basin or bulk is wanted.
 
 Core also patches existing smithing, Vintage and Metallurgy fields
 as described in their respective sections. Compare emitted JSON, IDs,

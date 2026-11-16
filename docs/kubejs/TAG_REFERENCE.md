@@ -124,9 +124,9 @@ or code behavior, not tags. Upgrade recipes select explicit item IDs.
 | --- | --- | --- |
 | `cwi:hot_items` | 40: all 33 molten bucket items + lava bucket, magma block, blaze rod, blaze powder, heated powdered obsidian and two heated ingots | The native `cwi:inventory_hazard` recipe in `recipes/world_rules/inventory_hazards.js` checks inventory exposure every ten ticks and attempts 1 `minecraft:in_fire` damage. Adds the hot-item warning tooltip. Native protection and damage immunity still apply. |
 | `cwi:moltens` | 33 bucket items | Nested into `cwi:hot_items`. This **item** tag supplies hot-bucket exposure; the same-name fluid tag is separate. Includes liquid silicon. |
-| `cwi:no_gravity_items` | `minecraft:nether_star` | Dropped item gets no gravity. Every ten ticks its age resets, horizontal velocity becomes zero and vertical motion gently oscillates; normal age-based despawning is postponed while this loop runs. Adds the floating tooltip. Optional crystal addition is skipped because Clanging Howl is absent. |
-| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | A native toxin-exposure recipe accumulates inventory exposure. It still selects `clanginghowl:neurotoxin`, so that recipe's debuff and attack effects remain dormant without the provider. Core's separately registered `cwi:neurotoxin` does not retarget the recipe. |
-| `cwi:neurotoxin_lv2` | Five lead tools + lead hammer; six total | Adds nine extra exposure counts, giving these items tenfold weighting overall. Stronger attack-effect branch is also dormant. |
+| `cwi:no_gravity_items` | `minecraft:nether_star` | Dropped item gets no gravity. Every ten ticks its age resets, horizontal velocity becomes zero and vertical motion gently oscillates; normal age-based despawning is postponed while this loop runs. Adds the floating tooltip. |
+| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | A native toxin-exposure recipe accumulates inventory exposure and selects Core's `cwi:neurotoxin` effect for its debuff and attack effects. The item tag and mob-effect ID belong to separate registries. |
+| `cwi:neurotoxin_lv2` | Five lead tools + lead hammer; six total | Adds nine extra exposure counts, giving these items tenfold weighting overall, and selects the stronger attack-effect branch. |
 
 The native hammer impact slowdown, steel-pipe launch, sounds and particles
 come from native item behavior/callbacks, not these category tags.
@@ -142,7 +142,7 @@ come from native item behavior/callbacks, not these category tags.
 | `cwi:plot_items` | 26 manuals, notes, logs, packages and lockboxes | Plot-items creative tab. No tag-driven quest or dialogue behavior found. |
 | `cwi:petri_dish` | 101 plain/inoculated/processing dishes and agar-plate states | Native incubator plate-slot filter and culture creative tab. |
 | `cwi:fan_catalysts` | 42 catalyst/frame items | Fan-catalyst creative tab. The block processing rules use different block tags. |
-| `cwi:string` | String + TFMG synthetic string | Global replacement of vanilla-string recipe ingredients. Biomancy sinew addition is conditional and inactive. |
+| `cwi:string` | String + TFMG synthetic string | Global replacement of vanilla-string recipe ingredients. |
 | `cwi:leathers` | Leather + TFMG synthetic leather | Global leather replacement and other crafting/deploying ingredients. |
 | `cwi:feathers` | Feather + synthetic feather | Global feather replacement. |
 | `cwi:rubbers`, `cwi:rubber_blocks` | Two rubber/sheet alternatives; two rubber blocks | Machinery, progression and tool recipes. |
@@ -172,12 +172,9 @@ come from native item behavior/callbacks, not these category tags.
 | `cwi:{chromium,cobalt,magnesium,molybdenum,platinum,silver,tin,titanium,polyethylene,polypropylene,polyvinyl_chloride,polybenzimidazole}_ingots` | One each | Automatically generated singleton groups without corresponding current tool/armor repair consumers. Polymer members use their actual polymer IDs. |
 | `cwi:ores`, `cwi:ore_deposit` | 29 / 18 | Ore/deposit classification; no current item-tag reader identified. |
 | `cwi:frame_panel`, `cwi:upper_eaves`, `cwi:lower_eaves`, `cwi:eaves` | 9 / 43 / 9 / 52 | Shape classification; current crafting uses explicit IDs. |
-| `create_rns:deposit_blocks` | 18 | Old RNS integration; provider is not installed. Separate block set also exists. |
 | Bucket `cwi:heavy_fluids`, `chemical_fluids`, `normal_fluids`, `thick_fluids`, `thin_fluids`, `special_fluids`, `gasses` | See fluid-family table | No direct readers found. Every bucket independently has the live `cwi:containers` tag. |
 
-The optional `c:tools/wrench` and `create:chain_rideable` additions for
-Clanging Howl's industrial wrench are skipped. `cwi:serums` is not defined;
-the serum-deployment script is entirely commented out.
+`cwi:serums` is not defined; the serum-deployment script is entirely commented out.
 
 ## Blocks With Special Behavior
 
@@ -233,7 +230,6 @@ classification tag.
 | `cwi:cobbled_stones` | 15 | No block reader found; the separate item set is used by recipes. |
 | `cwi:fan_catalysts` | 42 | No block reader found; item counterpart feeds creative tab, individual mode tags drive fans. |
 | `cwi:ores`, `cwi:ore_deposit` | 29 / 18 | Ore/deposit classification. |
-| `create_rns:deposit_blocks` | 18 | Absent RNS integration. |
 | `minecraft:depleted_dirt` | Two | Custom-named classification; no vanilla behavior follows from the `minecraft:` namespace. |
 
 ## Fluids And Their Buckets
@@ -242,7 +238,7 @@ Startup `FluidBuilder.tag(...)` adds both source and flowing forms. Tags
 called after `.bucketItem` belong to the **item** builder. Server fluid-tag
 additions add exactly the written IDs, with no automatic flowing counterpart.
 
-| Family tag | Fluid members | Bucket members | Actual use of these tags |
+| Family tag | Audited fluid members | Audited bucket members | Actual use of these tags |
 | --- | ---: | ---: | --- |
 | `cwi:moltens` | 66 | 33 | Bucket set feeds hot-item damage. No fluid-set reader found. |
 | `cwi:heavy_fluids` | 60 | 30 | Leach/purified solutions; no family-tag reader found. |
@@ -253,13 +249,16 @@ additions add exactly the written IDs, with no automatic flowing counterpart.
 | `cwi:special_fluids` | 14 | 7 | Special-fluid classification; no reader found. |
 | `cwi:gasses` | 68 | 34 | Fluid set feeds live `cwi:gases`; no direct bucket reader found. |
 
-There are 186 distinct custom buckets. Liquid silicon is in both special and
-molten sets, so the family counts overlap. Every bucket has `cwi:containers`.
+The audit recorded 186 distinct custom buckets. Later scripts add air and biogas
+through the same gas-family helper; the counts above are the original snapshot,
+not a refreshed registry dump. Liquid silicon is in both special and molten
+sets, so the family counts overlap. Every custom bucket has `cwi:containers`.
 Viscosity, density, lighting, gas rendering, swimming and drowning behavior
 are set by the fluid builders/properties, not by these tags.
 Core cloud transport and exposure use startup gas profiles, independently of
-the furnace phase tags. Configuring a gas does not add it to `cwi:gases`; the
-biogas source/flowing assignments are explicit. See
+the furnace phase tags. Configuring a profile alone does not add phase tags.
+`kubejs:air` and `kubejs:bio_gas` now receive source/flowing `cwi:gasses` through
+the family helper and enter `cwi:gases` through nesting. See
 [Gas Profiles](kubejs.md#gas-profiles).
 
 ### Live Fluid Tags
@@ -268,12 +267,13 @@ biogas source/flowing assignments are explicit. See
 | --- | --- | --- |
 | `cwi:water` | Vanilla water source + distilled-water source | Pack recipe alternatives for washing, quenching, filling, mixing and machine recipes. No flowing forms. |
 | `minecraft:water`, `c:water` | Vanilla source + flowing water only | Rebuilt intentionally. Vanilla water behavior and native validators use these sets; distilled water is excluded despite being accepted by pack recipes. |
-| `cwi:gases` | Audit: 70 forms; current scripts additionally add source/flowing Ratatouille biogas | Core blast-furnace tank filters: tanks 0–1 reject gases, 2–3 accept gases, 4+ have unrestricted phase acceptance. Recompute the resolved set before claiming a current count. |
-| `cwi:gasses` | 68 custom gas forms | Nested into `cwi:gases`. This spelling remains a live ID. |
+| `cwi:gases` | Audit: 70 forms; current pack gas families include KubeJS air and biogas, with native TFMG air forms explicitly removed | Core blast-furnace tank filters: tanks 0–1 reject gases, 2–3 accept gases, 4+ have unrestricted phase acceptance. Recompute the resolved set before claiming a current count. |
+| `cwi:gasses` | Audit: 68 forms; current gas list has 36 families including KubeJS air/biogas | Nested into `cwi:gases`. This spelling remains a live ID. |
 | `kubejs:gas` | 21 source forms | Also nested into `cwi:gases`; current members already enter through `cwi:gasses`, making this contribution redundant today. |
 | `tfmg:blast_stove_fuel` | KubeJS creosote source only | Native blast-stove insertion filter. The old hot-air recipe is removed; valid insertion alone does not supply a production route. |
 | `create:bottomless/allow` | Vanilla water + lava source | Current Create hose-pulley infinite-draining eligibility. |
-| `tfmg:exhaustable`, `tfmg:flammable`, `c:fuel`, `c:air`, `c:crude_oil`, `c:lubrication_oil`, `c:cooling_fluid` | Native resolved forms; exact lists in JSON | Native exhaust/smokestack, flarestack/gas-lamp, air-intake/tank separation, pumpjack, oil-can and cooling-bottle validators respectively. Custom category tags do not automatically add these capabilities. |
+| `c:air`, `c:bio_gas` | Selected KubeJS source + flowing forms replace native TFMG air/Ratatouille biogas membership | Common gas selection for fluid consumers. Tags do not redirect TFMG's hardcoded `tfmg:air` intake output; its Core replacement remains pending. |
+| `tfmg:exhaustable`, `tfmg:flammable`, `c:fuel`, `c:crude_oil`, `c:lubrication_oil`, `c:cooling_fluid` | Native resolved forms; exact lists in JSON retain their historical scope | Native exhaust/smokestack, flarestack/gas-lamp, engine fuel, pumpjack, oil-can and cooling-bottle validators. Custom category tags do not automatically add these capabilities. |
 | `tfmg:firebox_fuel`, `tfmg:hot_air` | Native forms | Installed firebox/blast-hatch validators still read them. This is native behavior evidence, not a proposal to restore those machines or production routes. |
 
 **Bottomless mode matters:** current `config/create-server.toml` uses

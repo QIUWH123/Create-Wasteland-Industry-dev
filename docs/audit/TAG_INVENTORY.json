@@ -8070,212 +8070,6 @@
         },
         {
             "registry": "block",
-            "tag": "create_rns:deposit_blocks",
-            "members": [
-                "kubejs:azurite_deposit",
-                "kubejs:bauxite_deposit",
-                "kubejs:cassiterite_deposit",
-                "kubejs:chalcocite_deposit",
-                "kubejs:chromite_deposit",
-                "kubejs:cooperite_deposit",
-                "kubejs:galena_deposit",
-                "kubejs:halite_deposit",
-                "kubejs:hematite_deposit",
-                "kubejs:lignite_deposit",
-                "kubejs:magnesite_deposit",
-                "kubejs:magnetite_deposit",
-                "kubejs:malachite_deposit",
-                "kubejs:pentlandite_deposit",
-                "kubejs:petzite_deposit",
-                "kubejs:rutile_deposit",
-                "kubejs:sphalerite_deposit",
-                "kubejs:sulfur_deposit"
-            ],
-            "member_count": 18,
-            "review": {
-                "status": "orphaned-integration-no-consumer-found",
-                "effect": "Assigned to all 18 compound ore deposits in both block and item registries. create_rns is not installed; no installed tag consumer found.",
-                "consumer_evidence": [
-                    {
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    }
-                ],
-                "pack_operations": [
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:cassiterite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:cooperite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:chalcocite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:magnesite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:magnetite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:halite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:chromite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:pentlandite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:sphalerite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:rutile_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:hematite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:azurite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:malachite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:petzite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:lignite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:sulfur_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:bauxite_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    },
-                    {
-                        "registry": "block",
-                        "op": "add",
-                        "tag": "create_rns:deposit_blocks",
-                        "id": "kubejs:galena_deposit",
-                        "producer": "startup:tagBoth",
-                        "file": "kubejs/startup_scripts/Ores.js",
-                        "line": 21
-                    }
-                ]
-            },
-            "literal_script_mentions": [
-                {
-                    "file": "kubejs/startup_scripts/Ores.js",
-                    "line": 21,
-                    "code": ".tagBoth('create_rns:deposit_blocks')"
-                }
-            ]
-        },
-        {
-            "registry": "block",
             "tag": "create_shimmer:fan_glooming_catalysts",
             "members": [
                 "create_connected:fan_glooming_catalyst"
@@ -52289,42 +52083,6 @@
         },
         {
             "registry": "item",
-            "tag": "create_rns:deposit_blocks",
-            "members": [
-                "kubejs:azurite_deposit",
-                "kubejs:bauxite_deposit",
-                "kubejs:cassiterite_deposit",
-                "kubejs:chalcocite_deposit",
-                "kubejs:chromite_deposit",
-                "kubejs:cooperite_deposit",
-                "kubejs:galena_deposit",
-                "kubejs:halite_deposit",
-                "kubejs:hematite_deposit",
-                "kubejs:lignite_deposit",
-                "kubejs:magnesite_deposit",
-                "kubejs:magnetite_deposit",
-                "kubejs:malachite_deposit",
-                "kubejs:pentlandite_deposit",
-                "kubejs:petzite_deposit",
-                "kubejs:rutile_deposit",
-                "kubejs:sphalerite_deposit",
-                "kubejs:sulfur_deposit"
-            ],
-            "member_count": 18,
-            "review": {
-                "status": "orphaned_integration_no_consumer_found",
-                "effect": "RNS is absent; no installed reader identified."
-            },
-            "literal_script_mentions": [
-                {
-                    "file": "kubejs/startup_scripts/Ores.js",
-                    "line": 21,
-                    "code": ".tagBoth('create_rns:deposit_blocks')"
-                }
-            ]
-        },
-        {
-            "registry": "item",
             "tag": "create_sa:fillable",
             "members": [
                 "create_sa:block_picker",
@@ -54463,18 +54221,18 @@
             },
             "literal_script_mentions": [
                 {
-                    "file": "kubejs/client_scripts/tooltips.js",
-                    "line": 22,
+                    "file": "kubejs/client_scripts/tooltips/item_tooltips.js",
+                    "line": 24,
                     "code": "if (event.item.hasTag('cwi:no_gravity_items')) {"
                 },
                 {
-                    "file": "kubejs/server_scripts/Tags/CustomTags.js",
-                    "line": 5,
-                    "code": "event.add('cwi:no_gravity_items', Platform.isLoaded('clanginghowl')"
+                    "file": "kubejs/server_scripts/tags/floating_items.js",
+                    "line": 6,
+                    "code": "event.add('cwi:no_gravity_items', ['minecraft:nether_star'])"
                 },
                 {
-                    "file": "kubejs/server_scripts/Tags/CustomTags.js",
-                    "line": 14,
+                    "file": "kubejs/server_scripts/interactions/floating_items.js",
+                    "line": 7,
                     "code": "if (entity.item.hasTag('cwi:no_gravity_items')) {"
                 }
             ]
@@ -55718,11 +55476,6 @@
                     "file": "kubejs/server_scripts/Tags/tags.js",
                     "line": 167,
                     "code": "event.add('cwi:string', ["
-                },
-                {
-                    "file": "kubejs/server_scripts/Tags/tags.js",
-                    "line": 171,
-                    "code": "if (hasBiomancy) event.add('cwi:string', 'biomancy:mob_sinew')"
                 }
             ]
         },
