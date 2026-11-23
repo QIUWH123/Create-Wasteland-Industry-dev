@@ -33,7 +33,6 @@ ServerEvents.recipes(event => {
                 event.recipes.createmetallurgy
                     .casting_in_table(outputItem, [moldItem, `${amount}x ${mat.fluid}`])
                     .processingTime(calcTime(event, mat, shape))
-                    .set('mold_consumed', false)
             })
         })
 
@@ -41,7 +40,6 @@ ServerEvents.recipes(event => {
             event.recipes.createmetallurgy
                 .casting_in_basin(mat.items.block, [`810x ${mat.fluid}`])
                 .processingTime(calcTime(event, mat, 'block'))
-                .set('mold_consumed', false)
         }
 
         if (mat.mp > 2400) return
@@ -61,10 +59,13 @@ ServerEvents.recipes(event => {
                         : type === 'nugget'
                         ? 10
                         : 90
-            event.recipes.createmetallurgy
+            const meltingRecipe = event.recipes.createmetallurgy
                 .melting(`${amount}x ${mat.fluid}`, itemId)
                 .processingTime(calcTime(event, mat, type))
-                .heatRequirement(heat)
+
+            if (heat === 'superheated') meltingRecipe.superheated()
+            else meltingRecipe.heated()
+
             event.recipes.createmetallurgy
                 .bulk_melting(`${amount}x ${mat.fluid}`, itemId)
                 .processingTime(calcTime(event, mat, type))

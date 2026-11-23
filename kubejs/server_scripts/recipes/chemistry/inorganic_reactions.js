@@ -8,9 +8,7 @@ ServerEvents.recipes(event => {
             ['ratatouille:salt', '125x kubejs:sulfuric_acid'],
             90
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Deacon Chlorine Recovery: 4 HCl + O2 -> 2 Cl2 + 2 H2O
 // Overall Deacon Reaction, Copper Catalyst Is Returned
@@ -20,9 +18,7 @@ ServerEvents.recipes(event => {
             ['kubejs:chlorine_copper_catalyst', '1000x kubejs:muriatic_acid', '500x kubejs:oxygen'],
             60
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Deacon Chlorine Recovery, Larger Batch: 4 HCl + O2 -> 2 Cl2 + 2 H2O
 // Overall Deacon Reaction, Copper Catalyst Is Returned
@@ -32,9 +28,7 @@ ServerEvents.recipes(event => {
             ['kubejs:chlorine_copper_catalyst', '4000x kubejs:muriatic_acid', '2000x kubejs:oxygen'],
             100
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Haber Ammonia Synthesis: N2 + 3 H2 <=> 2 NH3
 // Iron Catalyst Is Returned
@@ -44,9 +38,7 @@ ServerEvents.recipes(event => {
             ['kubejs:iron_catalyst', '200x kubejs:nitrogen', '600x kubejs:hydrogen'],
             240
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Haber Ammonia Synthesis, Two Catalyst Items: N2 + 3 H2 <=> 2 NH3
 // Extra Catalyst Changes Duration, Not Stoichiometry
@@ -56,9 +48,7 @@ ServerEvents.recipes(event => {
             ['kubejs:iron_catalyst', 'kubejs:iron_catalyst', '200x kubejs:nitrogen', '600x kubejs:hydrogen'],
             120
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Ostwald Nitric-Acid Synthesis: NH3 + 2 O2 -> HNO3 + H2O
 // Overall Ostwald Route, Oxidation And Absorption Stages Are Combined
@@ -68,7 +58,5 @@ ServerEvents.recipes(event => {
             ['100x kubejs:ammonia', '200x kubejs:oxygen', 'kubejs:platinum_catalyst'],
             100
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

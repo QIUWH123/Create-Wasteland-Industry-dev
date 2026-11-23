@@ -18,7 +18,7 @@ ServerEvents.recipes(event => {
             '100x kubejs:molten_potassium_sodium_nitrate'
         ])
         .processingTime(800)
-        .heatRequirement('superheated')
+        .superheated()
 
     event.smelting('kubejs:sintered_glass_blank', 'kubejs:glass_batch')
     event.blasting('kubejs:sintered_glass_blank', 'kubejs:glass_batch')
@@ -76,9 +76,7 @@ ServerEvents.recipes(event => {
             ['kubejs:heated_glass', '100x kubejs:molten_saltpeter'],
             600
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
 
     event.recipes.tfmg
         .vat_machine_recipe(
@@ -86,10 +84,8 @@ ServerEvents.recipes(event => {
             ['100x kubejs:molten_potassium_sodium_nitrate', 'kubejs:lithic_powder'],
             600
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
+        .heatLevel(3)
 
     event.recipes.create.milling(
         [

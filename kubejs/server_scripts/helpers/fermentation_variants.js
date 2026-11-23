@@ -15,6 +15,7 @@ function addFermentingRecipes(event, ingredients, results, processingTime, heatR
     // The Bulk Fermenter Has Nine Item Slots, So Larger Recipes Remain In The Basin
         if (type === 'bulk' && itemInputCount > 9) return
         const recipe = event.recipes.createdieselgenerators[type + '_fermenting'](results, ingredients, processingTime)
-        if (heatRequirement) recipe.set('heat_requirement', heatRequirement)
+        if (heatRequirement === 'heated') recipe.heated()
+        else if (heatRequirement === 'superheated') recipe.superheated()
     })
 }

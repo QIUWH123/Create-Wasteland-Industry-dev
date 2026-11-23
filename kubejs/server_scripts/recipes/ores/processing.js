@@ -115,9 +115,8 @@ ServerEvents.recipes(event => {
                 Fluid.sizedIngredientOf('#cwi:water', 250),
                 'kubejs:flotation_reagent'
             ])
-            .machines(['tfmg:mixing'])
-            .allowedVatTypes(['tfmg:steel'])
-            .minSize(1)
+            .machines('tfmg:mixer')
+            .allowVatTypes('tfmg:steel')
             .processingTime(150)
 
         if (!canLeach) return
@@ -137,9 +136,8 @@ ServerEvents.recipes(event => {
                 [`100x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)],
                 [powder, '250x kubejs:sulfuric_acid']
             )
-            .machines(['tfmg:mixing'])
-            .allowedVatTypes(['tfmg:steel'])
-            .minSize(1)
+            .machines('tfmg:mixer')
+            .allowVatTypes('tfmg:steel')
             .processingTime(200)
             .heatLevel(2)
     // Stubborn Tailings Leaching.
@@ -148,9 +146,8 @@ ServerEvents.recipes(event => {
                 [`80x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)],
                 [stubborn, '300x kubejs:sulfuric_acid']
             )
-            .machines(['tfmg:mixing'])
-            .allowedVatTypes(['tfmg:steel'])
-            .minSize(1)
+            .machines('tfmg:mixer')
+            .allowVatTypes('tfmg:steel')
             .processingTime(300)
             .heatLevel(2)
 
@@ -170,9 +167,7 @@ ServerEvents.recipes(event => {
                 [`90x ${purifiedSol}`, CreateItem.of(Item.of('kubejs:washing_residue'), 0.05)],
                 [`100x ${leachSol}`, Fluid.sizedIngredientOf('#cwi:water', 50)]
             )
-            .machines([])
-            .allowedVatTypes(['tfmg:steel'])
-            .minSize(1)
+            .allowVatTypes('tfmg:steel')
             .processingTime(120)
 
     // Main And Byproduct Crystallization.
@@ -182,9 +177,7 @@ ServerEvents.recipes(event => {
         })
         event.recipes.tfmg
             .vat_machine_recipe(crystalOut, [`90x ${purifiedSol}`, 'kubejs:precipitant'])
-            .machines([])
-            .allowedVatTypes(['tfmg:steel'])
-            .minSize(1)
+            .allowVatTypes('tfmg:steel')
             .processingTime(160)
 
 // Electrolytic Refining Placeholder.

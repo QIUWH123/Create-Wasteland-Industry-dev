@@ -9,7 +9,5 @@ ServerEvents.recipes(event => {
             ['minecraft:blue_ice', '1000x kubejs:air'],
             200
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

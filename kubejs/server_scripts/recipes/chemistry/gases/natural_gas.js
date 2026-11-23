@@ -11,9 +11,7 @@ ServerEvents.recipes(event => {
             ['1000x kubejs:natural_gas', '100x kubejs:caustic_soda'],
             200
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .id('cwi:vat_machine_recipe/natural_gas_scrubbing')
 
 // Natural-Gas Liquefaction: Purified Natural Gas(g) -> Condensed Natural Gas(l)
@@ -24,7 +22,5 @@ ServerEvents.recipes(event => {
             ['minecraft:blue_ice', '500x kubejs:purified_natural_gas'],
             100
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', [])
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

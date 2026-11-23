@@ -11,10 +11,9 @@ ServerEvents.recipes(event => {
             ['500x kubejs:slurry_oil'],
             300
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(3)
 
 // Visbreaker-Residue Coking: Visbreaker Residue -> Coke + Diesel + Naphtha + Cracked Gas
 // Mixture Coking, Feed Composition Is Unspecified
@@ -24,10 +23,9 @@ ServerEvents.recipes(event => {
             ['500x kubejs:visbreaker_residue'],
             280
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(3)
 
 // Pyrolysis Gasoline Hydrogen Treatment And Aromatic Recovery: Pyrolysis Gasoline + H2 -> Benzene + Toluene + Xylenes + Raffinate
 // Combined Hydrogen Treatment And Separation, No Unique Molecular Equation
@@ -43,10 +41,9 @@ ServerEvents.recipes(event => {
             ['450x kubejs:pyrolysis_gasoline', '100x kubejs:hydrogen', 'kubejs:nickel_catalyst'],
             200
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 2)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(2)
 
 // Ethane Steam Cracking: C2H6 -> C2H4 + H2
 // Steam Is Returned As Diluent
@@ -56,10 +53,9 @@ ServerEvents.recipes(event => {
             ['500x kubejs:ethane', '100x kubejs:steam'],
             120
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(3)
 
 // Toluene Hydrodealkylation: C7H8 + H2 -> C6H6 + CH4
 // All Four Reacting Fluids Are Registered Gases And Use Equal Mole Quantities
@@ -69,10 +65,9 @@ ServerEvents.recipes(event => {
             ['200x kubejs:toluene', '200x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst'],
             200
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(3)
 
 // Propane Dehydrogenation: C3H8 -> C3H6 + H2
 // Dehydrogenation Catalyst Is Returned
@@ -82,10 +77,9 @@ ServerEvents.recipes(event => {
             ['500x kubejs:propane', 'kubejs:dehydrogenation_catalyst'],
             250
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 3)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(3)
 
 // Diesel Hydrogen Processing: Diesel + H2 -> Aromatic Solvent + Naphtha
 // Mixture Hydrogen Processing, No Unique Balanced Molecular Equation
@@ -95,8 +89,7 @@ ServerEvents.recipes(event => {
             ['500x kubejs:diesel', '200x kubejs:hydrogen', 'kubejs:nickel_catalyst'],
             220
         )
-        .set('min_size', 1)
-        .set('allowed_vat_types', ['tfmg:steel', 'tfmg:fireproof'])
-        .set('machines', ['tfmg:mixing'])
-        .set('heat_level', 2)
+        .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
+        .machines('tfmg:mixer')
+        .heatLevel(2)
 })
