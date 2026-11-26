@@ -40,10 +40,12 @@ ServerEvents.recipes(event => {
         )
 
         event.recipes.createmetallurgy
-            .casting_in_table(appleItem, ['minecraft:apple', `720x ${fluid}`], 200)
+            .casting_in_table(appleItem, ['minecraft:apple', `720x ${fluid}`])
+            .processingTime(200)
             .moldConsumed()
         event.recipes.createmetallurgy
-            .casting_in_basin(appleItem, ['minecraft:apple', `720x ${fluid}`], 200)
+            .casting_in_basin(appleItem, ['minecraft:apple', `720x ${fluid}`])
+            .processingTime(200)
             .moldConsumed()
     })
 })

@@ -8,9 +8,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['900x kubejs:purified_natural_gas', '50x kubejs:sodium_carbonate_solution', '50x kubejs:distilled_water'],
-            ['1000x kubejs:natural_gas', '100x kubejs:caustic_soda'],
-            200
+            ['1000x kubejs:natural_gas', '100x kubejs:caustic_soda']
         )
+        .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .id('cwi:vat_machine_recipe/natural_gas_scrubbing')
 
@@ -19,8 +19,8 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['250x kubejs:condensed_natural_gas', 'minecraft:ice'],
-            ['minecraft:blue_ice', '500x kubejs:purified_natural_gas'],
-            100
+            ['minecraft:blue_ice', '500x kubejs:purified_natural_gas']
         )
+        .processingTime(100)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

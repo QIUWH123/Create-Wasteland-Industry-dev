@@ -5,20 +5,26 @@ ServerEvents.recipes(event => {
 
 // Distilled-Water Boiling, Heated: H2O(l) -> H2O(g)
     event.recipes.createdieselgenerators
-        .distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'], 150)
+        .distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'])
+        .processingTime(150)
         .heated()
 
 // Distilled-Water Boiling, Superheated: H2O(l) -> H2O(g)
     event.recipes.createdieselgenerators
-        .distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'], 75)
+        .distillation(['250x kubejs:steam'], ['125x kubejs:distilled_water'])
+        .processingTime(75)
         .superheated()
 
 // Water Boiling, Heated: H2O(l) -> H2O(g)
-    event.recipes.createdieselgenerators.distillation(['250x kubejs:steam'], ['125x minecraft:water'], 200).heated()
+    event.recipes.createdieselgenerators
+        .distillation(['250x kubejs:steam'], ['125x minecraft:water'])
+        .processingTime(200)
+        .heated()
 
 // Water Boiling, Superheated: H2O(l) -> H2O(g)
     event.recipes.createdieselgenerators
-        .distillation(['250x kubejs:steam'], ['125x minecraft:water'], 100)
+        .distillation(['250x kubejs:steam'], ['125x minecraft:water'])
+        .processingTime(100)
         .superheated()
 
 // Tower Physical Separation

@@ -5,7 +5,8 @@ ServerEvents.recipes(event => {
 
 // Steam Condensation: H2O(g) -> H2O(l)
     event.recipes.tfmg
-        .vat_machine_recipe(['500x kubejs:distilled_water'], ['1000x kubejs:steam'], 400)
+        .vat_machine_recipe(['500x kubejs:distilled_water'], ['1000x kubejs:steam'])
+        .processingTime(400)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 
 // Steam Condensation With Blue Ice: H2O(g) -> H2O(l)
@@ -13,8 +14,8 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['500x kubejs:distilled_water', 'minecraft:ice'],
-            ['1000x kubejs:steam', 'minecraft:blue_ice'],
-            150
+            ['1000x kubejs:steam', 'minecraft:blue_ice']
         )
+        .processingTime(150)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

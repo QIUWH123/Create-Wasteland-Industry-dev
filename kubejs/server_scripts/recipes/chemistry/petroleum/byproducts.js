@@ -8,9 +8,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['tfmg:coal_coke_dust', '125x kubejs:diesel', '125x kubejs:naphtha', '250x kubejs:cracked_gas'],
-            ['500x kubejs:slurry_oil'],
-            300
+            ['500x kubejs:slurry_oil']
         )
+        .processingTime(300)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(3)
@@ -20,9 +20,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['tfmg:coal_coke_dust', '125x kubejs:diesel', '125x kubejs:naphtha', '250x kubejs:cracked_gas'],
-            ['500x kubejs:visbreaker_residue'],
-            280
+            ['500x kubejs:visbreaker_residue']
         )
+        .processingTime(280)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(3)
@@ -38,9 +38,9 @@ ServerEvents.recipes(event => {
                 '150x kubejs:raffinate',
                 'kubejs:nickel_catalyst'
             ],
-            ['450x kubejs:pyrolysis_gasoline', '100x kubejs:hydrogen', 'kubejs:nickel_catalyst'],
-            200
+            ['450x kubejs:pyrolysis_gasoline', '100x kubejs:hydrogen', 'kubejs:nickel_catalyst']
         )
+        .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(2)
@@ -50,9 +50,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['500x kubejs:ethylene', '500x kubejs:hydrogen', '100x kubejs:steam'],
-            ['500x kubejs:ethane', '100x kubejs:steam'],
-            120
+            ['500x kubejs:ethane', '100x kubejs:steam']
         )
+        .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(3)
@@ -62,9 +62,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['200x kubejs:benzene', '200x kubejs:methane', 'kubejs:dehydrogenation_catalyst'],
-            ['200x kubejs:toluene', '200x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst'],
-            200
+            ['200x kubejs:toluene', '200x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst']
         )
+        .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(3)
@@ -74,9 +74,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['500x kubejs:propylene', '500x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst'],
-            ['500x kubejs:propane', 'kubejs:dehydrogenation_catalyst'],
-            250
+            ['500x kubejs:propane', 'kubejs:dehydrogenation_catalyst']
         )
+        .processingTime(250)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(3)
@@ -86,9 +86,9 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['300x kubejs:aromatic_solvent', '100x kubejs:naphtha', 'kubejs:nickel_catalyst'],
-            ['500x kubejs:diesel', '200x kubejs:hydrogen', 'kubejs:nickel_catalyst'],
-            220
+            ['500x kubejs:diesel', '200x kubejs:hydrogen', 'kubejs:nickel_catalyst']
         )
+        .processingTime(220)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
         .heatLevel(2)

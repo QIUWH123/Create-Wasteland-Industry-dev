@@ -6,8 +6,8 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['500x kubejs:condensed_air', 'minecraft:ice'],
-            ['minecraft:blue_ice', '1000x kubejs:air'],
-            200
+            ['minecraft:blue_ice', '1000x kubejs:air']
         )
+        .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
 })

@@ -73,17 +73,17 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['kubejs:ion_exchanged_glass_blank', '100x kubejs:molten_potassium_sodium_nitrate'],
-            ['kubejs:heated_glass', '100x kubejs:molten_saltpeter'],
-            600
+            ['kubejs:heated_glass', '100x kubejs:molten_saltpeter']
         )
+        .processingTime(600)
         .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
 
     event.recipes.tfmg
         .vat_machine_recipe(
             ['100x kubejs:molten_saltpeter'],
-            ['100x kubejs:molten_potassium_sodium_nitrate', 'kubejs:lithic_powder'],
-            600
+            ['100x kubejs:molten_potassium_sodium_nitrate', 'kubejs:lithic_powder']
         )
+        .processingTime(600)
         .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
         .heatLevel(3)
 
