@@ -12,8 +12,8 @@ ServerEvents.recipes(event => {
     event.recipes.create
         .mixing('4x kubejs:flotation_reagent', [
             'minecraft:clay_ball',
-            '100x createdieselgenerators:plant_oil',
-            '50x createaddition:bioethanol'
+            Fluid('100x createdieselgenerators:plant_oil'),
+            Fluid('50x createaddition:bioethanol')
         ])
         .processingTime(100)
         .id('cwi:mixing/flotation_reagent')
@@ -26,7 +26,7 @@ ServerEvents.recipes(event => {
             '2x kubejs:silicate_residue',
             'tfmg:cement',
             'minecraft:gravel',
-            '250x #cwi:water'
+            Fluid('250x #cwi:water')
         ])
         .processingTime(100)
         .id('cwi:compacting/concrete_from_silicate_residue')
@@ -34,7 +34,7 @@ ServerEvents.recipes(event => {
 // Plank Treatment
 
     event.recipes.create
-        .filling('tfmg:hardened_planks', [Ingredient.of('#minecraft:planks'), '250x kubejs:creosote'])
+        .filling('tfmg:hardened_planks', [Ingredient.of('#minecraft:planks'), Fluid('250x kubejs:creosote')])
         .id('cwi:filling/hardened_planks')
 
 // Fire Extinguisher
@@ -48,7 +48,7 @@ ServerEvents.recipes(event => {
     event.recipes.create
         .filling(Item.of('tfmg:fire_extinguisher', { 'tfmg:amount': 500 }), [
             'tfmg:fire_extinguisher',
-            '1000x kubejs:carbon_dioxide'
+            Fluid('1000x kubejs:carbon_dioxide')
         ])
         .id('cwi:filling/fire_extinguisher')
 
@@ -60,13 +60,13 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .distillation(
             [
-                '500x kubejs:residual_oil',
-                '125x kubejs:lubrication_oil',
-                '250x kubejs:diesel',
-                '100x kubejs:kerosene',
-                '25x kubejs:naphtha'
+                Fluid('500x kubejs:residual_oil'),
+                Fluid('125x kubejs:lubrication_oil'),
+                Fluid('250x kubejs:diesel'),
+                Fluid('100x kubejs:kerosene'),
+                Fluid('25x kubejs:naphtha')
             ],
-            ['1000x kubejs:wax_oil']
+            [Fluid('1000x kubejs:wax_oil')]
         )
         .id('cwi:distillation/lubrication_oil_from_wax_oil')
 })

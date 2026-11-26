@@ -3,5 +3,5 @@
 ServerEvents.recipes(event => {
 // Filling
 
-    event.recipes.create.filling('minecraft:wet_sponge', ['1000x minecraft:water', 'minecraft:sponge'])
+    event.recipes.create.filling('minecraft:wet_sponge', [Fluid('1000x minecraft:water'), 'minecraft:sponge'])
 })

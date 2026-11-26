@@ -60,7 +60,7 @@ ServerEvents.recipes(event => {
                         ? 10
                         : 90
             const meltingRecipe = event.recipes.createmetallurgy
-                .melting(`${amount}x ${mat.fluid}`, itemId)
+                .melting(Fluid(`${amount}x ${mat.fluid}`), itemId)
                 .processingTime(calcTime(event, mat, type))
 
             if (heat === 'superheated') meltingRecipe.superheated()

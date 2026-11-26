@@ -17,7 +17,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.create.filling('tfmg:rusted_blast_furnace_reinforcement', [
         'tfmg:blast_furnace_reinforcement',
-        '250x #cwi:water'
+        Fluid('250x #cwi:water')
     ])
 
 // Compacting

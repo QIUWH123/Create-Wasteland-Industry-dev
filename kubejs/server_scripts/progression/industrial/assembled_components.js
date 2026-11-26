@@ -13,7 +13,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.pressing('kubejs:incomplete_cast_iron_ingot', 'kubejs:incomplete_cast_iron_ingot'),
             event.recipes.create.filling('kubejs:incomplete_cast_iron_ingot', [
                 'kubejs:incomplete_cast_iron_ingot',
-                '500x #cwi:water'
+                Fluid('500x #cwi:water')
             ]),
             event.recipes.vintageimprovements
                 .polishing(['kubejs:incomplete_cast_iron_ingot'], 'kubejs:incomplete_cast_iron_ingot')
@@ -27,7 +27,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:harden_wood', 'kubejs:quality_sealed_wood', [
             event.recipes.create.filling('kubejs:incomplete_harden_wood', [
                 'kubejs:incomplete_harden_wood',
-                '250x kubejs:creosote'
+                Fluid('250x kubejs:creosote')
             ]),
             event.recipes.create.pressing('kubejs:incomplete_harden_wood', 'kubejs:incomplete_harden_wood'),
             event.recipes.vintageimprovements
@@ -46,7 +46,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', [
                 'kubejs:incomplete_heavy_machinery_casing',
-                molten('steel', 100)
+                Fluid(molten('steel', 100))
             ]),
             event.recipes.create.pressing(
                 'kubejs:incomplete_heavy_machinery_casing',
@@ -68,7 +68,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('tfmg:heavy_machinery_casing', 'tfmg:steel_casing', [
             event.recipes.create.filling('kubejs:incomplete_heavy_machinery_casing', [
                 'kubejs:incomplete_heavy_machinery_casing',
-                molten('steel', 500)
+                Fluid(molten('steel', 500))
             ]),
             event.recipes.vintageimprovements
                 .hammering(['kubejs:incomplete_heavy_machinery_casing'], ['kubejs:incomplete_heavy_machinery_casing'])
@@ -89,7 +89,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:steel_drill_head', 'kubejs:industrial_iron_drill_head', [
             event.recipes.create.filling('kubejs:incomplete_steel_drill_head', [
                 'kubejs:incomplete_steel_drill_head',
-                molten('steel', 100)
+                Fluid(molten('steel', 100))
             ]),
             event.recipes.create.deploying('kubejs:incomplete_steel_drill_head', [
                 'kubejs:incomplete_steel_drill_head',
@@ -114,7 +114,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_blast_furnace_reinforcement', [
                 'kubejs:incomplete_blast_furnace_reinforcement',
-                molten('steel', 250)
+                Fluid(molten('steel', 250))
             ]),
             event.recipes.vintageimprovements
                 .hammering(
@@ -218,7 +218,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_industrial_pump', [
                 'kubejs:incomplete_industrial_pump',
-                '100x kubejs:molten_sticky_resin'
+                Fluid('100x kubejs:molten_sticky_resin')
             ])
         ])
         .transitionalItem('kubejs:incomplete_industrial_pump')

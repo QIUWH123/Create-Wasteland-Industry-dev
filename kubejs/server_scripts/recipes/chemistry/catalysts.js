@@ -3,7 +3,7 @@
 ServerEvents.recipes(event => {
 // Chlorine-Copper Catalyst Preparation: Cu + Cl2 -> CuCl2
 // Reference If The Catalyst Represents Copper(II) Chloride
-    event.recipes.create.mixing('kubejs:chlorine_copper_catalyst', [powder('copper'), '250x kubejs:chlorine']).heated()
+    event.recipes.create.mixing('kubejs:chlorine_copper_catalyst', [powder('copper'), Fluid('250x kubejs:chlorine')]).heated()
 
 // Nickel Catalyst Preparation: Nickel Powder + Alumina -> Supported Nickel Catalyst
 // Supported Ni/Al2O3 Assembly, Not A New Molecular Compound
@@ -46,7 +46,7 @@ ServerEvents.recipes(event => {
 // Phosphoric-Acid Catalyst Preparation: Ca3(PO4)2 + 3 H2SO4 -> 2 H3PO4 + 3 CaSO4
 // Reference Only If Phosphate Represents Ca3(PO4)2, Sulfate Byproduct Is Omitted
     event.recipes.create
-        .mixing('kubejs:phosphoric_acid_catalyst', ['kubejs:phosphate_powder', '50x kubejs:sulfuric_acid'])
+        .mixing('kubejs:phosphoric_acid_catalyst', ['kubejs:phosphate_powder', Fluid('50x kubejs:sulfuric_acid')])
         .heated()
 
 // Zeolite Catalyst Preparation: Zeolite Powder + Alumina -> Zeolite/alumina Catalyst
@@ -54,5 +54,5 @@ ServerEvents.recipes(event => {
     event.recipes.create.mixing('kubejs:zeolite_catalyst', ['kubejs:zeolite_powder', 'kubejs:alumina_powder']).heated()
 
 // Alumina Synthesis: 4 Al + 3 O2 -> 2 Al2O3
-    event.recipes.create.mixing('kubejs:alumina_powder', [powder('aluminum', 2), '375x kubejs:oxygen']).heated()
+    event.recipes.create.mixing('kubejs:alumina_powder', [powder('aluminum', 2), Fluid('375x kubejs:oxygen')]).heated()
 })

@@ -5,10 +5,10 @@ ServerEvents.recipes(event => {
         .mixing('kubejs:carbon-sealed_quartzite_base', [
             'kubejs:lapped_quartzite_base',
             'kubejs:coal_powder',
-            '100x #cwi:water'
+            Fluid('100x #cwi:water')
         ])
         .heated()
         .processingTime(1200)
 
-    event.recipes.create.mixing('100x minecraft:lava', '#cwi:cobbled_stones').superheated()
+    event.recipes.create.mixing(Fluid('100x minecraft:lava'), '#cwi:cobbled_stones').superheated()
 })

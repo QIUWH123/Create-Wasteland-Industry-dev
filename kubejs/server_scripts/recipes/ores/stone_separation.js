@@ -22,6 +22,6 @@ ServerEvents.recipes(event => {
         )
         .processingTime(80)
     event.recipes.vintageimprovements
-        .centrifugation(['kubejs:clay_powder', '50x minecraft:water'], ['minecraft:clay_ball'])
+        .centrifugation(['kubejs:clay_powder', Fluid('50x minecraft:water')], ['minecraft:clay_ball'])
         .processingTime(300)
 })

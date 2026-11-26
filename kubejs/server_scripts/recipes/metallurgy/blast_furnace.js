@@ -3,20 +3,20 @@
 // Steel Refining Abstracts Air Or Oxygen Blowing, Limestone Flux And A Final Silicon Trim Into One Batch; Off Gas Is Vented
 ServerEvents.recipes(event => {
     event.recipes.cwi
-        .blast_furnace_processing([molten('silicon', 90)], ['minecraft:quartz'])
+        .blast_furnace_processing([Fluid(molten('silicon', 90))], ['minecraft:quartz'])
         .processingTime(300)
         .superheated()
         .id('cwi:industrial_blasting/quartz_to_silicon_superheated')
 
     event.recipes.cwi
-        .blast_furnace_processing([molten('silicon', 90)], ['kubejs:quartz_powder'])
+        .blast_furnace_processing([Fluid(molten('silicon', 90))], ['kubejs:quartz_powder'])
         .processingTime(200)
         .superheated()
         .id('cwi:industrial_blasting/quartz_powder_to_silicon_superheated')
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['180x kubejs:molten_pig_iron', '200x kubejs:molten_slag'],
+            [Fluid('180x kubejs:molten_pig_iron'), Fluid('200x kubejs:molten_slag')],
             ['kubejs:magnetite', 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(500)
@@ -25,7 +25,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['90x kubejs:molten_pig_iron', '20x kubejs:molten_slag'],
+            [Fluid('90x kubejs:molten_pig_iron'), Fluid('20x kubejs:molten_slag')],
             [powder('iron'), 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(300)
@@ -34,7 +34,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['90x kubejs:molten_pig_iron', '20x kubejs:molten_slag'],
+            [Fluid('90x kubejs:molten_pig_iron'), Fluid('20x kubejs:molten_slag')],
             [ingot('iron'), 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(300)
@@ -43,7 +43,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['120x kubejs:molten_pig_iron', '100x kubejs:molten_slag'],
+            [Fluid('120x kubejs:molten_pig_iron'), Fluid('100x kubejs:molten_slag')],
             ['create:crushed_raw_iron', 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(300)
@@ -52,7 +52,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['120x kubejs:molten_pig_iron', '200x kubejs:molten_slag'],
+            [Fluid('120x kubejs:molten_pig_iron'), Fluid('200x kubejs:molten_slag')],
             ['minecraft:raw_iron', 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(300)
@@ -61,7 +61,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            ['180x kubejs:molten_pig_iron', '200x kubejs:molten_slag'],
+            [Fluid('180x kubejs:molten_pig_iron'), Fluid('200x kubejs:molten_slag')],
             ['create:crimsite', 'kubejs:limestone_powder', 'tfmg:coal_coke_dust']
         )
         .processingTime(400)
@@ -70,7 +70,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            [molten('steel', 810), '180x kubejs:molten_slag'],
+            [Fluid(molten('steel', 810)), Fluid('180x kubejs:molten_slag')],
             [
                 Fluid('900x kubejs:molten_pig_iron'),
                 'kubejs:limestone_powder',
@@ -84,7 +84,7 @@ ServerEvents.recipes(event => {
 
     event.recipes.cwi
         .blast_furnace_processing(
-            [molten('steel', 1710), '180x kubejs:molten_slag'],
+            [Fluid(molten('steel', 1710)), Fluid('180x kubejs:molten_slag')],
             [
                 Fluid('1800x kubejs:molten_pig_iron'),
                 'kubejs:limestone_powder',

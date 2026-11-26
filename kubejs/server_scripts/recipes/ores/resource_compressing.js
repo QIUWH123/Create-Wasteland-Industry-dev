@@ -10,10 +10,10 @@ ServerEvents.recipes(event => {
             CreateItem.of(Item.of('kubejs:diorite_powder'), 0.16),
             CreateItem.of(Item.of('kubejs:granite_powder'), 0.21)
         ],
-        '100x minecraft:lava'
+        Fluid('100x minecraft:lava')
     )
     event.recipes.rubberworksCompressing(
         [CreateItem.of(Item.of('minecraft:sugar'), 0.57), CreateItem.of(Item.of('minecraft:sugar'), 0.21)],
-        '100x create:honey'
+        Fluid('100x create:honey')
     )
 })

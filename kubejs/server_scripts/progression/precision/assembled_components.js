@@ -30,7 +30,7 @@ ServerEvents.recipes(event => {
             event.recipes.create.pressing('create:unprocessed_obsidian_sheet', 'create:unprocessed_obsidian_sheet'),
             event.recipes.create.filling('create:unprocessed_obsidian_sheet', [
                 'create:unprocessed_obsidian_sheet',
-                '500x #cwi:water'
+                Fluid('500x #cwi:water')
             ])
         ])
         .transitionalItem('create:unprocessed_obsidian_sheet')
@@ -63,11 +63,11 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_control_chip', [
                 'kubejs:incomplete_control_chip',
-                '25x kubejs:molten_sticky_resin'
+                Fluid('25x kubejs:molten_sticky_resin')
             ]),
             event.recipes.create.filling('kubejs:incomplete_control_chip', [
                 'kubejs:incomplete_control_chip',
-                '100x kubejs:redstone_acid'
+                Fluid('100x kubejs:redstone_acid')
             ])
         ])
         .transitionalItem('kubejs:incomplete_control_chip')
@@ -139,7 +139,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_precise_machine', [
                 'kubejs:incomplete_precise_machine',
-                '250x kubejs:redstone_acid'
+                Fluid('250x kubejs:redstone_acid')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_precise_machine', [
                 'kubejs:incomplete_precise_machine',

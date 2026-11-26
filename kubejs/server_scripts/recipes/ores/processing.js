@@ -1,8 +1,6 @@
 // priority: 5800
 
 ServerEvents.recipes(event => {
-// Native Processing Outputs Preserve The Existing Chances Above One
-    const $ProcessingOutput = Java.loadClass('com.simibubi.create.content.processing.recipe.ProcessingOutput')
     const processing = global.oreProcessing
 
 // Process Each Configured Ore.
@@ -98,8 +96,8 @@ ServerEvents.recipes(event => {
                 return curr[1] > prev[1] ? curr : prev
             })
             let rockPowder = getStone(best[0], 'powder')
-        // Preserve Authored Host Rock Chances Above One Without Wrapper Clamping
-            if (rockPowder) centOut.push(new $ProcessingOutput(Item.of(rockPowder), best[1] * 1.3))
+        // Cap Host Rock Probabilities At Guaranteed Output To Preserve Native Create Behavior
+            if (rockPowder) centOut.push(Item(rockPowder).withChance(Math.min(best[1] * 1.3, 1)))
         }
         event.recipes.vintageimprovements.centrifugation(centOut, [powder]).processingTime(200)
 
@@ -112,7 +110,7 @@ ServerEvents.recipes(event => {
         event.recipes.tfmg
             .vat_machine_recipe(flotationOut, [
                 tailings,
-                Fluid.sizedIngredientOf('#cwi:water', 250),
+                Fluid('250x #cwi:water'),
                 'kubejs:flotation_reagent'
             ])
             .machines('tfmg:mixer')
@@ -133,8 +131,8 @@ ServerEvents.recipes(event => {
     // Powder Leaching.
         event.recipes.tfmg
             .vat_machine_recipe(
-                [`100x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)],
-                [powder, '250x kubejs:sulfuric_acid']
+                [Fluid(`100x ${leachSol}`), CreateItem.of(Item.of(leachRes), 1.0)],
+                [powder, Fluid('250x kubejs:sulfuric_acid')]
             )
             .machines('tfmg:mixer')
             .allowVatTypes('tfmg:steel')
@@ -143,8 +141,8 @@ ServerEvents.recipes(event => {
     // Stubborn Tailings Leaching.
         event.recipes.tfmg
             .vat_machine_recipe(
-                [`80x ${leachSol}`, CreateItem.of(Item.of(leachRes), 1.0)],
-                [stubborn, '300x kubejs:sulfuric_acid']
+                [Fluid(`80x ${leachSol}`), CreateItem.of(Item.of(leachRes), 1.0)],
+                [stubborn, Fluid('300x kubejs:sulfuric_acid')]
             )
             .machines('tfmg:mixer')
             .allowVatTypes('tfmg:steel')
@@ -164,8 +162,8 @@ ServerEvents.recipes(event => {
     // Solution Purification.
         event.recipes.tfmg
             .vat_machine_recipe(
-                [`90x ${purifiedSol}`, CreateItem.of(Item.of('kubejs:washing_residue'), 0.05)],
-                [`100x ${leachSol}`, Fluid.sizedIngredientOf('#cwi:water', 50)]
+                [Fluid(`90x ${purifiedSol}`), CreateItem.of(Item.of('kubejs:washing_residue'), 0.05)],
+                [Fluid(`100x ${leachSol}`), Fluid('50x #cwi:water')]
             )
             .allowVatTypes('tfmg:steel')
             .processingTime(120)
@@ -176,7 +174,7 @@ ServerEvents.recipes(event => {
             crystalOut.push(CreateItem.of(Item.of(`kubejs:${metal}_crystal`), chance * 0.9))
         })
         event.recipes.tfmg
-            .vat_machine_recipe(crystalOut, [`90x ${purifiedSol}`, 'kubejs:precipitant'])
+            .vat_machine_recipe(crystalOut, [Fluid(`90x ${purifiedSol}`), 'kubejs:precipitant'])
             .allowVatTypes('tfmg:steel')
             .processingTime(160)
 

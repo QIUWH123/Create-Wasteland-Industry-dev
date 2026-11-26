@@ -8,14 +8,14 @@ ServerEvents.recipes(event => {
 
     event.recipes.create
         .mixing(
-            ['kubejs:ion_exchanged_glass_blank', '100x kubejs:molten_potassium_sodium_nitrate'],
-            ['kubejs:heated_glass', '100x kubejs:molten_saltpeter']
+            ['kubejs:ion_exchanged_glass_blank', Fluid('100x kubejs:molten_potassium_sodium_nitrate')],
+            ['kubejs:heated_glass', Fluid('100x kubejs:molten_saltpeter')]
         )
         .processingTime(800)
     event.recipes.create
-        .mixing('100x kubejs:molten_saltpeter', [
+        .mixing(Fluid('100x kubejs:molten_saltpeter'), [
             'kubejs:lithic_powder',
-            '100x kubejs:molten_potassium_sodium_nitrate'
+            Fluid('100x kubejs:molten_potassium_sodium_nitrate')
         ])
         .processingTime(800)
         .superheated()
@@ -45,7 +45,7 @@ ServerEvents.recipes(event => {
             [
                 event.recipes.create.filling('kubejs:quenched_glass_blank', [
                     'kubejs:quenched_glass_blank',
-                    '1000x #cwi:water'
+                    Fluid('1000x #cwi:water')
                 ])
             ]
         )
@@ -63,7 +63,7 @@ ServerEvents.recipes(event => {
             [
                 event.recipes.create.filling('kubejs:quenched_tempered_glass_blank', [
                     'kubejs:quenched_tempered_glass_blank',
-                    '1000x #cwi:water'
+                    Fluid('1000x #cwi:water')
                 ])
             ]
         )
@@ -72,16 +72,16 @@ ServerEvents.recipes(event => {
 
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['kubejs:ion_exchanged_glass_blank', '100x kubejs:molten_potassium_sodium_nitrate'],
-            ['kubejs:heated_glass', '100x kubejs:molten_saltpeter']
+            ['kubejs:ion_exchanged_glass_blank', Fluid('100x kubejs:molten_potassium_sodium_nitrate')],
+            ['kubejs:heated_glass', Fluid('100x kubejs:molten_saltpeter')]
         )
         .processingTime(600)
         .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])
 
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['100x kubejs:molten_saltpeter'],
-            ['100x kubejs:molten_potassium_sodium_nitrate', 'kubejs:lithic_powder']
+            [Fluid('100x kubejs:molten_saltpeter')],
+            [Fluid('100x kubejs:molten_potassium_sodium_nitrate'), 'kubejs:lithic_powder']
         )
         .processingTime(600)
         .allowVatTypes(['tfmg:cast_iron', 'tfmg:steel', 'tfmg:fireproof'])

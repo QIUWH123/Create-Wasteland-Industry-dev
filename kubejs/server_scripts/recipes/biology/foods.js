@@ -2,10 +2,10 @@
 
 ServerEvents.recipes(event => {
     event.recipes.create
-        .mixing('500x create:tea', [
+        .mixing(Fluid('500x create:tea'), [
             Ingredient.of('#minecraft:leaves'),
-            '100x minecraft:milk',
-            '400x kubejs:distilled_water'
+            Fluid('100x minecraft:milk'),
+            Fluid('400x kubejs:distilled_water')
         ])
         .heated()
 

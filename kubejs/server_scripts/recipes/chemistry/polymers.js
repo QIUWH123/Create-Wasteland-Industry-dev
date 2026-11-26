@@ -5,8 +5,8 @@ ServerEvents.recipes(event => {
 // Gas Benzene Uses 2 mB Per Mol And Liquid Cyclohexane Uses 1 mB Per Mol
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['250x kubejs:cyclohexane', 'kubejs:nickel_catalyst'],
-            ['500x kubejs:benzene', '1500x kubejs:hydrogen', 'kubejs:nickel_catalyst']
+            [Fluid('250x kubejs:cyclohexane'), 'kubejs:nickel_catalyst'],
+            [Fluid('500x kubejs:benzene'), Fluid('1500x kubejs:hydrogen'), 'kubejs:nickel_catalyst']
         )
         .processingTime(250)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -15,8 +15,8 @@ ServerEvents.recipes(event => {
 // Combined Cyclohexanol And Cyclohexanone Branches, Cobalt Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:cyclohexanol', '500x kubejs:cyclohexanone', '500x minecraft:water', 'kubejs:cobalt_catalyst'],
-            ['1000x kubejs:cyclohexane', '1500x kubejs:oxygen', 'kubejs:cobalt_catalyst']
+            [Fluid('500x kubejs:cyclohexanol'), Fluid('500x kubejs:cyclohexanone'), Fluid('500x minecraft:water'), 'kubejs:cobalt_catalyst'],
+            [Fluid('1000x kubejs:cyclohexane'), Fluid('1500x kubejs:oxygen'), 'kubejs:cobalt_catalyst']
         )
         .processingTime(300)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -25,8 +25,8 @@ ServerEvents.recipes(event => {
 // Aggregate Oxidation Equation, Solution Carrier Water Is Unspecified
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:adipic_acid_solution', '1000x kubejs:nitrous_oxide', '1000x minecraft:water'],
-            ['500x kubejs:cyclohexanol', '1000x kubejs:nitric_acid']
+            [Fluid('500x kubejs:adipic_acid_solution'), Fluid('1000x kubejs:nitrous_oxide'), Fluid('1000x minecraft:water')],
+            [Fluid('500x kubejs:cyclohexanol'), Fluid('1000x kubejs:nitric_acid')]
         )
         .processingTime(100)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -36,8 +36,8 @@ ServerEvents.recipes(event => {
 // Aggregate Amidation And Dehydration Equation
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:adiponitrile', '2000x minecraft:water'],
-            ['500x kubejs:adipic_acid_solution', '2000x kubejs:ammonia']
+            [Fluid('500x kubejs:adiponitrile'), Fluid('2000x minecraft:water')],
+            [Fluid('500x kubejs:adipic_acid_solution'), Fluid('2000x kubejs:ammonia')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -47,8 +47,8 @@ ServerEvents.recipes(event => {
 // Nickel Catalyst Is Returned, Solution Carrier Water Is Unspecified
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:hexamethylenediamine_solution', 'kubejs:nickel_catalyst'],
-            ['500x kubejs:adiponitrile', '4000x kubejs:hydrogen', 'kubejs:nickel_catalyst']
+            [Fluid('500x kubejs:hexamethylenediamine_solution'), 'kubejs:nickel_catalyst'],
+            [Fluid('500x kubejs:adiponitrile'), Fluid('4000x kubejs:hydrogen'), 'kubejs:nickel_catalyst']
         )
         .processingTime(250)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -59,7 +59,7 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             ['4x kubejs:nylon_salt_crystal'],
-            ['500x kubejs:hexamethylenediamine_solution', '500x kubejs:adipic_acid_solution']
+            [Fluid('500x kubejs:hexamethylenediamine_solution'), Fluid('500x kubejs:adipic_acid_solution')]
         )
         .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -69,8 +69,8 @@ ServerEvents.recipes(event => {
 // Gas Reactants Use 2 mB Per Mol And Liquid Products Use 1 mB Per Mol
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['250x kubejs:phenol', '250x kubejs:acetone', '50x kubejs:sulfuric_acid'],
-            ['500x kubejs:benzene', '500x kubejs:propylene', '500x kubejs:oxygen', '50x kubejs:sulfuric_acid']
+            [Fluid('250x kubejs:phenol'), Fluid('250x kubejs:acetone'), Fluid('50x kubejs:sulfuric_acid')],
+            [Fluid('500x kubejs:benzene'), Fluid('500x kubejs:propylene'), Fluid('500x kubejs:oxygen'), Fluid('50x kubejs:sulfuric_acid')]
         )
         .processingTime(240)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -79,8 +79,8 @@ ServerEvents.recipes(event => {
 // Acid Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['2x kubejs:bisphenol_a', '250x minecraft:water', '50x kubejs:sulfuric_acid'],
-            ['500x kubejs:phenol', '250x kubejs:acetone', '50x kubejs:sulfuric_acid']
+            ['2x kubejs:bisphenol_a', Fluid('250x minecraft:water'), Fluid('50x kubejs:sulfuric_acid')],
+            [Fluid('500x kubejs:phenol'), Fluid('250x kubejs:acetone'), Fluid('50x kubejs:sulfuric_acid')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -89,8 +89,8 @@ ServerEvents.recipes(event => {
 // Aggregate Allyl Chloride And Dichlorohydrin Route Including HCl Neutralization
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['125x kubejs:epichlorohydrin', '375x kubejs:salt_solution', '250x minecraft:water'],
-            ['375x kubejs:caustic_soda', '500x kubejs:chlorine', '250x kubejs:propylene']
+            [Fluid('125x kubejs:epichlorohydrin'), Fluid('375x kubejs:salt_solution'), Fluid('250x minecraft:water')],
+            [Fluid('375x kubejs:caustic_soda'), Fluid('500x kubejs:chlorine'), Fluid('250x kubejs:propylene')]
         )
         .processingTime(280)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -99,8 +99,8 @@ ServerEvents.recipes(event => {
 // Formal Repeat Unit Model Ignoring Chain Ends, Resin Grade Is Unspecified
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['250x kubejs:epoxy_resin', '250x kubejs:salt_solution', '250x minecraft:water'],
-            ['2x kubejs:bisphenol_a', '250x kubejs:epichlorohydrin', '250x kubejs:caustic_soda']
+            [Fluid('250x kubejs:epoxy_resin'), Fluid('250x kubejs:salt_solution'), Fluid('250x minecraft:water')],
+            ['2x kubejs:bisphenol_a', Fluid('250x kubejs:epichlorohydrin'), Fluid('250x kubejs:caustic_soda')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -109,7 +109,7 @@ ServerEvents.recipes(event => {
 // Polyethylene Formation: n C2H4 -> [CH2-CH2]n
 // Addition Polymerization, Quantities Represent Repeat Units
     event.recipes.tfmg
-        .vat_machine_recipe([molten('polyethylene', 100)], ['200x kubejs:ethylene'])
+        .vat_machine_recipe([Fluid(molten('polyethylene', 100))], [Fluid('200x kubejs:ethylene')])
         .processingTime(80)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
@@ -118,7 +118,7 @@ ServerEvents.recipes(event => {
 // Polyethylene Formation, Zinc Variant: n C2H4 -> [CH2-CH2]n
 // Same Repeat Equation, Returned Zinc Does Not Establish A Suitable Initiator
     event.recipes.tfmg
-        .vat_machine_recipe([molten('polyethylene', 100), powder('zinc')], ['200x kubejs:ethylene', powder('zinc')])
+        .vat_machine_recipe([Fluid(molten('polyethylene', 100)), powder('zinc')], [Fluid('200x kubejs:ethylene'), powder('zinc')])
         .processingTime(50)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
@@ -127,7 +127,7 @@ ServerEvents.recipes(event => {
 // Polypropylene Formation: n C3H6 -> [CH2-CH(CH3)]n
 // Addition Polymerization, Suitable Catalyst Conditions Are Implicit
     event.recipes.tfmg
-        .vat_machine_recipe([molten('polypropylene', 100)], ['200x kubejs:propylene'])
+        .vat_machine_recipe([Fluid(molten('polypropylene', 100))], [Fluid('200x kubejs:propylene')])
         .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
         .machines('tfmg:mixer')
@@ -139,8 +139,8 @@ ServerEvents.recipes(event => {
 // EDC Is 1,2 Dichloroethane, Iron Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:edc', 'kubejs:iron_catalyst'],
-            ['1000x kubejs:ethylene', '1000x kubejs:chlorine', 'kubejs:iron_catalyst']
+            [Fluid('500x kubejs:edc'), 'kubejs:iron_catalyst'],
+            [Fluid('1000x kubejs:ethylene'), Fluid('1000x kubejs:chlorine'), 'kubejs:iron_catalyst']
         )
         .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -151,8 +151,8 @@ ServerEvents.recipes(event => {
 // EDC Cracking Produces Vinyl Chloride And HCl
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:vinyl_chloride_monomer', '500x kubejs:muriatic_acid'],
-            ['500x kubejs:edc']
+            [Fluid('500x kubejs:vinyl_chloride_monomer'), Fluid('500x kubejs:muriatic_acid')],
+            [Fluid('500x kubejs:edc')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -163,8 +163,8 @@ ServerEvents.recipes(event => {
 // Addition Polymerization, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg
         .vat_machine_recipe(
-            [molten('polyvinyl_chloride', 1000), 'kubejs:sulfur_copper_catalyst'],
-            ['1000x kubejs:vinyl_chloride_monomer', 'kubejs:sulfur_copper_catalyst']
+            [Fluid(molten('polyvinyl_chloride', 1000)), 'kubejs:sulfur_copper_catalyst'],
+            [Fluid('1000x kubejs:vinyl_chloride_monomer'), 'kubejs:sulfur_copper_catalyst']
         )
         .processingTime(150)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -175,8 +175,8 @@ ServerEvents.recipes(event => {
 // Same Repeat Equation, This Equation Does Not Validate The Catalyst System
     event.recipes.tfmg
         .vat_machine_recipe(
-            [molten('polyvinyl_chloride', 1000), 'kubejs:sulfur_copper_catalyst', powder('zinc')],
-            ['1000x kubejs:vinyl_chloride_monomer', 'kubejs:sulfur_copper_catalyst', powder('zinc')]
+            [Fluid(molten('polyvinyl_chloride', 1000)), 'kubejs:sulfur_copper_catalyst', powder('zinc')],
+            [Fluid('1000x kubejs:vinyl_chloride_monomer'), 'kubejs:sulfur_copper_catalyst', powder('zinc')]
         )
         .processingTime(90)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -187,8 +187,8 @@ ServerEvents.recipes(event => {
 // Para Xylene Oxidation, Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['kubejs:terephthalic_acid', '250x minecraft:water', 'kubejs:oxidation_catalyst'],
-            ['125x kubejs:paraxylene', '750x kubejs:oxygen', 'kubejs:oxidation_catalyst']
+            ['kubejs:terephthalic_acid', Fluid('250x minecraft:water'), 'kubejs:oxidation_catalyst'],
+            [Fluid('125x kubejs:paraxylene'), Fluid('750x kubejs:oxygen'), 'kubejs:oxidation_catalyst']
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -199,8 +199,8 @@ ServerEvents.recipes(event => {
 // Aggregate Ethylene Oxide Formation And Hydration
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:ethylene_glycol', 'kubejs:silver_catalyst'],
-            ['1000x kubejs:ethylene', '500x kubejs:oxygen', '500x minecraft:water', 'kubejs:silver_catalyst']
+            [Fluid('500x kubejs:ethylene_glycol'), 'kubejs:silver_catalyst'],
+            [Fluid('1000x kubejs:ethylene'), Fluid('500x kubejs:oxygen'), Fluid('500x minecraft:water'), 'kubejs:silver_catalyst']
         )
         .processingTime(180)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -211,8 +211,8 @@ ServerEvents.recipes(event => {
 // Bulk Condensation Equation Ignores Chain Ends
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['250x kubejs:molten_pet', '500x minecraft:water'],
-            ['2x kubejs:terephthalic_acid', '250x kubejs:ethylene_glycol']
+            [Fluid('250x kubejs:molten_pet'), Fluid('500x minecraft:water')],
+            ['2x kubejs:terephthalic_acid', Fluid('250x kubejs:ethylene_glycol')]
         )
         .processingTime(350)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -223,8 +223,8 @@ ServerEvents.recipes(event => {
 // Bulk Condensation Equation Ignores Chain Ends
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:molten_pet', '1000x minecraft:water'],
-            ['4x kubejs:terephthalic_acid', '500x kubejs:ethylene_glycol']
+            [Fluid('500x kubejs:molten_pet'), Fluid('1000x minecraft:water')],
+            ['4x kubejs:terephthalic_acid', Fluid('500x kubejs:ethylene_glycol')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])

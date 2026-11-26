@@ -13,7 +13,7 @@ ServerEvents.recipes(event => {
             ),
             event.recipes.create.filling('kubejs:incomplete_industrial_iron_ingot', [
                 'kubejs:incomplete_industrial_iron_ingot',
-                '500x #cwi:water'
+                Fluid('500x #cwi:water')
             ])
         ])
         .transitionalItem('kubejs:incomplete_industrial_iron_ingot')
@@ -35,7 +35,7 @@ ServerEvents.recipes(event => {
             ),
             event.recipes.create.filling('kubejs:incomplete_industrial_iron_blade', [
                 'kubejs:incomplete_industrial_iron_blade',
-                '500x #cwi:water'
+                Fluid('500x #cwi:water')
             ]),
             event.recipes.vintageimprovements
                 .polishing(['kubejs:incomplete_industrial_iron_blade'], 'kubejs:incomplete_industrial_iron_blade')
@@ -61,7 +61,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_mechanical_arm_base', [
                 'kubejs:incomplete_mechanical_arm_base',
-                '100x kubejs:molten_sticky_resin'
+                Fluid('100x kubejs:molten_sticky_resin')
             ])
         ])
         .transitionalItem('kubejs:incomplete_mechanical_arm_base')
@@ -83,7 +83,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_integrated_electron_tube', [
                 'kubejs:incomplete_integrated_electron_tube',
-                '100x kubejs:molten_sticky_resin'
+                Fluid('100x kubejs:molten_sticky_resin')
             ])
         ])
         .transitionalItem('kubejs:incomplete_integrated_electron_tube')
@@ -105,7 +105,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_distillation_controller', [
                 'kubejs:incomplete_distillation_controller',
-                '100x kubejs:molten_sticky_resin'
+                Fluid('100x kubejs:molten_sticky_resin')
             ])
         ])
         .transitionalItem('kubejs:incomplete_distillation_controller')
@@ -131,7 +131,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_fluid_combustion_module', [
                 'kubejs:incomplete_fluid_combustion_module',
-                '100x kubejs:molten_sticky_resin'
+                Fluid('100x kubejs:molten_sticky_resin')
             ])
         ])
         .transitionalItem('kubejs:incomplete_fluid_combustion_module')

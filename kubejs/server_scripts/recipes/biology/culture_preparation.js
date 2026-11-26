@@ -44,7 +44,7 @@ ServerEvents.recipes(event => {
                         steps.push(event.recipes.create.deploying(transition, [transition, ingredient]))
                     } else if (step.type === 'filling') {
                         steps.push(
-                            event.recipes.create.filling(transition, [transition, `${step.amount}x ${step.fluid}`])
+                            event.recipes.create.filling(transition, [transition, Fluid(`${step.amount}x ${step.fluid}`)])
                         )
                     }
                 }

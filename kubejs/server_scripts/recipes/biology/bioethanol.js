@@ -1,15 +1,15 @@
 // priority: 7289
 
 ServerEvents.recipes(event => {
-    event.recipes.create.mixing('250x createaddition:bioethanol', [
+    event.recipes.create.mixing(Fluid('250x createaddition:bioethanol'), [
         'minecraft:sugar',
         'createaddition:biomass',
-        '250x kubejs:distilled_water'
+        Fluid('250x kubejs:distilled_water')
     ])
-    event.recipes.create.mixing('250x createaddition:bioethanol', [
-        '125x kubejs:syrup',
+    event.recipes.create.mixing(Fluid('250x createaddition:bioethanol'), [
+        Fluid('125x kubejs:syrup'),
         'createaddition:biomass',
-        '125x kubejs:distilled_water'
+        Fluid('125x kubejs:distilled_water')
     ])
-    event.recipes.create.mixing('createaddition:biomass', ['createaddition:biomass_pellet', '50x minecraft:water'])
+    event.recipes.create.mixing('createaddition:biomass', ['createaddition:biomass_pellet', Fluid('50x minecraft:water')])
 })

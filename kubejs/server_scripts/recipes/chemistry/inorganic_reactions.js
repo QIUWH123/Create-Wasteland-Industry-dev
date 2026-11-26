@@ -4,8 +4,8 @@ ServerEvents.recipes(event => {
 // Hydrogen-Chloride Preparation: NaCl + H2SO4 -> NaHSO4 + HCl
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['125x kubejs:muriatic_acid', 'kubejs:sodium_bisulfate_powder'],
-            ['ratatouille:salt', '125x kubejs:sulfuric_acid']
+            [Fluid('125x kubejs:muriatic_acid'), 'kubejs:sodium_bisulfate_powder'],
+            ['ratatouille:salt', Fluid('125x kubejs:sulfuric_acid')]
         )
         .processingTime(90)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -14,8 +14,8 @@ ServerEvents.recipes(event => {
 // Overall Deacon Reaction, Copper Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['kubejs:chlorine_copper_catalyst', '1000x kubejs:chlorine', '500x minecraft:water'],
-            ['kubejs:chlorine_copper_catalyst', '1000x kubejs:muriatic_acid', '500x kubejs:oxygen']
+            ['kubejs:chlorine_copper_catalyst', Fluid('1000x kubejs:chlorine'), Fluid('500x minecraft:water')],
+            ['kubejs:chlorine_copper_catalyst', Fluid('1000x kubejs:muriatic_acid'), Fluid('500x kubejs:oxygen')]
         )
         .processingTime(60)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -24,8 +24,8 @@ ServerEvents.recipes(event => {
 // Overall Deacon Reaction, Copper Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['kubejs:chlorine_copper_catalyst', '4000x kubejs:chlorine', '2000x minecraft:water'],
-            ['kubejs:chlorine_copper_catalyst', '4000x kubejs:muriatic_acid', '2000x kubejs:oxygen']
+            ['kubejs:chlorine_copper_catalyst', Fluid('4000x kubejs:chlorine'), Fluid('2000x minecraft:water')],
+            ['kubejs:chlorine_copper_catalyst', Fluid('4000x kubejs:muriatic_acid'), Fluid('2000x kubejs:oxygen')]
         )
         .processingTime(100)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -34,8 +34,8 @@ ServerEvents.recipes(event => {
 // Iron Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['400x kubejs:ammonia', 'kubejs:iron_catalyst'],
-            ['kubejs:iron_catalyst', '200x kubejs:nitrogen', '600x kubejs:hydrogen']
+            [Fluid('400x kubejs:ammonia'), 'kubejs:iron_catalyst'],
+            ['kubejs:iron_catalyst', Fluid('200x kubejs:nitrogen'), Fluid('600x kubejs:hydrogen')]
         )
         .processingTime(240)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -44,8 +44,8 @@ ServerEvents.recipes(event => {
 // Extra Catalyst Changes Duration, Not Stoichiometry
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['400x kubejs:ammonia', 'kubejs:iron_catalyst', 'kubejs:iron_catalyst'],
-            ['kubejs:iron_catalyst', 'kubejs:iron_catalyst', '200x kubejs:nitrogen', '600x kubejs:hydrogen']
+            [Fluid('400x kubejs:ammonia'), 'kubejs:iron_catalyst', 'kubejs:iron_catalyst'],
+            ['kubejs:iron_catalyst', 'kubejs:iron_catalyst', Fluid('200x kubejs:nitrogen'), Fluid('600x kubejs:hydrogen')]
         )
         .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -54,8 +54,8 @@ ServerEvents.recipes(event => {
 // Overall Ostwald Route, Oxidation And Absorption Stages Are Combined
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['50x kubejs:nitric_acid', '50x minecraft:water', 'kubejs:platinum_catalyst'],
-            ['100x kubejs:ammonia', '200x kubejs:oxygen', 'kubejs:platinum_catalyst']
+            [Fluid('50x kubejs:nitric_acid'), Fluid('50x minecraft:water'), 'kubejs:platinum_catalyst'],
+            [Fluid('100x kubejs:ammonia'), Fluid('200x kubejs:oxygen'), 'kubejs:platinum_catalyst']
         )
         .processingTime(100)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])

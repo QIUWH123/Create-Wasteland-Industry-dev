@@ -25,10 +25,10 @@ ServerEvents.recipes(function (event) {
         C: 'farmersdelight:canvas'
     })
 
-    event.recipes.create.mixing('500x kubejs:pulp', ['create:pulp', '500x #cwi:water']).processingTime(200)
-    event.recipes.create.mixing('500x kubejs:fine_pulp', '500x kubejs:pulp').processingTime(200)
+    event.recipes.create.mixing(Fluid('500x kubejs:pulp'), ['create:pulp', Fluid('500x #cwi:water')]).processingTime(200)
+    event.recipes.create.mixing(Fluid('500x kubejs:fine_pulp'), Fluid('500x kubejs:pulp')).processingTime(200)
 
-    event.recipes.create.filling('kubejs:wet_web', ['kubejs:forming_fabric', '100x kubejs:fine_pulp'])
+    event.recipes.create.filling('kubejs:wet_web', ['kubejs:forming_fabric', Fluid('100x kubejs:fine_pulp')])
 
     event.recipes.create.pressing('kubejs:pressed_wet_web', 'kubejs:wet_web')
     event.recipes.create.pressing(['minecraft:paper', 'kubejs:forming_fabric'], 'kubejs:dried_web')

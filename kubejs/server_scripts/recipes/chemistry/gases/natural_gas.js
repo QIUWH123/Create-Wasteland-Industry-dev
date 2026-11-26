@@ -7,8 +7,8 @@ ServerEvents.recipes(event => {
 // Sodium Carbonate Solution Uses 1 mB Per Mol Of Na2CO3, With Carrier Water Implicit
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['900x kubejs:purified_natural_gas', '50x kubejs:sodium_carbonate_solution', '50x kubejs:distilled_water'],
-            ['1000x kubejs:natural_gas', '100x kubejs:caustic_soda']
+            [Fluid('900x kubejs:purified_natural_gas'), Fluid('50x kubejs:sodium_carbonate_solution'), Fluid('50x kubejs:distilled_water')],
+            [Fluid('1000x kubejs:natural_gas'), Fluid('100x kubejs:caustic_soda')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -18,8 +18,8 @@ ServerEvents.recipes(event => {
 // Mixture Phase Change, Blue Ice Represents Fictional Cryogenic Cooling
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['250x kubejs:condensed_natural_gas', 'minecraft:ice'],
-            ['minecraft:blue_ice', '500x kubejs:purified_natural_gas']
+            [Fluid('250x kubejs:condensed_natural_gas'), 'minecraft:ice'],
+            ['minecraft:blue_ice', Fluid('500x kubejs:purified_natural_gas')]
         )
         .processingTime(100)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])

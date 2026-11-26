@@ -28,11 +28,11 @@ ServerEvents.recipes(event => {
             event.recipes.create.pressing('kubejs:incomplete_fine_whetstone', 'kubejs:incomplete_fine_whetstone'),
             event.recipes.create.filling('kubejs:incomplete_fine_whetstone', [
                 'kubejs:incomplete_fine_whetstone',
-                '100x #cwi:water'
+                Fluid('100x #cwi:water')
             ]),
             event.recipes.create.filling('kubejs:incomplete_fine_whetstone', [
                 'kubejs:incomplete_fine_whetstone',
-                '100x #cwi:water'
+                Fluid('100x #cwi:water')
             ]),
             event.recipes.vintageimprovements
                 .polishing(['kubejs:incomplete_fine_whetstone'], 'kubejs:incomplete_fine_whetstone')

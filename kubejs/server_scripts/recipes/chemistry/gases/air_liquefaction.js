@@ -5,8 +5,8 @@ ServerEvents.recipes(event => {
 // Mixture Phase Change, Blue Ice Represents Fictional Cryogenic Cooling
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:condensed_air', 'minecraft:ice'],
-            ['minecraft:blue_ice', '1000x kubejs:air']
+            [Fluid('500x kubejs:condensed_air'), 'minecraft:ice'],
+            ['minecraft:blue_ice', Fluid('1000x kubejs:air')]
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])

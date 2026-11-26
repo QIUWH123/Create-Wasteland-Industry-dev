@@ -5,15 +5,15 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:soaked_depleted_dirt', 'kubejs:depleted_dirt', [
             event.recipes.create.filling('kubejs:wet_depleted_dirt', [
                 'kubejs:wet_depleted_dirt',
-                '250x minecraft:water'
+                Fluid('250x minecraft:water')
             ]),
             event.recipes.create.filling('kubejs:wet_depleted_dirt', [
                 'kubejs:wet_depleted_dirt',
-                '250x minecraft:water'
+                Fluid('250x minecraft:water')
             ]),
             event.recipes.create.filling('kubejs:wet_depleted_dirt', [
                 'kubejs:wet_depleted_dirt',
-                '250x minecraft:water'
+                Fluid('250x minecraft:water')
             ])
         ])
         .transitionalItem('kubejs:wet_depleted_dirt')
@@ -35,7 +35,7 @@ ServerEvents.recipes(event => {
             [
                 event.recipes.create.filling('kubejs:dust-covered_seeds', [
                     'kubejs:dust-covered_seeds',
-                    '50x minecraft:water'
+                    Fluid('50x minecraft:water')
                 ])
             ]
         )

@@ -7,8 +7,8 @@ ServerEvents.recipes(event => {
 // Mixture Coking, Feed Composition Is Unspecified
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['tfmg:coal_coke_dust', '125x kubejs:diesel', '125x kubejs:naphtha', '250x kubejs:cracked_gas'],
-            ['500x kubejs:slurry_oil']
+            ['tfmg:coal_coke_dust', Fluid('125x kubejs:diesel'), Fluid('125x kubejs:naphtha'), Fluid('250x kubejs:cracked_gas')],
+            [Fluid('500x kubejs:slurry_oil')]
         )
         .processingTime(300)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -19,8 +19,8 @@ ServerEvents.recipes(event => {
 // Mixture Coking, Feed Composition Is Unspecified
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['tfmg:coal_coke_dust', '125x kubejs:diesel', '125x kubejs:naphtha', '250x kubejs:cracked_gas'],
-            ['500x kubejs:visbreaker_residue']
+            ['tfmg:coal_coke_dust', Fluid('125x kubejs:diesel'), Fluid('125x kubejs:naphtha'), Fluid('250x kubejs:cracked_gas')],
+            [Fluid('500x kubejs:visbreaker_residue')]
         )
         .processingTime(280)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -32,13 +32,13 @@ ServerEvents.recipes(event => {
     event.recipes.tfmg
         .vat_machine_recipe(
             [
-                '150x kubejs:benzene',
-                '100x kubejs:toluene',
-                '100x kubejs:xylene',
-                '150x kubejs:raffinate',
+                Fluid('150x kubejs:benzene'),
+                Fluid('100x kubejs:toluene'),
+                Fluid('100x kubejs:xylene'),
+                Fluid('150x kubejs:raffinate'),
                 'kubejs:nickel_catalyst'
             ],
-            ['450x kubejs:pyrolysis_gasoline', '100x kubejs:hydrogen', 'kubejs:nickel_catalyst']
+            [Fluid('450x kubejs:pyrolysis_gasoline'), Fluid('100x kubejs:hydrogen'), 'kubejs:nickel_catalyst']
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -49,8 +49,8 @@ ServerEvents.recipes(event => {
 // Steam Is Returned As Diluent
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:ethylene', '500x kubejs:hydrogen', '100x kubejs:steam'],
-            ['500x kubejs:ethane', '100x kubejs:steam']
+            [Fluid('500x kubejs:ethylene'), Fluid('500x kubejs:hydrogen'), Fluid('100x kubejs:steam')],
+            [Fluid('500x kubejs:ethane'), Fluid('100x kubejs:steam')]
         )
         .processingTime(120)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -61,8 +61,8 @@ ServerEvents.recipes(event => {
 // All Four Reacting Fluids Are Registered Gases And Use Equal Mole Quantities
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['200x kubejs:benzene', '200x kubejs:methane', 'kubejs:dehydrogenation_catalyst'],
-            ['200x kubejs:toluene', '200x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst']
+            [Fluid('200x kubejs:benzene'), Fluid('200x kubejs:methane'), 'kubejs:dehydrogenation_catalyst'],
+            [Fluid('200x kubejs:toluene'), Fluid('200x kubejs:hydrogen'), 'kubejs:dehydrogenation_catalyst']
         )
         .processingTime(200)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -73,8 +73,8 @@ ServerEvents.recipes(event => {
 // Dehydrogenation Catalyst Is Returned
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['500x kubejs:propylene', '500x kubejs:hydrogen', 'kubejs:dehydrogenation_catalyst'],
-            ['500x kubejs:propane', 'kubejs:dehydrogenation_catalyst']
+            [Fluid('500x kubejs:propylene'), Fluid('500x kubejs:hydrogen'), 'kubejs:dehydrogenation_catalyst'],
+            [Fluid('500x kubejs:propane'), 'kubejs:dehydrogenation_catalyst']
         )
         .processingTime(250)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])
@@ -85,8 +85,8 @@ ServerEvents.recipes(event => {
 // Mixture Hydrogen Processing, No Unique Balanced Molecular Equation
     event.recipes.tfmg
         .vat_machine_recipe(
-            ['300x kubejs:aromatic_solvent', '100x kubejs:naphtha', 'kubejs:nickel_catalyst'],
-            ['500x kubejs:diesel', '200x kubejs:hydrogen', 'kubejs:nickel_catalyst']
+            [Fluid('300x kubejs:aromatic_solvent'), Fluid('100x kubejs:naphtha'), 'kubejs:nickel_catalyst'],
+            [Fluid('500x kubejs:diesel'), Fluid('200x kubejs:hydrogen'), 'kubejs:nickel_catalyst']
         )
         .processingTime(220)
         .allowVatTypes(['tfmg:steel', 'tfmg:fireproof'])

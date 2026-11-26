@@ -76,7 +76,7 @@ ServerEvents.recipes(event => {
     event.recipes.create
         .compacting(
             ['kubejs:rhyolite_gravel', CreateItem.of(Item.of('kubejs:rhyolite_powder'), 0.37)],
-            ['kubejs:granite_gravel', 'minecraft:flint', '250x minecraft:lava']
+            ['kubejs:granite_gravel', 'minecraft:flint', Fluid('250x minecraft:lava')]
         )
         .superheated()
 

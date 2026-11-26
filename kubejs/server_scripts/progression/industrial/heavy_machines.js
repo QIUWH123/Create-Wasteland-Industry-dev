@@ -19,7 +19,7 @@ ServerEvents.recipes(event => {
                 .itemAsHead(block('steel')),
             event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', [
                 'createmetallurgy:incomplete_industrial_crucible',
-                molten('steel', 200)
+                Fluid(molten('steel', 200))
             ]),
             event.recipes.vintageimprovements
                 .polishing(
@@ -52,7 +52,7 @@ ServerEvents.recipes(event => {
                 .itemAsHead(block('steel')),
             event.recipes.create.filling('createmetallurgy:incomplete_industrial_crucible', [
                 'createmetallurgy:incomplete_industrial_crucible',
-                molten('steel', 200)
+                Fluid(molten('steel', 200))
             ]),
             event.recipes.vintageimprovements
                 .polishing(
@@ -69,7 +69,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:heavy_machine', 'tfmg:heavy_machinery_casing', [
             event.recipes.create.filling('kubejs:incomplete_heavy_machine', [
                 'kubejs:incomplete_heavy_machine',
-                '1000x createdieselgenerators:plant_oil'
+                Fluid('1000x createdieselgenerators:plant_oil')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', [
                 'kubejs:incomplete_heavy_machine',
@@ -95,7 +95,7 @@ ServerEvents.recipes(event => {
         .sequenced_assembly('kubejs:heavy_machine', 'tfmg:heavy_machinery_casing', [
             event.recipes.create.filling('kubejs:incomplete_heavy_machine', [
                 'kubejs:incomplete_heavy_machine',
-                '100x kubejs:lubrication_oil'
+                Fluid('100x kubejs:lubrication_oil')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_heavy_machine', [
                 'kubejs:incomplete_heavy_machine',
@@ -144,7 +144,7 @@ ServerEvents.recipes(event => {
             ),
             event.recipes.create.filling('kubejs:incomplete_engine_cylinder', [
                 'kubejs:incomplete_engine_cylinder',
-                '25x kubejs:lubrication_oil'
+                Fluid('25x kubejs:lubrication_oil')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_engine_cylinder', [
                 'kubejs:incomplete_engine_cylinder',
@@ -166,7 +166,7 @@ ServerEvents.recipes(event => {
             ),
             event.recipes.create.filling('kubejs:incomplete_steel_fuel_injector', [
                 'kubejs:incomplete_steel_fuel_injector',
-                '25x kubejs:lubrication_oil'
+                Fluid('25x kubejs:lubrication_oil')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_steel_fuel_injector', [
                 'kubejs:incomplete_steel_fuel_injector',
@@ -204,7 +204,7 @@ ServerEvents.recipes(event => {
             ]),
             event.recipes.create.filling('kubejs:incomplete_diesel_engine', [
                 'kubejs:incomplete_diesel_engine',
-                '50x kubejs:lubrication_oil'
+                Fluid('50x kubejs:lubrication_oil')
             ]),
             event.recipes.create.deploying('kubejs:incomplete_diesel_engine', [
                 'kubejs:incomplete_diesel_engine',
