@@ -19,12 +19,16 @@ remain in each project's own `AGENTS.md`.
 
 ## Scope And Collaboration
 
+- Refer to the person directing CWI work as “the user” in chats and project
+  notes. Avoid using names inferred from computer accounts or filesystem paths.
 - CWI Visual in `cwi-visuals-1.21.1` combines the former CWI Weather ash,
   particles and fog/mist with persistent appearance, as requested on 2026-11-13.
-  `cwi-weather-1.21.1` is reference-only; implement and deploy the combined mod
-  from Visual. Core retains gameplay/pollution and Menu title/loading screens.
-- Worldgen's primary source is `cwi-worldgen-classic-terrain-1.21.1`, as selected
-  by the user on 2026-11-13. The former `cwi-worldgen-1.21.1` project is reference-only.
+  Implement and deploy the combined mod from Visual. The standalone Weather
+  archive is listed in the [Ash Weather guide](docs/core_mods/visual/ASH_WEATHER.md).
+  Core retains gameplay/pollution and Menu title/loading screens.
+- Worldgen Dev owns the primary source in `cwi-worldgen-1.21.1`. The legacy
+  checkout is a read-only reference in `work/private-recovery/cwi-worldgen-legacy-1.21.1`
+  under the IDEA workspace.
   Follow the primary project's guide and instructions for automatic verified
   JAR replacement after completed implementations.
 - Preserve existing uncommitted work, unrelated files and other agents' edits.
@@ -64,9 +68,12 @@ remain in each project's own `AGENTS.md`.
 - Installation requires the normal filesystem permissions. If blocked, retain
   a concrete checked update and explain the blocker; do not bypass it or claim
   delivery. Documentation-only work needs no mod build, install or game launch.
-- Clean up completed work: remove obsolete generated workspaces, copied pack
-  baselines, temporary runs, duplicate outputs and superseded raw logs after
-  checking active consumers. Ignored files still consume storage. Follow
+- Clean up after every testing session and before completing a task: stop owned
+  test processes, including Node servers, watchers and child processes, and
+  remove disposable test scripts, generated assets, temporary mod copies,
+  workspaces and outputs after checking active consumers. Bound scratch files
+  and process lifetimes; handle failed or interrupted tests too. Ignored files
+  still consume storage. Follow
   [Workspace Cleanup](docs/core_mods/MODDING_STANDARDS.md#workspace-cleanup);
   preserve real source, maintained fixtures and required release/rollback files.
 - Report what changed, what was verified, what is installed, and what still
