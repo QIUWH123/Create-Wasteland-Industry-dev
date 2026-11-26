@@ -17,30 +17,14 @@ ServerEvents.loaded(event => {
 
 PlayerEvents.loggedIn(event => {
     const { player, server } = event
-    if (!server.persistentData.contains('first_player_enter')) {
-        server.persistentData.putBoolean('first_player_enter', true)
-        const x = Math.floor(player.x)
-        const y = Math.floor(player.y)
-        const z = Math.floor(player.z)
-        server.persistentData.putInt('starter_x', x + 65)
-        server.persistentData.putInt('starter_y', y - 56)
-        server.persistentData.putInt('starter_z', z + 22)
-        server.runCommandSilent(`place template cwi:filled_starter_bunker ${x} ${y - 58} ${z}`)
-        server.runCommandSilent(`place template cwi:starter_bunker ${x} ${y - 58} ${z}`)
-        server.runCommandSilent('kill @e[type=item]')
-    }
 
     if (!player.persistentData.contains('first_enter')) {
         player.persistentData.putBoolean('first_enter', true)
 
-        const playerX = server.persistentData.getInt('starter_x')
-        const playerY = server.persistentData.getInt('starter_y')
-        const playerZ = server.persistentData.getInt('starter_z')
-
-        player.setX(playerX + 1)
-        player.setY(playerY)
-        player.setZ(playerZ + 1)
-        player.setRotation(90, 0)
+    // Worldgen Places The Bunker And Positions Players Before This Presentation
+        const playerX = Math.floor(player.x) - 1
+        const playerY = Math.floor(player.y)
+        const playerZ = Math.floor(player.z) - 1
 
         player.potionEffects.add('minecraft:nausea', 100, 0, false, false)
         player.potionEffects.add('minecraft:blindness', 40, 0, false, false)
