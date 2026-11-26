@@ -105,6 +105,15 @@ StartupEvents.registry('block', event => {
             tier: 'stone'
         },
         {
+            name: 'vanadium_block',
+            sound: 'metal',
+            hardness: 5,
+            resistance: 6,
+            tool: 'pickaxe',
+            needsTool: true,
+            tier: 'stone'
+        },
+        {
             name: 'stainless_steel_block',
             sound: 'metal',
             hardness: 5,

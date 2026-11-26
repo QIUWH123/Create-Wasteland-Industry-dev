@@ -93,8 +93,7 @@ StartupEvents.registry('block', event => {
         })
     })
 
-    event
-        .create('reinforced_glass', 'casing')
+    event.create('reinforced_glass', 'casing')
         .replaceTexture('block', 'kubejs:block/casings/reinforced_glass')
         .replaceTexture('connected', 'kubejs:block/casings/reinforced_glass_connected')
         .soundType('metal')
@@ -108,12 +107,11 @@ StartupEvents.registry('block', event => {
         .redstoneConductor(false)
         .defaultCutout()
 
-    event
-        .create('industrial_casing', 'casing')
+    event.create('industrial_casing', 'casing')
         .replaceTexture('block', 'kubejs:block/casings/industrial_casing')
         .replaceTexture('connected', 'kubejs:block/casings/industrial_casing_connected')
-        .replaceTexture('cogwheel_side', 'kubejs:block/casings/industrial_encased_cogwheel_side')
-        .replaceTexture('cogwheel_side_connected', 'kubejs:block/casings/industrial_encased_cogwheel_side_connected')
+        .replaceTexture('encased_cogwheel_side', 'kubejs:block/casings/industrial_encased_cogwheel_side')
+        .replaceTexture('encased_cogwheel_side_connected', 'kubejs:block/casings/industrial_encased_cogwheel_side_connected')
         .replaceTexture('gearbox', 'kubejs:block/casings/industrial_gearbox')
         .replaceTexture('encased_pipe', 'kubejs:block/casings/industrial_encased_pipe')
         .cogwheelCasing()
@@ -127,15 +125,11 @@ StartupEvents.registry('block', event => {
         .tagBlock('minecraft:needs_stone_tool')
         .mapColor('#FF5500')
 
-    event
-        .create('stainless_steel_casing', 'casing')
+    event.create('stainless_steel_casing', 'casing')
         .replaceTexture('block', 'kubejs:block/casings/stainless_steel_casing')
         .replaceTexture('connected', 'kubejs:block/casings/stainless_steel_casing_connected')
-        .replaceTexture('cogwheel_side', 'kubejs:block/casings/stainless_steel_encased_cogwheel_side')
-        .replaceTexture(
-            'cogwheel_side_connected',
-            'kubejs:block/casings/stainless_steel_encased_cogwheel_side_connected'
-        )
+        .replaceTexture('encased_cogwheel_side', 'kubejs:block/casings/stainless_steel_encased_cogwheel_side')
+        .replaceTexture('encased_cogwheel_side_connected', 'kubejs:block/casings/stainless_steel_encased_cogwheel_side_connected')
         .replaceTexture('gearbox', 'kubejs:block/casings/stainless_steel_gearbox')
         .replaceTexture('encased_pipe', 'kubejs:block/casings/stainless_steel_encased_pipe')
         .cogwheelCasing()
@@ -149,12 +143,12 @@ StartupEvents.registry('block', event => {
         .tagBlock('minecraft:needs_iron_tool')
         .mapColor('#FF5500')
 
-    for (const material of ['industrial_iron', 'stainless_steel']) {
+    for (const [material, texture] of [['industrial_iron', 'industrial'], ['stainless_steel', 'stainless_steel']]) {
         for (const type of ['gearbox', 'vertical_gearbox', 'six_way_gearbox']) {
             event
                 .create(`${material}_${type}`, type)
-                .replaceTexture('casing', `kubejs:block/casings/${material}_casing`)
-                .replaceTexture('gearbox', `kubejs:block/casings/${material}_gearbox`)
+                .replaceTexture('casing', `kubejs:block/casings/${texture}_casing`)
+                .replaceTexture('gearbox', `kubejs:block/casings/${texture}_gearbox`)
         }
     }
 })
