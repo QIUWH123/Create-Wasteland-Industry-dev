@@ -78,6 +78,10 @@ RecipeViewerEvents.removeEntries('item', event => {
     itemToHide.forEach(id => {
         if (Item.exists(id)) event.remove(id)
     })
+
+    global.retiredCreateAdditionParts.forEach(part => {
+        if (Item.exists(part.id)) event.remove(part.id)
+    })
 })
 
 RecipeViewerEvents.removeEntries('fluid', event => {

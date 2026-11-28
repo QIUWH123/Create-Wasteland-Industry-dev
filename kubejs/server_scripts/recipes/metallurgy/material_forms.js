@@ -1,6 +1,14 @@
 // priority: 6900
 
 ServerEvents.recipes(event => {
+    event.recipes.createaddition
+        .charging(rod('electrum'), rod('gold'), 18000, 360)
+        .id('createaddition:charging/electrify_gold_rod')
+
+    event.recipes.createaddition
+        .charging(wire('electrum'), wire('gold'), 18000, 360)
+        .id('createaddition:charging/electrify_gold_wire')
+
 // Material Data And Mold Setup
 
     const materials = Object.values(global.materialTypes)

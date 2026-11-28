@@ -252,6 +252,8 @@ ServerEvents.recipes(event => {
 
     // Create Addition
 
+        'createaddition:charging/electrify_gold_rod',
+        'createaddition:charging/electrify_gold_wire',
         'createaddition:compacting/seed_oil',
         'createaddition:crafting/copper_spool',
         'createaddition:crafting/electrum_spool',

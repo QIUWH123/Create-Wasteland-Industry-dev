@@ -65,4 +65,13 @@ ServerEvents.tags('item', event => {
         if (items.rod) event.add('cwi:rods', items.rod)
         if (items.block) event.add('cwi:blocks', items.block)
     })
+
+    global.retiredCreateAdditionParts.forEach(part => {
+        const replacement = global.materialTypes[part.material].items[part.form]
+        const tag = `c:${part.form}s`
+        event.remove(`${tag}/${part.material}`, part.id)
+        event.remove(`${tag}/all_metal`, part.id)
+        event.add(`${tag}/${part.material}`, replacement)
+        event.add(`${tag}/all_metal`, replacement)
+    })
 })

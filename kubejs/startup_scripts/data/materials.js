@@ -1,5 +1,17 @@
 // priority: 9797
 
+global.retiredCreateAdditionParts = [
+    ['brass', 'rod'],
+    ['copper', 'rod'],
+    ['copper', 'wire'],
+    ['electrum', 'rod'],
+    ['electrum', 'wire'],
+    ['gold', 'rod'],
+    ['gold', 'wire'],
+    ['iron', 'rod'],
+    ['iron', 'wire']
+].map(([material, form]) => ({ material: material, form: form, id: `createaddition:${material}_${form}` }))
+
 global.outPutMaterial = [
     ['aluminum', false],
     ['cobalt', true],
@@ -53,7 +65,7 @@ global.materialTypes = {
             ingot: 'create:brass_ingot',
             nugget: 'create:brass_nugget',
             sheet: 'create:brass_sheet',
-            rod: 'createaddition:brass_rod',
+            rod: 'kubejs:brass_rod',
             wire: 'kubejs:brass_wire',
             spring: 'kubejs:brass_spring',
             block: 'create:brass_block'
@@ -125,8 +137,8 @@ global.materialTypes = {
             ingot: 'createaddition:electrum_ingot',
             nugget: 'createaddition:electrum_nugget',
             sheet: 'createaddition:electrum_sheet',
-            rod: 'createaddition:electrum_rod',
-            wire: 'createaddition:electrum_wire',
+            rod: 'kubejs:electrum_rod',
+            wire: 'kubejs:electrum_wire',
             spring: 'kubejs:electrum_spring',
             block: 'createaddition:electrum_block'
         }
@@ -217,8 +229,8 @@ global.materialTypes = {
             ingot: 'minecraft:copper_ingot',
             nugget: 'create:copper_nugget',
             sheet: 'create:copper_sheet',
-            rod: 'createaddition:copper_rod',
-            wire: 'createaddition:copper_wire',
+            rod: 'kubejs:copper_rod',
+            wire: 'kubejs:copper_wire',
             spring: 'kubejs:copper_spring',
             block: 'minecraft:copper_block'
         }
@@ -235,8 +247,8 @@ global.materialTypes = {
             ingot: 'minecraft:gold_ingot',
             nugget: 'minecraft:gold_nugget',
             sheet: 'create:golden_sheet',
-            rod: 'createaddition:gold_rod',
-            wire: 'createaddition:gold_wire',
+            rod: 'kubejs:gold_rod',
+            wire: 'kubejs:gold_wire',
             spring: 'kubejs:gold_spring',
             block: 'minecraft:gold_block'
         }
@@ -289,8 +301,8 @@ global.materialTypes = {
             ingot: 'minecraft:iron_ingot',
             nugget: 'minecraft:iron_nugget',
             sheet: 'create:iron_sheet',
-            rod: 'createaddition:iron_rod',
-            wire: 'createaddition:iron_wire',
+            rod: 'kubejs:iron_rod',
+            wire: 'kubejs:iron_wire',
             spring: 'kubejs:iron_spring',
             block: 'minecraft:iron_block'
         }

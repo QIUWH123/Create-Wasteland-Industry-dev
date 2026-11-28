@@ -77,3 +77,7 @@ StartupEvents.modifyCreativeTab('create:base', event => {
         'create:refined_radiance_casing'
     ])
 })
+
+StartupEvents.modifyCreativeTab('createaddition:createaddition', event => {
+    event.remove(global.retiredCreateAdditionParts.map(part => part.id))
+})
