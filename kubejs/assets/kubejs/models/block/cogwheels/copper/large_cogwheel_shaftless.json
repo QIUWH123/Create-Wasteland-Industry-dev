@@ -4,8 +4,8 @@
 	"parent": "create:block/large_wheels",
 	"texture_size": [32, 32],
 	"textures": {
-		"4": "kubejs:block/models/cogwheels/copper_large_cogwheel",
-		"particle": "kubejs:block/models/cogwheels/copper_large_cogwheel"
+		"4": "kubejs:block/cogwheels/copper_large_cogwheel",
+		"particle": "kubejs:block/cogwheels/copper_large_cogwheel"
 	},
 	"elements": [
 		{

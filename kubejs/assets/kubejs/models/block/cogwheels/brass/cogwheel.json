@@ -4,10 +4,10 @@
 	"parent": "create:block/large_wheels",
 	"texture_size": [32, 32],
 	"textures": {
-		"0": "kubejs:block/models/cogwheels/brass_cogwheel",
+		"0": "kubejs:block/cogwheels/brass_cogwheel",
 		"1": "create:block/axis_top",
 		"2": "create:block/axis",
-		"particle": "kubejs:block/models/cogwheels/brass_cogwheel"
+		"particle": "kubejs:block/cogwheels/brass_cogwheel"
 	},
 	"elements": [
 		{
