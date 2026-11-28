@@ -554,7 +554,7 @@ Follow the Core reference for field bounds and actual machine storage limits.
 
 These recipe serializers are also authored by
 [World Rule Recipes](../../kubejs/server_scripts/recipes/world_rules/). They
-configure native interactions and hazards rather than ordinary machine IO.
+configure native world interactions.
 Use their dedicated fields; callable support in a processing recipe does not
 make arbitrary world-rule fields accept recipe descriptors.
 
@@ -565,15 +565,16 @@ make arbitrary world-rule fields accept recipe descriptors.
 | `drying` | `output, input, chance` | Input/output block-state strings; chance defaults to `1`. |
 | `item_impact` | `input, min_height, actions` | Item ingredient, minimum fall height and 1–64 native impact actions; `.minHeight(...)`. |
 | `lockpicking` | `tool, blocks, chance` | Tool ingredient and block IDs; `.durability(...)`, `.lootOnly(...)`, `.silverfishChance(...)`. |
-| `inventory_hazard` | `input, damage` | Item ingredient; `.interval(...)`, `.damageType(...)`, effects and protection fields. |
-| `fluid_hazard` | `fluid, damage` | Fluid ingredient, not a sized consumption; interval, damage, fire, effects and protection fields. |
-| `toxin_exposure` | `input, effect` | Item ingredient and effect; exposure accumulation, optional second ingredient and melee fields. |
 
-All eight also provide a no-argument constructor with named setters. Their
+All five also provide a no-argument constructor with named setters. Their
 native defaults and runtime rules are documented in
 [Core API](../core_mods/core/CWI_CORE_API.md); schema roles alone do not establish when
 an action runs or what probability is applied. Keep reusable family generators
 when they calculate multiple related rules.
+
+Core reads the pack's hot-item and lead exposure tags directly. Use startup
+`.hazard(...)` assignments for fluid contact hazards. See
+[Applying Core Hazards](../core_mods/core/CWI_CORE_API.md#applying-core-hazards).
 
 ## Extended Item Application
 

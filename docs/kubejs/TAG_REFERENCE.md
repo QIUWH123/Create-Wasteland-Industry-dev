@@ -122,16 +122,24 @@ or code behavior, not tags. Upgrade recipes select explicit item IDs.
 
 | Item tag | Members | Actual behavior |
 | --- | --- | --- |
-| `cwi:hot_items` | 40: all 33 molten bucket items + lava bucket, magma block, blaze rod, blaze powder, heated powdered obsidian and two heated ingots | The native `cwi:inventory_hazard` recipe in `recipes/world_rules/inventory_hazards.js` checks inventory exposure every ten ticks and attempts 1 `minecraft:in_fire` damage. Adds the hot-item warning tooltip. Native protection and damage immunity still apply. |
+| `cwi:hot_items` | 40: all 33 molten bucket items + lava bucket, magma block, blaze rod, blaze powder, heated powdered obsidian and two heated ingots | Core checks this tag directly and attempts 1 `minecraft:in_fire` damage every ten ticks while a tagged item is carried. Client scripts use the tag for the hot-item warning. |
 | `cwi:moltens` | 33 bucket items | Nested into `cwi:hot_items`. This **item** tag supplies hot-bucket exposure; the same-name fluid tag is separate. Includes liquid silicon. |
 | `cwi:no_gravity_items` | `minecraft:nether_star` | Dropped item gets no gravity. Every ten ticks its age resets, horizontal velocity becomes zero and vertical motion gently oscillates; normal age-based despawning is postponed while this loop runs. Adds the floating tooltip. |
-| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | A native toxin-exposure recipe accumulates inventory exposure and selects Core's `cwi:neurotoxin` effect for its debuff and attack effects. The item tag and mob-effect ID belong to separate registries. |
-| `cwi:neurotoxin_lv2` | Five lead tools + lead hammer; six total | Adds nine extra exposure counts, giving these items tenfold weighting overall, and selects the stronger attack-effect branch. |
+| `cwi:neurotoxin` | 13 lead forms: ingot, sheet, nugget, rod, powder, spring, wire, five ordinary tools and lead hammer | Core counts 0.02 lead dose per carried item per check. When a player lands a direct hit with a tagged item, it contributes 0.8 dose to the target with a 20% chance. |
+| `cwi:neurotoxin_lv2` | Five lead tools + lead hammer; six total | Core uses 0.2 lead dose per carried item per check for this tag. |
+
+Core reads these hazard tags again on tag reload and retains saved lead exposure.
+See [Applying Core Hazards](../core_mods/core/CWI_CORE_API.md#applying-core-hazards).
 
 The native hammer impact slowdown, steel-pipe launch, sounds and particles
 come from native item behavior/callbacks, not these category tags.
 
 ## Item Ingredients And Organization
+
+The pack substitutes its rods and wires for the retired Create Crafts & Additions
+parts in the existing `c:rods/<material>`, `c:wires/<material>` and `all_metal`
+tags. Recipes that use those tags accept the KubeJS parts alongside any other
+mods' existing members. [Generated Tags](../../kubejs/server_scripts/tags/generated_tags.js)
 
 | Item tag(s) | Members or family | Current use |
 | --- | --- | --- |
@@ -299,15 +307,11 @@ recipes. Those direct-ID recipes are independent of TFMG engine acceptance.
 Obsolete legacy fuel operations were deleted without adding the KubeJS fluids
 to modern `c:` fuel sets. This cleanup does not change engine-fuel acceptance.
 
-**Current contact hazards are native `cwi:fluid_hazard` recipes** configured in
-[fluid hazard definitions](../../kubejs/server_scripts/recipes/world_rules/fluid_hazards.js), not readers
-of `kubejs:acid` or `kubejs:molten_hot`. The molten rules attempt lava damage,
-fire and slowness; acid rules specify per-fluid magic damage and effects. Core
-groups source/flowing contacts by FluidType. The deleted
-`Interactions/PlayerEvents.js` is no longer the hazard owner. Membership in a
-classification tag alone does not establish damage; inspect the current
-recipe list and its registry guards. The old audit's missing-contact counts
-are not a current hazard-coverage result.
+Fluid contact hazards come from startup assignments to individual fluid IDs.
+Core applies lava damage, fire and slowness for `cwi:molten` and uses the
+assigned damage for `cwi:acid`. The assignment covers source and flowing
+forms. See [Fluid Hazards](../../kubejs/startup_scripts/fluids/hazards.js) and
+[Applying Core Hazards](../core_mods/core/CWI_CORE_API.md#applying-core-hazards).
 
 ## Other Registries
 
@@ -377,7 +381,7 @@ by this audit.
 | [Tag assignments](../../kubejs/server_scripts/tags/), [material replacements](../../kubejs/server_scripts/recipes/material_replacements.js), [batch assignments](../../kubejs/server_scripts/tags/generated_tags.js), [floating-item membership](../../kubejs/server_scripts/tags/floating_items.js), [floating-item behavior](../../kubejs/server_scripts/interactions/floating_items.js), [legacy namespace cleanup](../../kubejs/server_scripts/tags/legacy_tags.js) | Authored additions/removals, recipe replacements, floating behavior and removal of legacy definitions/nested references. |
 | [Tool and armor registration](../../kubejs/startup_scripts/items/tools_and_armor.js), [hammer registration](../../kubejs/startup_scripts/items/hammers.js) | Explicit categories, material repair groups, native builder selection and pipe exclusion intent. |
 | [Material registration](../../kubejs/startup_scripts/items/materials.js), [microbes](../../kubejs/startup_scripts/items/microbes.js), [creative tabs](../../kubejs/startup_scripts/items/creative_tabs.js) | Generated item categories and readers. |
-| [Fluid registration](../../kubejs/startup_scripts/fluids/registry.js), [world rules](../../kubejs/server_scripts/recipes/world_rules/), [tool effects](../../kubejs/server_scripts/interactions/tools_effect.js), [tooltips](../../kubejs/client_scripts/tooltips/item_tooltips.js) | Fluid/bucket separation, native hazard recipes, optional legacy tool callback and warning readers. |
+| [Fluid registration](../../kubejs/startup_scripts/fluids/registry.js), [fluid hazards](../../kubejs/startup_scripts/fluids/hazards.js), [tooltips](../../kubejs/client_scripts/tooltips/item_tooltips.js) | Fluid and bucket tags, startup fluid hazard assignments and warning readers. |
 | [Stone registration](../../kubejs/startup_scripts/blocks/stones.js), [fan catalysts](../../kubejs/startup_scripts/blocks/fan_catalysts.js), [special shapes](../../kubejs/startup_scripts/blocks/special_shapes.js), [ore registration](../../kubejs/startup_scripts/blocks/compound_ores.js), [pack tag data](../../kubejs/data/minecraft/tags) | Generated block memberships and data-only replacement sets. |
 | Installed Core `HammerBuilder`, `HammerJeiCategory`, `IncubatorBlockEntity`, `BlastFurnaceBlockEntity`, `LavaExtractorBlockEntity`, `CwiFanProcessingType` | Native consumers; checked from installed bytecode/resources, not assumed from newer source. |
 | Installed Create `WrenchItem`, `IWrenchable`, `BlockMovementChecksImpl`, `AllFanProcessingTypes`, `AirCurrent`, `AllRecipeTypes`, `FluidManipulationBehaviour` | Wrench, movement, fan, automation and bottomless rules. |

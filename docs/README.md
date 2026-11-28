@@ -54,7 +54,7 @@ for the reviewed versions; a shared development version does not identify a JAR.
 | [CWI Core API](core_mods/core/CWI_CORE_API.md) | Script-facing builders, events, machine recipes, item properties and addon compatibility. |
 | [Gas Pollution](core_mods/core/GAS_POLLUTION.md) | Core gas simulation and startup profiles, exposure, protection, oxygen, saved data and container behavior. |
 | [Create Builder JS](core_mods/CREATE_BUILDER_JS.md) | Independent reusable Create builders, events, models, optional integrations and pack API migration limits. |
-| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Installed regional terrain fork, classic release source and rollback, starter bunker, pack-owned features, optimized locate commands, currents and optimizer compatibility. |
+| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Installed Streams build, mainline and Streams Improved rollback, starter bunker, pack-owned features, locate commands, currents and optimizer compatibility. |
 | [Worldgen Terrain And Scenery](core_mods/CWI_WORLDGEN_CLASSIC_TERRAIN.md) | Classic terrain with smaller mountain-owned regions, shorter chains, lower relief, corrected dry river-bank fill, sparser trees on depleted dirt, soil-only ash patches and forest-rock-shaped surface ash stone; detailed verification and saved-world behavior. |
 | [Worldgen Geode Plus Inventory](core_mods/worldgen/GEODE_PLUS_INVENTORY.md) | Historical code/resource and pack/Core scope, active versus dormant generation, and the installed original crystal replacement. |
 | [Worldgen Reference Project](core_mods/CWI_WORLDGEN_REFERENCE.md) | Archive locations for the legacy checkout, historical releases, terrain survey and early terrain experiment. |

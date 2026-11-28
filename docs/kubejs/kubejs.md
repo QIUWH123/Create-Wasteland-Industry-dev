@@ -346,7 +346,7 @@ defaults and serializer-specific constraints.
 
 ```js
 ServerEvents.recipes(event => {
-    event.recipes.createaddition.rolling('createaddition:copper_rod', 'minecraft:copper_ingot')
+    event.recipes.createaddition.rolling(rod('copper'), ingot('copper'))
         .id('cwi:example/copper_rod')
 
     event.recipes.create.mixing(
@@ -731,10 +731,16 @@ extend its material calls rather than invoking it from another script scope.
 ### Native World Behavior
 
 [World Rule Definitions](../../kubejs/server_scripts/recipes/world_rules/)
-defines reloadable Core recipes for item impacts, hazards, toxin exposure,
-lockpicking, block spouting, budding catalysis and drying. Core executes those
+defines reloadable Core recipes for item impacts, lockpicking, block spouting,
+budding catalysis and drying. Core executes those
 rules. Extend the recipe data rather than restoring the old startup spout,
 item-tick or random-tick handlers.
+
+Core reads the hot-item and lead exposure tags directly. The pack assigns
+molten and acid fluid hazards during startup through
+`FluidEvents.modification`. See
+[Fluid Hazards](../../kubejs/startup_scripts/fluids/hazards.js) and
+[Applying Core Hazards](../core_mods/core/CWI_CORE_API.md#applying-core-hazards).
 
 `cwi:block_spouting` selects an output block; `cwi:budding_catalysis` uses
 ordered growth stages, a chance and an attempt count. Simulated spout operations
