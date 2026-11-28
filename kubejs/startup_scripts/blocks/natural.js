@@ -25,17 +25,6 @@ StartupEvents.registry('block', event => {
         .defaultCutout()
 
     event
-        .create('pebbles', 'pressure_plate')
-        .soundType('stone')
-        .hardness(0.3)
-        .resistance(0.3)
-        .tagBlock('minecraft:mineable/pickaxe')
-        .mapColor('#FF5500')
-        .suffocating(false)
-        .redstoneConductor(false)
-        .defaultCutout()
-
-    event
         .create('raw_soil')
         .soundType('mud')
         .hardness(0.8)

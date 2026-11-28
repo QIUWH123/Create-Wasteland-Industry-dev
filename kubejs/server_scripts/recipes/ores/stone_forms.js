@@ -32,7 +32,7 @@ ServerEvents.recipes(event => {
         ['3x kubejs:basalt_powder', CreateItem.of(Item.of('kubejs:basalt_powder'), 0.75)],
         'minecraft:smooth_basalt'
     )
-    event.recipes.create.milling(CreateItem.of(Item.of('kubejs:stone_powder'), 0.95), 'kubejs:pebbles')
+    event.recipes.create.milling(CreateItem.of(Item.of('kubejs:stone_powder'), 0.95), 'nomansland:pebbles')
 
     Object.values(global.stoneTypes).forEach(entry => {
         const { block: raw, cobblestone: cobbled, gravel, powder: dust } = entry.items
