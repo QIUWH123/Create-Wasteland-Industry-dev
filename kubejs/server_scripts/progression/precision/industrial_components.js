@@ -90,28 +90,6 @@ ServerEvents.recipes(event => {
         .loops(2)
 
     event.recipes.create
-        .sequenced_assembly('6x createdieselgenerators:distillation_controller', 'createaddition:straw', [
-            event.recipes.create.deploying('kubejs:incomplete_distillation_controller', [
-                'kubejs:incomplete_distillation_controller',
-                'kubejs:integrated_electron_tube'
-            ]),
-            event.recipes.create.deploying('kubejs:incomplete_distillation_controller', [
-                'kubejs:incomplete_distillation_controller',
-                'minecraft:clock'
-            ]),
-            event.recipes.create.deploying('kubejs:incomplete_distillation_controller', [
-                'kubejs:incomplete_distillation_controller',
-                'tfmg:screwdriver'
-            ]),
-            event.recipes.create.filling('kubejs:incomplete_distillation_controller', [
-                'kubejs:incomplete_distillation_controller',
-                Fluid('100x kubejs:molten_sticky_resin')
-            ])
-        ])
-        .transitionalItem('kubejs:incomplete_distillation_controller')
-        .loops(1)
-
-    event.recipes.create
         .sequenced_assembly('createaddition:straw', 'tfmg:brass_pipe', [
             event.recipes.create.deploying('kubejs:incomplete_fluid_combustion_module', [
                 'kubejs:incomplete_fluid_combustion_module',

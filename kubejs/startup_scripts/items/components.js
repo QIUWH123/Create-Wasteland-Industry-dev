@@ -143,11 +143,6 @@ StartupEvents.registry('item', event => {
         .texture('kubejs:item/incomplete_items/incomplete_control_chip')
 
     event
-        .create('incomplete_distillation_controller', 'create:sequenced_assembly')
-        .texture('kubejs:item/incomplete_items/incomplete_distillation_controller')
-        .rarity('epic')
-
-    event
         .create('incomplete_steel_drill_head', 'create:sequenced_assembly')
         .texture('kubejs:item/incomplete_items/incomplete_steel_drill_head')
         .maxStackSize(16)
