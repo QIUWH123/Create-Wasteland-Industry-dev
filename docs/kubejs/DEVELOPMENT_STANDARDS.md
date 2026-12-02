@@ -52,10 +52,13 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Comments must be standalone and top-level: place them four spaces less indented than the code they describe.
 - Replace underscores in comments with spaces.
 - Capitalize the first letter of every word in ordinary comments.
+- Omit the trailing period from comments.
 - Preserve exact resource IDs, formulas, acronyms, code identifiers and API names quoted in comments. These are technical references, not ordinary prose to respell.
 - Remove Chinese comments.
 - Remove separator comments and decorative comment banners.
-- Add or clarify a comment only when it explains non-obvious logic, an intentional gameplay abstraction, a known uncertainty, or an important operating limitation.
+- Describe what the code does today. Keep section labels that help readers navigate long scripts.
+- Keep explanations brief and include only details needed to understand the current behavior or maintain the code.
+- Record past changes in commit messages.
 - Do not add a repetitive lesson or speculative scientific explanation to every item or recipe.
 - Preserve comments that document gameplay abstractions, narrative intent, known uncertainties, or required priorities.
 - Category comments inside recipe lists follow these same rules. Do not over-categorize related vanilla items or recipes.

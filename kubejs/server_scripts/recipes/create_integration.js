@@ -20,7 +20,7 @@ ServerEvents.recipes(event => {
 
     event.shapeless('kubejs:pile_of_shafts', ['2x kubejs:small_pile_of_shafts', '2x create:shaft'])
 
-// These Original Bulk Recipes Exceed The Crafting Grid's Nine Slots.
+// Use Mixing For Batches That Exceed Nine Crafting Slots
     event.recipes.create
         .mixing('kubejs:large_pile_of_shafts', '14x create:shaft')
         .id('cwi:mixing/large_pile_of_shafts_from_shafts')

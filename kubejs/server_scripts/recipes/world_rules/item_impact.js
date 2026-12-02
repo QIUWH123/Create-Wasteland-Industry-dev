@@ -1,7 +1,5 @@
 // priority: 9100
 
-// Core Owns Execution; These Are Reloadable Item Impact Settings
-
 ServerEvents.recipes(event => {
     const recipeId = id => id.replace(':', '/')
 

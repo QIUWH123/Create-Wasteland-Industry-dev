@@ -1,6 +1,5 @@
 // priority: 8800
 
-// Core Owns Budding Blocks And Native Drying. Original IDs/Models/Textures Are Retained.
 StartupEvents.registry('block', event => {
     event
         .create('forming_fabric', 'cwi:drying')

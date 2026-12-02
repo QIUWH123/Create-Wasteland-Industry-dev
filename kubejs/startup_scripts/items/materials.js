@@ -25,7 +25,7 @@ StartupEvents.registry('item', event => {
             const builder = event.create(itemId).texture(texturePath)
         // Registry Callbacks Run Before Custom Items Are Resolvable By
         // Ingredient.of(itemId). Give Each Custom Ingot A Dedicated Tag
-        // So Tool And Armor Repair Ingredients Can Be Resolved Safely.
+        // So Tool And Armor Repair Ingredients Can Be Resolved Safely
             if (type === 'ingot') builder.tag(`cwi:${material.id}_ingots`)
         })
     })

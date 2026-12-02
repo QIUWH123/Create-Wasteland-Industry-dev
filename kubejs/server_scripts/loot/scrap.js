@@ -83,8 +83,6 @@ LootJS.modifiers(event => {
         .randomChance(0.45)
         .addLoot('tfmg:synthetic_leather')
 
-// Repeated Block (Original Duplication)
-
     event.addBlockModifier('kubejs:small_scrap_block').removeLoot('kubejs:small_scrap_block')
 
     event

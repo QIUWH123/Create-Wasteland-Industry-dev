@@ -1,6 +1,5 @@
 // priority: 6700
 
-// Fermentation Variants Retain The Bulk Fermenter's Nine-Slot Limit
 function addFermentingRecipes(event, ingredients, results, processingTime, heatRequirement, types) {
     if (results.length === 0) return
     const itemInputCount = ingredients.reduce((count, ingredient) => {
@@ -12,7 +11,7 @@ function addFermentingRecipes(event, ingredients, results, processingTime, heatR
     }, 0)
 
     types.forEach(type => {
-    // The Bulk Fermenter Has Nine Item Slots, So Larger Recipes Remain In The Basin
+    // The Bulk Fermenter Has Nine Item Slots
         if (type === 'bulk' && itemInputCount > 9) return
         const recipe = event.recipes.createdieselgenerators[type + '_fermenting'](results, ingredients)
             .processingTime(processingTime)

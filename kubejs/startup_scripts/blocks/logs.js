@@ -16,7 +16,7 @@ StartupEvents.registry('block', event => {
     // The Custom Broken-Log Model Uses Three Texture Slots And Cannot Be
     // Emitted By The Built-In Pillar Model Generator. Keep It On A Basic
     // Builder With Axis Blockstates In Assets; Normal Logs Use The Native
-    // Pillar Builder For Axis Placement And Model Rotation.
+    // Pillar Builder For Axis Placement And Model Rotation
         const builder = id.includes('broken') ? event.create(id) : event.create(id, 'pillar')
         builder
             .soundType('wood')

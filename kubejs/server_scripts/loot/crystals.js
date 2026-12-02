@@ -1,6 +1,6 @@
 // priority: 8693
 
-// Keep Native Silk Touch And Fortune Rules While Replacing The Default Amethyst Product
+// Replace The Shard Drop While Preserving Silk Touch And Fortune Rules
 LootJS.modifiers(event => {
     global.crystalFamilies.forEach(family => {
         event

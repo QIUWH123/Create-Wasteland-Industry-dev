@@ -7,7 +7,7 @@ global.stoneGravelMiningTiers = {
 }
 
 // Representative Intact Rock Strengths Follow Hoek's Practical Rock Engineering, Rock Mass Properties, Table 3
-// Stone, Deepslate, Diorite, Andesite, Conglomerate, And Darkslate Use Strengths Calibrated To Their Previous Hardness
+// Stone, Deepslate, Diorite, Andesite, Conglomerate, And Darkslate Use Pack-Calibrated Strength Estimates
 
 global.stoneTypes = {
     stone: {

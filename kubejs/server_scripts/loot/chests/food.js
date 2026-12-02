@@ -1,6 +1,6 @@
 // priority: 8799
 
-// Keep Legacy Rolls Independent And Their Count And Damage Functions Isolated
+// Roll Each Group Independently And Apply Count And Damage Within Its Own Pool
 
 LootJS.modifiers(event => {
     event

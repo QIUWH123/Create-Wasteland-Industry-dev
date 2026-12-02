@@ -104,7 +104,6 @@ function configureCwiGas(gas, name) {
         .particleDensity(profile.particleDensity === undefined ? 0.15 : profile.particleDensity)
         .targets('players')
 
-// Retain Old Core Compatibility Until Its Shared Oxygen Build Is Installed
     const sharedOxygen = typeof gas.oxygenFraction === 'function'
 
     if (sharedOxygen) {
@@ -113,7 +112,7 @@ function configureCwiGas(gas, name) {
 
     if (profile.hazard === 'none') return
 
-// Preserve The Existing CO2 Rules Alongside Core's Shared Oxygen Availability
+// Apply CO2 Exposure Effects Independently Of Shared Oxygen
     if (profile.hazard === 'carbon_dioxide') {
         gas.route('inhalation', route => route.noProtection())
             .effect('minecraft:weakness', {
@@ -146,7 +145,7 @@ function configureCwiGas(gas, name) {
         return
     }
 
-// Fixed Plus Excess Terms Preserve The Previous Concentration Scaled Damage At Its Threshold
+// Add Damage At The Threshold, Then Scale By Excess Concentration
     if (profile.hazard === 'chlorine' || profile.hazard === 'ammonia') {
         let airwayThreshold = profile.hazard === 'chlorine' ? 0.05 : 0.1
         let airwayRate = profile.hazard === 'chlorine' ? 2 : 1.25
@@ -171,7 +170,7 @@ function configureCwiGas(gas, name) {
         return
     }
 
-// Saved Dose And Effect Ownership Import Once Through Generic Core Migration Fields
+// Import Saved Dose And Effect Ownership Once Using The Legacy Keys
     if (profile.hazard === 'hydrogen_sulfide') {
         gas.effect('minecraft:blindness', {
             route: 'eyes',
@@ -205,7 +204,7 @@ function configureCwiGas(gas, name) {
     if (profile.hazard === 'asphyxiant' || profile.hazard === 'anesthetic') {
         gas.route('inhalation', route => route.noProtection())
 
-    // Updated Core Owns Suffocation; Keep Legacy Rules Only For The Previously Installed Build
+    // Apply Suffocation Effects When Shared Oxygen Is Unavailable
         if (!sharedOxygen) {
             gas.effect('minecraft:weakness', {
                 route: 'inhalation',
@@ -280,7 +279,8 @@ function configureCwiGas(gas, name) {
     }
 
 // Carbon Monoxide Exposure Accumulates; Ordinary Gas Filters Do Not Remove It
-// Separate Symptom Rules Use Matching Dose Rates And Caps; Existing Weakness ID Preserves Saves
+// Symptoms Use Matching Dose Rates And Caps
+// The Weakness Rule ID Identifies The Saved Dose
 // Recovery Is A Gameplay Rate; Carbon Monoxide Dose Damage And Oxygen Treatment Remain Unimplemented
     if (profile.hazard === 'syngas') {
         gas.route('inhalation', route => route.noProtection())

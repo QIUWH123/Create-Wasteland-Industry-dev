@@ -1,6 +1,5 @@
 // priority: 9792
 
-// Original Crystal Families
 global.crystalFamilies = [
     {
         budding: 'cwi:budding_quartz',

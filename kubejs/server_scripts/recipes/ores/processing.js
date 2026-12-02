@@ -3,7 +3,7 @@
 ServerEvents.recipes(event => {
     const processing = global.oreProcessing
 
-// Process Each Configured Ore.
+// Process Each Configured Ore
     Object.values(global.compoundOreTypes).forEach(ore => {
         if (!ore.process) return
         const id = ore.id
@@ -16,7 +16,6 @@ ServerEvents.recipes(event => {
         const canLeach = map.leachable
         const hostRocks = map.hostRocks || []
 
-    // Build Recipe IDs.
         const oreBlock = `${ore.mod}:${ore.realId}`
         const crushed = `kubejs:crushed_${id}`
         const powder = `kubejs:${id}_powder`
@@ -27,12 +26,11 @@ ServerEvents.recipes(event => {
         const purifiedSol = `kubejs:purified_${id}_solution`
         const refinedMain = `kubejs:refined_${main}`
 
-    // Resolve Material Outputs.
         const mainPowder = getMaterial(main, 'powder')
         const mainNugget = getMaterial(main, 'nugget')
         const mainCrystal = `kubejs:${main}_crystal`
 
-    // Primary Crushing.
+    // Primary Crushing
         let crushOut = [
             `${processing.powderCount}x ${crushed}`,
             CreateItem.of(Item.of(crushed, 1), processing.extraPowderChance)
@@ -43,7 +41,7 @@ ServerEvents.recipes(event => {
         })
         event.recipes.create.crushing(crushOut, oreBlock)
 
-    // Primary Milling.
+    // Primary Milling
         let millOutOre = [
             `${processing.powderCount}x ${powder}`,
             CreateItem.of(Item.of(powder, 1), processing.extraPowderChance)
@@ -54,18 +52,15 @@ ServerEvents.recipes(event => {
         })
         event.recipes.create.milling(millOutOre, oreBlock)
 
-    // Crushed Ore Milling.
+    // Crushed Ore Milling
         event.recipes.create.milling([powder], crushed).processingTime(80)
 
-    // Advanced Crushing Placeholder.
-    // TODO
-
-    // Tailings Regrinding.
+    // Tailings Regrinding
         event.recipes.create
             .milling([CreateItem.of(Item.of(powder), processing.regrindingChance)], stubborn)
             .processingTime(200)
 
-    // Vibrating Separation.
+    // Vibrating Separation
         let vibOut = [
             CreateItem.of(Item.of(refinedMain), processing.vibratingChance),
             CreateItem.of(Item.of(tailings), 1.0)
@@ -73,7 +68,7 @@ ServerEvents.recipes(event => {
         if (sulfur) vibOut.push(CreateItem.of(Item.of('kubejs:sulfur_powder'), processing.vibratingChance))
         by.forEach(([metal, chance]) => vibOut.push(CreateItem.of(Item.of(`kubejs:refined_${metal}`), chance)))
 
-    // Select The Most Likely Host-Rock Powder.
+    // Select The Most Likely Host-Rock Powder
         if (hostRocks.length > 0) {
             let best = hostRocks.reduce((prev, curr) => {
                 return curr[1] > prev[1] ? curr : prev
@@ -83,7 +78,7 @@ ServerEvents.recipes(event => {
         }
         event.recipes.vintageimprovements.vibrating(vibOut, powder).processingTime(120)
 
-    // Advanced Centrifuging.
+    // Advanced Centrifuging
         let centOut = [
             CreateItem.of(Item.of(refinedMain), processing.centrifugingChance),
             CreateItem.of(Item.of(tailings), 1.0)
@@ -96,12 +91,12 @@ ServerEvents.recipes(event => {
                 return curr[1] > prev[1] ? curr : prev
             })
             let rockPowder = getStone(best[0], 'powder')
-        // Cap Host Rock Probabilities At Guaranteed Output To Preserve Native Create Behavior
+        // Cap Host Rock Output Chance At 100%
             if (rockPowder) centOut.push(Item(rockPowder).withChance(Math.min(best[1] * 1.3, 1)))
         }
         event.recipes.vintageimprovements.centrifugation(centOut, [powder]).processingTime(200)
 
-    // Flotation.
+    // Flotation
         let flotationOut = [
             CreateItem.of(Item.of(refinedMain), processing.flotationChance),
             CreateItem.of(Item.of(stubborn), 1.0)
@@ -119,7 +114,7 @@ ServerEvents.recipes(event => {
 
         if (!canLeach) return
 
-    // Simple Air Leaching.
+    // Simple Air Leaching
         if (event.recipes.cwi && typeof event.recipes.cwi.corroding === 'function') {
             event.recipes.cwi.corroding(
                 [CreateItem.of(Item.of(mainPowder), 0.32), CreateItem.of(Item.of(mainNugget), 0.1)],
@@ -127,8 +122,8 @@ ServerEvents.recipes(event => {
             )
         }
 
-    // Formal Leaching.
-    // Powder Leaching.
+    // Formal Leaching
+    // Powder Leaching
         event.recipes.tfmg
             .vat_machine_recipe(
                 [Fluid(`100x ${leachSol}`), CreateItem.of(Item.of(leachRes), 1.0)],
@@ -138,7 +133,7 @@ ServerEvents.recipes(event => {
             .allowVatTypes('tfmg:steel')
             .processingTime(200)
             .heatLevel(2)
-    // Stubborn Tailings Leaching.
+    // Stubborn Tailings Leaching
         event.recipes.tfmg
             .vat_machine_recipe(
                 [Fluid(`80x ${leachSol}`), CreateItem.of(Item.of(leachRes), 1.0)],
@@ -149,7 +144,7 @@ ServerEvents.recipes(event => {
             .processingTime(300)
             .heatLevel(2)
 
-    // Leach Residue Washing.
+    // Leach Residue Washing
         event.recipes.create.splashing(
             [
                 CreateItem.of(Item.of('kubejs:silicate_residue'), 0.37),
@@ -159,7 +154,7 @@ ServerEvents.recipes(event => {
             leachRes
         )
 
-    // Solution Purification.
+    // Solution Purification
         event.recipes.tfmg
             .vat_machine_recipe(
                 [Fluid(`90x ${purifiedSol}`), CreateItem.of(Item.of('kubejs:washing_residue'), 0.05)],
@@ -168,7 +163,7 @@ ServerEvents.recipes(event => {
             .allowVatTypes('tfmg:steel')
             .processingTime(120)
 
-    // Main And Byproduct Crystallization.
+    // Main And Byproduct Crystallization
         let crystalOut = [CreateItem.of(Item.of(mainCrystal), 0.95)]
         by.forEach(([metal, chance]) => {
             crystalOut.push(CreateItem.of(Item.of(`kubejs:${metal}_crystal`), chance * 0.9))
@@ -177,9 +172,6 @@ ServerEvents.recipes(event => {
             .vat_machine_recipe(crystalOut, [Fluid(`90x ${purifiedSol}`), 'kubejs:precipitant'])
             .allowVatTypes('tfmg:steel')
             .processingTime(160)
-
-// Electrolytic Refining Placeholder.
-// TODO
     })
 })
 
