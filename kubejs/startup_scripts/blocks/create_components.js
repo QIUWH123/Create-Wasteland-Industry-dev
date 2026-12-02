@@ -125,6 +125,7 @@ StartupEvents.registry('block', event => {
         .tagBlock('minecraft:needs_stone_tool')
         .mapColor('#FF5500')
 
+    const stainlessCasingStats = global.materialStats.block('stainless_steel', 'casing')
     event.create('stainless_steel_casing', 'casing')
         .replaceTexture('block', 'kubejs:block/casings/stainless_steel_casing')
         .replaceTexture('connected', 'kubejs:block/casings/stainless_steel_casing_connected')
@@ -136,8 +137,8 @@ StartupEvents.registry('block', event => {
         .shaftCasing()
         .fluidCasing()
         .soundType('metal')
-        .hardness(6)
-        .resistance(12)
+        .hardness(stainlessCasingStats.hardness)
+        .resistance(stainlessCasingStats.resistance)
         .requiresTool(true)
         .tagBlock('minecraft:mineable/pickaxe')
         .tagBlock('minecraft:needs_iron_tool')

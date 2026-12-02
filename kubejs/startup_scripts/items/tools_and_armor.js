@@ -1,58 +1,91 @@
 // priority: 9500
 
 const $ArmorType = Java.loadClass('net.minecraft.world.item.ArmorItem$Type')
+const $ArmorAttributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
+const $ArmorAttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
+const $ArmorAttributeOperation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation')
+const $ArmorSlotGroup = Java.loadClass('net.minecraft.world.entity.EquipmentSlotGroup')
+const $ArmorResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const $ArmorComponents = Java.loadClass('net.minecraft.core.component.DataComponents')
+const $ArmorComponentMap = Java.loadClass('net.minecraft.core.component.DataComponentMap')
 const $HashMap = Java.loadClass('java.util.HashMap')
+const $ArmorInteger = Java.loadClass('java.lang.Integer')
 
-function armorDefense(boots, leggings, chestplate, helmet) {
-    const defense = new $HashMap()
-    defense.put($ArmorType.BOOTS, boots)
-    defense.put($ArmorType.LEGGINGS, leggings)
-    defense.put($ArmorType.CHESTPLATE, chestplate)
-    defense.put($ArmorType.HELMET, helmet)
-    return defense
-}
-
-function armorMaterial(event, name, defense, toughness, knockbackResistance, repair) {
-    const repairIngredient = repair.startsWith('kubejs:') ? `#cwi:${name}_ingots` : repair
-    event
-        .create(name)
-        .defense(defense)
-        .enchantmentValue(0)
-        .repairIngredient(() => Ingredient.of(repairIngredient))
-        .toughness(toughness)
-        .knockbackResistance(knockbackResistance)
-}
+const customArmorMaterials = ['bronze', 'steel', 'stainless_steel']
+const armorParts = Object.keys(global.armorSlots)
 
 StartupEvents.registry('armor_material', event => {
-    armorMaterial(event, 'bronze', armorDefense(3, 6, 8, 3), 1, 0.05, ingot('bronze'))
-    armorMaterial(event, 'steel', armorDefense(4, 8, 10, 4), 2, 0.15, ingot('steel'))
-    armorMaterial(event, 'stainless_steel', armorDefense(5, 9, 11, 5), 3, 0.2, ingot('stainless_steel'))
+    customArmorMaterials.forEach(material => {
+        const profile = global.materialStats.armor(material)
+        const defense = new $HashMap()
+        armorParts.forEach(part => {
+            const stats = global.materialStats.armorPiece(profile, part)
+            defense.put($ArmorType.valueOf(part.toUpperCase()), $ArmorInteger.valueOf(stats.defense))
+        })
+
+        const repair = ingot(material)
+        const repairIngredient = repair.startsWith('kubejs:') ? `#cwi:${material}_ingots` : repair
+        event
+            .create(material)
+            .defense(defense)
+            .enchantmentValue(0)
+            .repairIngredient(() => Ingredient.of(repairIngredient))
+            .toughness(profile.toughness)
+            .knockbackResistance(profile.knockbackResistance)
+    })
 })
 
 // Armors
 StartupEvents.registry('item', event => {
-    const armors = ['bronze', 'steel', 'stainless_steel']
-    const equipments = ['helmet', 'chestplate', 'leggings', 'boots']
-    const durabilityMultipliers = {
-        bronze: 51,
-        steel: 78,
-        stainless_steel: 97
-    }
-    const slotDurability = {
-        helmet: 11,
-        chestplate: 16,
-        leggings: 15,
-        boots: 13
+    customArmorMaterials.forEach(material => {
+        const profile = global.materialStats.armor(material)
+        armorParts.forEach(part => {
+            const stats = global.materialStats.armorPiece(profile, part)
+            event
+                .create(`${material}_${part}`, part)
+                .material(`kubejs:${material}`)
+                .maxDamage(stats.durability)
+                .texture(`kubejs:item/armors/${material}_${part}`)
+                .unstackable()
+        })
+    })
+})
+
+// Vanilla Armor
+
+ItemEvents.modification(event => {
+    const vanillaArmor = {
+        leather: { durability: 10, protection: 7 },
+        chainmail: { durability: 22.5, protection: 12 },
+        golden: global.materialStats.armor('gold'),
+        iron: global.materialStats.armor('iron'),
+        diamond: { durability: 33, protection: 20 },
+        netherite: global.materialStats.armor('netherite')
     }
 
-    armors.forEach(mat => {
-        equipments.forEach(part => {
-            event
-                .create(`${mat}_${part}`, part)
-                .material(`kubejs:${mat}`)
-                .maxDamage(slotDurability[part] * durabilityMultipliers[mat])
-                .texture(`kubejs:item/armors/${mat}_${part}`)
-                .unstackable()
+    Object.entries(vanillaArmor).forEach(([material, profile]) => {
+        armorParts.forEach(part => {
+            const stats = global.materialStats.armorPiece(profile, part)
+            event.modify(`minecraft:${material}_${part}`, item => {
+                item.setMaxDamage(stats.durability)
+
+                const armor = item.item()
+                let modifiers = item.getAttributeModifiers()
+                if (modifiers.modifiers().isEmpty()) modifiers = armor.getDefaultAttributeModifiers()
+
+                const id = $ArmorResourceLocation.parse(`minecraft:armor.${part}`)
+                const modifier = new $ArmorAttributeModifier(id, stats.defense, $ArmorAttributeOperation.ADD_VALUE)
+                const slot = $ArmorSlotGroup.bySlot(armor.getEquipmentSlot())
+                modifiers = modifiers.withModifierAdded($ArmorAttributes.ARMOR, modifier, slot)
+                if (profile.toughness !== undefined) {
+                    const toughness = new $ArmorAttributeModifier(id, profile.toughness, $ArmorAttributeOperation.ADD_VALUE)
+                    const knockback = new $ArmorAttributeModifier(id, profile.knockbackResistance, $ArmorAttributeOperation.ADD_VALUE)
+                    modifiers = modifiers
+                        .withModifierAdded($ArmorAttributes.ARMOR_TOUGHNESS, toughness, slot)
+                        .withModifierAdded($ArmorAttributes.KNOCKBACK_RESISTANCE, knockback, slot)
+                }
+                item.set($ArmorComponentMap.builder().set($ArmorComponents.ATTRIBUTE_MODIFIERS, modifiers).build())
+            })
         })
     })
 })
@@ -81,26 +114,65 @@ StartupEvents.registry('item', event => {
                 .tag(`minecraft:${tool}s`)
         })
     })
+
+    const toolSets = [
+        { material: 'iron', tier: 'cwi_iron', axeDamage: 6, axeSpeed: -3.1, hoeDamage: -2, hoeSpeed: -1, fireResistant: false },
+        { material: 'golden', tier: 'cwi_golden', axeDamage: 6, axeSpeed: -3, hoeDamage: 0, hoeSpeed: -3, fireResistant: false },
+        { material: 'netherite', tier: 'cwi_netherite', axeDamage: 5, axeSpeed: -3, hoeDamage: -4, hoeSpeed: 0, fireResistant: true },
+        { material: 'nickel', tier: 'nickel', axeDamage: 6, axeSpeed: -3.1, hoeDamage: -2, hoeSpeed: -1, fireResistant: false }
+    ]
+
+    toolSets.forEach(set => {
+        const tools = [
+            ['sword', 3, -2.4],
+            ['axe', set.axeDamage, set.axeSpeed],
+            ['pickaxe', 1, -2.8],
+            ['shovel', 1.5, -3],
+            ['hoe', set.hoeDamage, set.hoeSpeed]
+        ]
+
+        tools.forEach(([tool, damage, speed]) => {
+            const name = `${set.material}_${tool}`
+            const item = event
+                .create(name, tool)
+                .texture(`kubejs:item/tools/${name}`)
+                .tier(set.tier)
+                .attackDamageBaseline(damage)
+                .speedBaseline(speed)
+                .fireResistant(set.fireResistant)
+
+            if (set.material === 'golden') item.tag('minecraft:piglin_loved')
+        })
+    })
 })
 
 // ToolTiers
 ItemEvents.toolTierRegistry(event => {
+    event.addBasedOnExisting('cwi_iron', 'iron', tier => tier.setUses(683))
+    event.addBasedOnExisting('cwi_golden', 'gold', tier => tier.setUses(173))
+    event.addBasedOnExisting('cwi_netherite', 'netherite', tier => tier.setUses(3627))
+    event.addBasedOnExisting('nickel', 'iron', tier => {
+        tier.setUses(700)
+        tier.setRepairIngredient(Ingredient.of(ingot('nickel')))
+    })
+
+    const materialStats = global.materialStats
     const tiers = {
-        steel: [1257, 10, 3, 0, ingot('steel')],
-        stainless_steel: [1593, 11, 4, 0, ingot('stainless_steel')],
-        bronze: [861, 8, 2, 0, ingot('bronze')],
-        industrial_iron: [927, 9, 2, 0, ingot('industrial_iron')],
-        brass: [673, 7, 2, 0, ingot('brass')],
-        zinc: [187, 5, 1, 0, ingot('zinc')],
-        copper: [381, 5, 2, 0, ingot('copper')],
-        lead: [154, 1, 2, 0, ingot('lead')],
-        rusted_iron: [287, 4, 2, 0, ingot('rusted_iron')]
+        steel: [materialStats.tool('steel'), 3, 0, ingot('steel')],
+        stainless_steel: [materialStats.tool('stainless_steel'), 4, 0, ingot('stainless_steel')],
+        bronze: [materialStats.tool('bronze'), 2, 0, ingot('bronze')],
+        industrial_iron: [{ uses: 927, speed: 9 }, 2, 0, ingot('industrial_iron')],
+        brass: [materialStats.tool('brass'), 2, 0, ingot('brass')],
+        zinc: [{ uses: 187, speed: 5 }, 1, 0, ingot('zinc')],
+        copper: [materialStats.tool('copper'), 2, 0, ingot('copper')],
+        lead: [{ uses: 154, speed: 1 }, 2, 0, ingot('lead')],
+        rusted_iron: [{ uses: 287, speed: 4 }, 2, 0, ingot('rusted_iron')]
     }
-    Object.entries(tiers).forEach(([name, [uses, speed, level, bonus, repair]]) => {
+    Object.entries(tiers).forEach(([name, [stats, level, bonus, repair]]) => {
         event.add(name, tier => {
             const miningTiers = ['wooden', 'stone', 'iron', 'diamond', 'netherite']
-            tier.setUses(uses)
-            tier.setSpeed(speed)
+            tier.setUses(stats.uses)
+            tier.setSpeed(stats.speed)
             tier.setAttackDamageBonus(bonus)
             tier.setIncorrectBlocksForDropsTag(`minecraft:incorrect_for_${miningTiers[level]}_tool`)
             tier.setEnchantmentValue(0)
@@ -116,10 +188,10 @@ const $ItemProperties = Java.loadClass('net.minecraft.world.item.Item$Properties
 
 StartupEvents.registry('item', event => {
     event.createCustom('steel_shield', () => {
-        return new $ShieldItem(new $ItemProperties().durability(1257))
+        return new $ShieldItem(new $ItemProperties().durability(global.materialStats.tool('steel').uses))
     })
     event.createCustom('stainless_steel_shield', () => {
-        return new $ShieldItem(new $ItemProperties().durability(1593))
+        return new $ShieldItem(new $ItemProperties().durability(global.materialStats.tool('stainless_steel').uses))
     })
 
     event.create('small_hammer').unstackable().maxDamage(143)

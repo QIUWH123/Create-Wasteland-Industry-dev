@@ -44,8 +44,8 @@ ServerEvents.recipes(event => {
     const ARMOR = ['helmet', 'chestplate', 'leggings', 'boots']
 
     function getToolId(mat, tool) {
-        if (tool === 'hammer') return 'minecraft:' + mat + '_hammer'
-        return MAT[mat].prefix + tool
+        if (tool === 'hammer' || mat === 'stone') return `minecraft:${mat}_${tool}`
+        return `kubejs:${mat}_${tool}`
     }
     function getArmorId(mat, part) {
         return MAT[mat].prefix + part

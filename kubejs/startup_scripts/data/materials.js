@@ -32,6 +32,16 @@ global.outPutMaterial = [
     ['tin', true]
 ]
 
+// Representative Stiffness Estimates In GPa For Packed Materials Outside The Material Table
+
+global.packedMaterialStiffness = {
+    carbonFiber: 70,
+    rubber: 0.005,
+    industrialRubber: 0.02,
+    charcoal: 2,
+    rawOre: 60
+}
+
 // ₀₁₂₃₄₅₆₇₈₉
 global.materialTypes = {
 // Alloys
@@ -59,6 +69,12 @@ global.materialTypes = {
         formula: 'CuZn',
         mp: 1153,
         stiffness: 108,
+        properties: {
+            tensileStrengthMPa: 372,
+            elongationPercent: 45,
+            densityGramsPerCm3: 8.39,
+            liquidusCelsius: 904
+        },
         fluid: 'kubejs:molten_brass',
         items: {
             powder: 'kubejs:brass_powder',
@@ -77,6 +93,12 @@ global.materialTypes = {
         formula: 'Cu₃Sn',
         mp: 1217,
         stiffness: 113,
+        properties: {
+            tensileStrengthMPa: 379,
+            elongationPercent: 16,
+            densityGramsPerCm3: 8.77,
+            liquidusCelsius: 999
+        },
         fluid: 'kubejs:molten_bronze',
         items: {
             powder: 'kubejs:bronze_powder',
@@ -95,6 +117,12 @@ global.materialTypes = {
         formula: 'Fe₃₂Cr₈Ni₄Mo',
         mp: 1783,
         stiffness: 208,
+        properties: {
+            tensileStrengthMPa: 825,
+            elongationPercent: 20,
+            densityGramsPerCm3: 7.90,
+            liquidusCelsius: 1400
+        },
         fluid: 'kubejs:molten_stainless_steel',
         items: {
             powder: 'kubejs:stainless_steel_powder',
@@ -149,6 +177,10 @@ global.materialTypes = {
         formula: '?',
         mp: 4876,
         stiffness: 539,
+        properties: {
+            tensileStrengthMPa: 1250,
+            elongationPercent: 10
+        },
         fluid: 'kubejs:molten_netherite',
         items: {
             powder: 'kubejs:netherite_powder',
@@ -223,6 +255,12 @@ global.materialTypes = {
         formula: 'Cu',
         mp: 1358,
         stiffness: 120,
+        properties: {
+            tensileStrengthMPa: 290,
+            elongationPercent: 14,
+            densityGramsPerCm3: 8.91,
+            liquidusCelsius: 1083
+        },
         fluid: 'kubejs:molten_copper',
         items: {
             powder: 'kubejs:copper_powder',
@@ -241,6 +279,10 @@ global.materialTypes = {
         formula: 'Au',
         mp: 1337,
         stiffness: 79,
+        properties: {
+            tensileStrengthMPa: 138,
+            elongationPercent: 36
+        },
         fluid: 'kubejs:molten_gold',
         items: {
             powder: 'kubejs:gold_powder',
@@ -295,6 +337,10 @@ global.materialTypes = {
         formula: 'Fe',
         mp: 1443,
         stiffness: 196,
+        properties: {
+            tensileStrengthMPa: 270,
+            elongationPercent: 49.3
+        },
         fluid: 'kubejs:molten_iron',
         items: {
             powder: 'kubejs:iron_powder',
@@ -475,6 +521,12 @@ global.materialTypes = {
         formula: 'Fe',
         mp: 1807,
         stiffness: 223,
+        properties: {
+            tensileStrengthMPa: 680,
+            elongationPercent: 13,
+            densityGramsPerCm3: 7.80,
+            liquidusCelsius: 1460
+        },
         fluid: 'kubejs:molten_steel',
         items: {
             powder: 'kubejs:steel_powder',

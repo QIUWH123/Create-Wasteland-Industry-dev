@@ -1,204 +1,66 @@
 // priority: 8500
 
+// Netherite Retains Its Native Blast Protection
+
+global.existingStorageMaterials = Object.values(global.materialTypes).filter(material => {
+    const id = material.items.block
+    return id && !id.startsWith('kubejs:') && material.id !== 'netherite'
+})
+
 StartupEvents.registry('block', event => {
-// Storage Block
-
-    const storageBlocks = [
-        {
-            name: 'polyethylene_block',
-            sound: 'chiseled_bookshelf',
-            hardness: 4,
-            resistance: 4,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'polypropylene_block',
-            sound: 'chiseled_bookshelf',
-            hardness: 4,
-            resistance: 4,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'polyvinyl_chloride_block',
-            sound: 'chiseled_bookshelf',
-            hardness: 4,
-            resistance: 4,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'carbon_fiber_block',
-            sound: 'stone',
-            hardness: 8,
-            resistance: 12,
-            tool: 'axe',
-            needsTool: false,
-            tier: null
-        },
-        { name: 'rubber_block', sound: 'wool', hardness: 2, resistance: 3, tool: 'axe', needsTool: false, tier: null },
-        {
-            name: 'industrial_rubber_block',
-            sound: 'wool',
-            hardness: 3,
-            resistance: 4,
-            tool: 'axe',
-            needsTool: false,
-            tier: null
-        },
-        {
-            name: 'rusted_iron_block',
-            sound: 'metal',
-            hardness: 4,
-            resistance: 5,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'bronze_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'magnesium_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'charcoal_block',
-            sound: 'stone',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'tin_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'silver_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'vanadium_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'stainless_steel_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'molybdenum_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'iron'
-        },
-        {
-            name: 'titanium_block',
-            sound: 'metal',
-            hardness: 6,
-            resistance: 8,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'iron'
-        },
-        {
-            name: 'platinum_block',
-            sound: 'metal',
-            hardness: 6,
-            resistance: 8,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'iron'
-        },
-        {
-            name: 'chromium_block',
-            sound: 'metal',
-            hardness: 7,
-            resistance: 10,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'iron'
-        },
-        {
-            name: 'cobalt_block',
-            sound: 'metal',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'iron'
-        },
-        {
-            name: 'raw_tin_block',
-            sound: 'stone',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        },
-        {
-            name: 'raw_silver_block',
-            sound: 'stone',
-            hardness: 5,
-            resistance: 6,
-            tool: 'pickaxe',
-            needsTool: true,
-            tier: 'stone'
-        }
-    ]
-
-    storageBlocks.forEach(function (block) {
+    function registerStorage(id, stiffness, sound, tool) {
+        const stats = global.materialStats.storageBlock(stiffness)
+        const path = id.split(':')[1]
         const builder = event
-            .create(block.name)
-            .texture('kubejs:block/storage_blocks/' + block.name)
-            .hardness(block.hardness)
-            .resistance(block.resistance)
+            .create(id)
+            .texture(`kubejs:block/storage_blocks/${path}`)
+            .soundType(sound)
+            .hardness(stats.hardness)
+            .resistance(stats.resistance)
             .mapColor('#FF5500')
-            .tagBlock('minecraft:mineable/' + block.tool)
-        if (block.sound === 'metal') builder.soundType('metal')
-        else if (block.sound === 'wool') builder.soundType('wool')
-        else if (block.sound === 'stone') builder.stoneSoundType()
-        if (block.needsTool) builder.requiresTool(true)
-        if (block.tier) builder.tagBlock('minecraft:needs_' + block.tier + '_tool')
+            .tagBlock(`minecraft:mineable/${tool}`)
+
+        if (tool === 'pickaxe') {
+            builder.requiresTool(true)
+            if (stats.miningTier !== 'wooden') builder.tagBlock(`minecraft:needs_${stats.miningTier}_tool`)
+        }
+    }
+
+    function registerMaterial(materialId, sound) {
+        registerStorage(block(materialId), global.materialTypes[materialId].stiffness, sound, 'pickaxe')
+    }
+
+    const packed = global.packedMaterialStiffness
+    registerMaterial('polyethylene', 'stone')
+    registerMaterial('polypropylene', 'stone')
+    registerMaterial('polyvinyl_chloride', 'stone')
+    registerStorage('kubejs:carbon_fiber_block', packed.carbonFiber, 'stone', 'axe')
+    registerStorage('kubejs:rubber_block', packed.rubber, 'wool', 'axe')
+    registerStorage('kubejs:industrial_rubber_block', packed.industrialRubber, 'wool', 'axe')
+    registerMaterial('rusted_iron', 'metal')
+    registerMaterial('bronze', 'metal')
+    registerMaterial('magnesium', 'metal')
+    registerStorage('kubejs:charcoal_block', packed.charcoal, 'stone', 'pickaxe')
+    registerMaterial('tin', 'metal')
+    registerMaterial('silver', 'metal')
+    registerMaterial('vanadium', 'metal')
+    registerMaterial('stainless_steel', 'metal')
+    registerMaterial('molybdenum', 'metal')
+    registerMaterial('titanium', 'metal')
+    registerMaterial('platinum', 'metal')
+    registerMaterial('chromium', 'metal')
+    registerMaterial('cobalt', 'metal')
+    registerStorage('kubejs:raw_tin_block', packed.rawOre, 'stone', 'pickaxe')
+    registerStorage('kubejs:raw_silver_block', packed.rawOre, 'stone', 'pickaxe')
+})
+
+BlockEvents.modification(event => {
+    global.existingStorageMaterials.forEach(material => {
+        const stats = global.materialStats.storageBlock(material.stiffness)
+        event.modify(block(material.id), properties => {
+            properties.setDestroySpeed(stats.hardness)
+            properties.setExplosionResistance(stats.resistance)
+            properties.setRequiresTool(true)
+        })
     })
 })

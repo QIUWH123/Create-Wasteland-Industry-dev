@@ -12,25 +12,22 @@ ServerEvents.recipes(event => {
 // Material Data And Mold Setup
 
     const materials = Object.values(global.materialTypes)
+    const materialStats = global.materialStats
+    const metalsWithThermalProperties = ['brass', 'bronze', 'stainless_steel', 'copper', 'steel']
     const moldTypes = ['terracotta', 'fireproof_brick']
     const shapes = ['sheet', 'rod', 'nugget', 'ingot']
-
-    function calcTime(event, mat, shape) {
-        const blockTime = mat.mp
-        const ingotTime = Math.round(blockTime / 5)
-        if (shape === 'block') return blockTime
-        if (shape === 'sheet' || shape === 'ingot') return ingotTime
-        if (shape === 'nugget') return Math.round(ingotTime / 5)
-        if (shape === 'rod' || shape === 'wire' || shape === 'spring') return Math.round(ingotTime / 3)
-        if (shape === 'powder') return Math.round(ingotTime * 0.75)
-        return ingotTime
-    }
 
 // Auto Generated Casting Melting And Bulk Melting For Metals Alloys Metalloids And Polymers
 
     materials.forEach(mat => {
         if (!['metal', 'alloy', 'metalloid', 'polymer'].includes(mat.type)) return
         if (!mat.fluid) return
+
+        const useThermalProperties = metalsWithThermalProperties.includes(mat.id)
+        const castingTime = shape => useThermalProperties
+            ? materialStats.castingTime(mat, shape)
+            : materialStats.formTime(mat.mp / 5, shape)
+
         moldTypes.forEach(moldPrefix => {
             if (moldPrefix === 'terracotta' && mat.mp >= 1200) return
             shapes.forEach(shape => {
@@ -40,14 +37,14 @@ ServerEvents.recipes(event => {
                 const amount = shape === 'sheet' || shape === 'ingot' ? 90 : shape === 'rod' ? 45 : 10
                 event.recipes.createmetallurgy
                     .casting_in_table(outputItem, [moldItem, `${amount}x ${mat.fluid}`])
-                    .processingTime(calcTime(event, mat, shape))
+                    .processingTime(castingTime(shape))
             })
         })
 
         if (mat.items.block) {
             event.recipes.createmetallurgy
                 .casting_in_basin(mat.items.block, [`810x ${mat.fluid}`])
-                .processingTime(calcTime(event, mat, 'block'))
+                .processingTime(castingTime('block'))
         }
 
         if (mat.mp > 2400) return
@@ -67,16 +64,19 @@ ServerEvents.recipes(event => {
                         : type === 'nugget'
                         ? 10
                         : 90
+            const duration = useThermalProperties
+                ? materialStats.meltingTime(mat, type)
+                : materialStats.formTime(mat.mp / 5, type)
             const meltingRecipe = event.recipes.createmetallurgy
                 .melting(Fluid(`${amount}x ${mat.fluid}`), itemId)
-                .processingTime(calcTime(event, mat, type))
+                .processingTime(duration)
 
             if (heat === 'superheated') meltingRecipe.superheated()
             else meltingRecipe.heated()
 
             event.recipes.createmetallurgy
                 .bulk_melting(`${amount}x ${mat.fluid}`, itemId)
-                .processingTime(calcTime(event, mat, type))
+                .processingTime(duration)
                 .minHeatRequirement(bulkMin)
                 .maxHeatRequirement(bulkMax)
         })
@@ -103,12 +103,12 @@ ServerEvents.recipes(event => {
             event.recipes.vintageimprovements
                 .coiling(items.spring, items.wire)
                 .springColor('000000')
-                .processingTime(7.5 * Math.sqrt(mat.stiffness))
+                .processingTime(80)
         if (items.rod && items.spring && mat.stiffness < 300)
             event.recipes.vintageimprovements
                 .coiling(items.spring, items.rod)
                 .springColor('000000')
-                .processingTime(10 * Math.sqrt(mat.stiffness))
+                .processingTime(120)
         if (items.ingot && items.rod && mat.stiffness < 100)
             event.recipes.createdieselgenerators.wire_cutting('2x ' + items.rod, items.ingot)
         if (items.sheet && items.wire && mat.stiffness < 100)

@@ -1,17 +1,5 @@
 // priority: 8600
 
-// Tool Tier Calculation
-
-const toolTier = h => (h < 2 ? 'wooden' : h < 3.5 ? 'stone' : 'iron')
-
-// Downgrade Tool Tier
-
-function downgradeTier(tier) {
-    if (tier === 'iron') return 'stone'
-    if (tier === 'stone') return 'wooden'
-    return null
-}
-
 // Should Modify Existing Block
 
 global.shouldModify = function (blockId) {
@@ -62,16 +50,19 @@ global.stoneTextures = {
 
 // Stone Configurations
 
+const GRANITE_HARDNESS = 4.3
+const graniteStrength = global.stoneTypes.granite.compressiveStrengthMPa
+
 const stoneConfigs = Object.values(global.stoneTypes).map(stone => {
     const { block: rawId, cobblestone: cobId, gravel: gravId } = stone.items
-    const base = stone.hardness
+    const base = +(GRANITE_HARDNESS * Math.sqrt(stone.compressiveStrengthMPa / graniteStrength)).toFixed(1)
     const sound = stone.sound
     const color = stone.color
     const cobH = +(base * 0.7).toFixed(1)
     const gravH = +(base * 0.2).toFixed(1)
-    const rawTier = toolTier(base)
+    const rawTier = stone.miningTier
     const cobTier = rawTier
-    const gravTier = downgradeTier(rawTier)
+    const gravTier = global.stoneGravelMiningTiers[rawTier]
     return {
         rawId: rawId,
         cobId: cobId,

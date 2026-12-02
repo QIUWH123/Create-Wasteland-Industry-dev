@@ -43,6 +43,7 @@ This instance targets Minecraft 1.21.1 and NeoForge. The older CWI
 - Use `const` by default and `let` when reassignment is required. The installed Rhino also needs `let` at verified repeated-loop/callback sites that throw `redeclaration of var`; exercise the callback at runtime before choosing that workaround.
 - Use camelCase for local variables, parameters and functions; UPPER_SNAKE_CASE for named fixed constants; and `$PascalCase` for imported Java classes. Preserve established public API names and data keys.
 - Do not introduce new `var` declarations. Do not rename existing globals solely for style.
+- Declare fixed gameplay values at the point of use. When code calls a formula or requires a registry entry, let missing or invalid required data fail where it is used. Keep intentionally optional content explicit.
 - Preserve public global names, including `global.outPutMaterial` and `global.materialTypes`, and names of retained family generators. Recipe-only wrappers and their obsolete conversion helpers were intentionally removed; do not recreate them.
 - Keep KubeJS priority comments such as `// priority: 10000` as the exact first line of the file. Do not move, reword, or convert them to block comments.
 

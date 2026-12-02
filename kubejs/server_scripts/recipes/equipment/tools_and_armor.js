@@ -41,11 +41,15 @@ ServerEvents.recipes(event => {
 
     addTools(sheet('rusted_iron'), 'kubejs:rusted_iron')
 
-    addTools(sheet('iron'), 'minecraft:iron')
+    addTools(sheet('iron'), 'kubejs:iron')
     addArmor(sheet('iron'), 'minecraft:iron')
 
-    addTools(sheet('gold'), 'minecraft:golden')
+    addTools(sheet('gold'), 'kubejs:golden')
     addArmor(sheet('gold'), 'minecraft:golden')
+
+    addTools(sheet('netherite'), 'kubejs:netherite')
+
+    addTools(sheet('nickel'), 'kubejs:nickel')
 
     addTools(sheet('bronze'), 'kubejs:bronze')
     addArmor(sheet('bronze'), 'kubejs:bronze')
@@ -148,6 +152,12 @@ ServerEvents.recipes(event => {
     event.shaped('minecraft:netherite_hammer', ['ABA', ' C ', ' C '], {
         A: sheet('netherite'),
         B: block('netherite'),
+        C: 'minecraft:stick'
+    })
+
+    event.shaped('kubejs:nickel_hammer', ['ABA', ' C ', ' C '], {
+        A: sheet('nickel'),
+        B: block('nickel'),
         C: 'minecraft:stick'
     })
 })

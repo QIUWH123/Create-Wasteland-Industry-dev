@@ -1,27 +1,17 @@
 // priority: 5000
 
 ServerEvents.tags('block', event => {
-    const toolTier = h => (h < 2 ? 'wooden' : h < 3.5 ? 'stone' : 'iron')
-
-    function downgradeTier(tier) {
-        if (tier === 'diamond') return 'iron'
-        if (tier === 'iron') return 'stone'
-        if (tier === 'stone') return 'wooden'
-        return null
-    }
-
     function shouldModify(blockId) {
         return blockId.startsWith('minecraft:')
     }
 
-// Assign Correct Mineable And Tier Tags Based On Hardness
+// Apply The Stone Family Mining Requirements To Existing Blocks
 
     Object.values(global.stoneTypes).forEach(stone => {
         const { block: rawId, cobblestone: cobId, gravel: gravId } = stone.items
-        const base = stone.hardness
-        const rawTier = toolTier(base)
+        const rawTier = stone.miningTier
         const cobTier = rawTier
-        const gravTier = downgradeTier(rawTier)
+        const gravTier = global.stoneGravelMiningTiers[rawTier]
 
         if (shouldModify(rawId)) {
             global.allTiers.forEach(tier => event.remove(tier, rawId))
@@ -51,6 +41,22 @@ ServerEvents.tags('block', event => {
         global.allTiers.forEach(tier => event.remove(tier, oreId))
         event.add(`minecraft:needs_${ore.requiredTool}_tool`, oreId)
         event.add('minecraft:mineable/pickaxe', oreId)
+    })
+})
+
+ServerEvents.tags('block', event => {
+// Replace Native Storage Tiers And Direct Exclusions Such As Electrum's
+
+    const toolTiers = ['wooden', 'gold', 'stone', 'iron', 'diamond', 'netherite']
+    global.existingStorageMaterials.forEach(material => {
+        const id = block(material.id)
+        const stats = global.materialStats.storageBlock(material.stiffness)
+        global.allTiers.forEach(tag => event.remove(tag, id))
+        event.remove('neoforge:needs_netherite_tool', id)
+        toolTiers.forEach(tier => event.remove(`minecraft:incorrect_for_${tier}_tool`, id))
+
+        if (stats.miningTier !== 'wooden') event.add(`minecraft:needs_${stats.miningTier}_tool`, id)
+        event.add('minecraft:mineable/pickaxe', id)
     })
 })
 

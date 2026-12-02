@@ -1,9 +1,19 @@
 // priority: 9799
 
+global.stoneGravelMiningTiers = {
+    wooden: null,
+    stone: 'wooden',
+    iron: 'stone'
+}
+
+// Representative Intact Rock Strengths Follow Hoek's Practical Rock Engineering, Rock Mass Properties, Table 3
+// Stone, Deepslate, Diorite, Andesite, Conglomerate, And Darkslate Use Strengths Calibrated To Their Previous Hardness
+
 global.stoneTypes = {
     stone: {
         id: 'stone',
-        hardness: 2.4,
+        compressiveStrengthMPa: 81,
+        miningTier: 'stone',
         sound: 'stone',
         color: '#7F7F7F',
         items: {
@@ -15,7 +25,8 @@ global.stoneTypes = {
     },
     deepslate: {
         id: 'deepslate',
-        hardness: 3.3,
+        compressiveStrengthMPa: 153,
+        miningTier: 'stone',
         sound: 'deepslate',
         color: '#3A3A3A',
         items: {
@@ -27,7 +38,8 @@ global.stoneTypes = {
     },
     granite: {
         id: 'granite',
-        hardness: 4.3,
+        compressiveStrengthMPa: 260,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#C08080',
         items: {
@@ -39,7 +51,8 @@ global.stoneTypes = {
     },
     diorite: {
         id: 'diorite',
-        hardness: 4.0,
+        compressiveStrengthMPa: 225,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#C4C4C4',
         items: {
@@ -51,7 +64,8 @@ global.stoneTypes = {
     },
     andesite: {
         id: 'andesite',
-        hardness: 3.7,
+        compressiveStrengthMPa: 193,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#8C8C8C',
         items: {
@@ -63,7 +77,8 @@ global.stoneTypes = {
     },
     basalt: {
         id: 'basalt',
-        hardness: 4.0,
+        compressiveStrengthMPa: 230,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#2A2A2A',
         items: {
@@ -75,7 +90,8 @@ global.stoneTypes = {
     },
     claystone: {
         id: 'claystone',
-        hardness: 1.7,
+        compressiveStrengthMPa: 40,
+        miningTier: 'wooden',
         sound: 'deepslate',
         color: '#B0965F',
         items: {
@@ -87,7 +103,8 @@ global.stoneTypes = {
     },
     schist: {
         id: 'schist',
-        hardness: 3.4,
+        compressiveStrengthMPa: 65,
+        miningTier: 'stone',
         sound: 'stone',
         color: '#8A8A8A',
         items: {
@@ -99,7 +116,8 @@ global.stoneTypes = {
     },
     gneiss: {
         id: 'gneiss',
-        hardness: 4.5,
+        compressiveStrengthMPa: 200,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#9A8B7A',
         items: {
@@ -111,7 +129,8 @@ global.stoneTypes = {
     },
     rhyolite: {
         id: 'rhyolite',
-        hardness: 4.5,
+        compressiveStrengthMPa: 175,
+        miningTier: 'iron',
         sound: 'stone',
         color: '#C0B0A0',
         items: {
@@ -123,7 +142,8 @@ global.stoneTypes = {
     },
     shale: {
         id: 'shale',
-        hardness: 2.3,
+        compressiveStrengthMPa: 50,
+        miningTier: 'stone',
         sound: 'deepslate',
         color: '#5d5d5d',
         items: {
@@ -135,7 +155,8 @@ global.stoneTypes = {
     },
     conglomerate: {
         id: 'conglomerate',
-        hardness: 2.8,
+        compressiveStrengthMPa: 110,
+        miningTier: 'stone',
         sound: 'stone',
         color: '#4a2318',
         items: {
@@ -147,7 +168,8 @@ global.stoneTypes = {
     },
     phyllite: {
         id: 'phyllite',
-        hardness: 2.8,
+        compressiveStrengthMPa: 75,
+        miningTier: 'stone',
         sound: 'stone',
         color: '#606769',
         items: {
@@ -159,7 +181,8 @@ global.stoneTypes = {
     },
     quartzite: {
         id: 'quartzite',
-        hardness: 1.7,
+        compressiveStrengthMPa: 275,
+        miningTier: 'wooden',
         sound: 'stone',
         color: '#b59f63',
         items: {
@@ -171,7 +194,8 @@ global.stoneTypes = {
     },
     darkslate: {
         id: 'darkslate',
-        hardness: 3.8,
+        compressiveStrengthMPa: 203,
+        miningTier: 'iron',
         sound: 'deepslate',
         color: '#232121',
         items: {

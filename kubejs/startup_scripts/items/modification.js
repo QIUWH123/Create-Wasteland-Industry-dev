@@ -1,6 +1,15 @@
 // priority: 7300
 
 const $DataComponents = Java.loadClass('net.minecraft.core.component.DataComponents')
+const $ItemRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+const $PickaxeItem = Java.loadClass('net.minecraft.world.item.PickaxeItem')
+const $AxeItem = Java.loadClass('net.minecraft.world.item.AxeItem')
+const $ShovelItem = Java.loadClass('net.minecraft.world.item.ShovelItem')
+const $Tool = Java.loadClass('net.minecraft.world.item.component.Tool')
+const $ToolRule = Java.loadClass('net.minecraft.world.item.component.Tool$Rule')
+const $Optional = Java.loadClass('java.util.Optional')
+const $Float = Java.loadClass('java.lang.Float')
+const $ArrayList = Java.loadClass('java.util.ArrayList')
 
 ItemEvents.modification(event => {
 // Fire Resistance
@@ -162,6 +171,27 @@ ItemEvents.modification(event => {
     burnTimeChange('kubejs:charcoal_powder', 1600)
     burnTimeChange('kubejs:charcoal_block', 16000)
 
+// Mining Speed Changes
+
+    const items = $ItemRegistries.ITEM
+    items.forEach(toolItem => {
+        if (!(toolItem instanceof $PickaxeItem || toolItem instanceof $AxeItem || toolItem instanceof $ShovelItem)) return
+
+        event.modify(items.getKey(toolItem).toString(), item => {
+            const tool = toolItem.components().get($DataComponents.TOOL)
+            const rules = new $ArrayList()
+            tool.rules().forEach(rule => {
+                if (rule.speed().isPresent()) {
+                    const speed = $Optional.of(new $Float(rule.speed().get() * 1.10))
+                    rules.add(new $ToolRule(rule.blocks(), speed, rule.correctForDrops()))
+                } else {
+                    rules.add(rule)
+                }
+            })
+            item.setTool(new $Tool(rules, tool.defaultMiningSpeed(), tool.damagePerBlock()))
+        })
+    })
+
 // Max Damage Changes
 
     maxDamageChange('minecraft:iron_sword', 683)
@@ -191,35 +221,10 @@ ItemEvents.modification(event => {
     maxDamageChange('create:sand_paper', 24)
     maxDamageChange('create:red_sand_paper', 24)
 
-    maxDamageMultiply('minecraft:leather_helmet', 2)
-    maxDamageMultiply('minecraft:leather_chestplate', 2)
-    maxDamageMultiply('minecraft:leather_leggings', 2)
-    maxDamageMultiply('minecraft:leather_boots', 2)
-
-    maxDamageMultiply('minecraft:chainmail_helmet', 1.5)
-    maxDamageMultiply('minecraft:chainmail_chestplate', 1.5)
-    maxDamageMultiply('minecraft:chainmail_leggings', 1.5)
-    maxDamageMultiply('minecraft:chainmail_boots', 1.5)
-
-    maxDamageMultiply('minecraft:golden_helmet', 1.5)
-    maxDamageMultiply('minecraft:golden_chestplate', 1.5)
-    maxDamageMultiply('minecraft:golden_leggings', 1.5)
-    maxDamageMultiply('minecraft:golden_boots', 1.5)
-
-    maxDamageMultiply('minecraft:iron_helmet', 2.4)
-    maxDamageMultiply('minecraft:iron_chestplate', 2.4)
-    maxDamageMultiply('minecraft:iron_leggings', 2.4)
-    maxDamageMultiply('minecraft:iron_boots', 2.4)
-
-    maxDamageMultiply('minecraft:netherite_helmet', 5)
-    maxDamageMultiply('minecraft:netherite_chestplate', 5)
-    maxDamageMultiply('minecraft:netherite_leggings', 5)
-    maxDamageMultiply('minecraft:netherite_boots', 5)
-
 // Attack Speed Changes
 
-    global.hammers.forEach(([name]) => {
-        attackSpeedChange(`minecraft:${name}`, 1)
+    global.hammers.forEach(([id]) => {
+        attackSpeedChange(id, 1)
     })
 
     attackSpeedChange('kubejs:lead_sword', 0.8)

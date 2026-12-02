@@ -500,8 +500,8 @@ the current camelCase names listed below.
 
 | Definition | Important shape / consumers |
 | --- | --- |
-| `global.stoneTypes` | `{ id, hardness, sound, color, items: { block, cobblestone, gravel, powder } }`; [stone registry](../../kubejs/startup_scripts/blocks/stones.js), material powders, stone recipes, hardness-derived tags |
-| `global.materialTypes` | `{ id, type, formula, mp, stiffness, fluid?, items: { ingot?, nugget?, sheet?, rod?, wire?, spring?, powder?, block? } }`; material/item generators, metallurgy, upgrades, formula tooltips |
+| `global.stoneTypes` | `{ id, compressiveStrengthMPa, miningTier, sound, color, items: { block, cobblestone, gravel, powder } }`. Supplies the [stone registry](../../kubejs/startup_scripts/blocks/stones.js), powder and stone recipes, and mining tags. |
+| `global.materialTypes` | `{ id, type, formula, mp, stiffness, properties?, fluid?, items: { ingot?, nugget?, sheet?, rod?, wire?, spring?, powder?, block? } }`. Supplies material registrations, metallurgy, upgrades, and formula tooltips. |
 | `global.compoundOreTypes` | `{ id, realId, mod, colored, hardness, resistance, sound, requiredTool, process, color?, texture?, itemTexture? }`; ore registration, processing and tags |
 | `global.productionMaps` | Per ore: `main`, `sulfur`, `leachable`, `hostRocks: [[stone, chance]]`, `by: [[material, chance]]`; processing decisions and output rolls |
 | `global.oreProcessing` | Shared powder counts and separation probabilities; values are pack balance, not an API default |
@@ -522,10 +522,75 @@ including [materials](../../kubejs/startup_scripts/data/materials.js),
 [microbes](../../kubejs/startup_scripts/data/microbes.js) and
 [fluids](../../kubejs/startup_scripts/data/fluids.js). Microbe item builders live
 separately in [their registry](../../kubejs/startup_scripts/items/microbes.js);
-hammer data stays with its cohesive registration script. `mp`, stiffness, formula
-and narrative mineral properties affect
-only the consumers that read them; they do not automatically implement real
-thermodynamics, strength, worldgen or chemical reactions.
+hammer data stays with its registration script.
+
+### Material Properties And Gameplay Stats
+
+Set `properties` on a metal using values from a consistent material condition.
+Equipment and casing formulas use `tensileStrengthMPa` and `elongationPercent`.
+Metallurgy uses `densityGramsPerCm3` and `liquidusCelsius` for the metals listed
+in the timing generator. The other generated recipes use `mp / 5` as their
+ingot time. `mp` and `stiffness` also control furnace heat, mold eligibility,
+forming routes, and coiling times.
+
+With [material stats](../../kubejs/startup_scripts/helpers/material_stats.js),
+tool durability uses relative tensile strength raised to 1.4 and a smaller
+elongation factor. Base mining speed adds four points per doubling of strength.
+The startup item modifier multiplies mining speeds on pickaxe, axe, and shovel
+tool-component rules by 1.10.
+Casing hardness and blast resistance use the square root of relative tensile
+strength. Elongation also contributes to blast resistance.
+
+Storage blocks use material `stiffness` as a gameplay proxy. With copper as
+the reference, hardness is 3 times the fourth root of relative stiffness and
+blast resistance is 6 times its square root. Both round to one decimal place
+with a 0.1 minimum. Pickaxe blocks require a wooden pickaxe below 40 GPa,
+a stone pickaxe from 40 GPa up to iron's stiffness, and an iron pickaxe at
+iron's stiffness or above. Rubber and carbon fiber remain hand-harvestable.
+The packed raw ore blocks, charcoal, rubber, and carbon fiber use estimated
+stiffness in [the material data](../../kubejs/startup_scripts/data/materials.js).
+Netherite's native storage block retains its blast protection.
+
+Gold, iron, bronze, steel, stainless steel, and netherite armor use tensile
+strength and elongation relative to steel to calculate durability, total
+armor points, toughness, and knockback resistance. Iron uses as-rolled ARMCO
+sheet and gold uses annealed high-purity gold. For netherite, CWI uses gameplay
+estimates of 1,250 MPa and 10% elongation. [Iron study, Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055204/#T3) ·
+[Gold datasheet](https://princeizant.com/metals/high-purity-precious-metals/pure-gold)
+
+Leather, chainmail, and diamond supply set durability and total armor points
+directly and retain their native toughness and knockback resistance.
+Armor points are apportioned by slot weight and rounded cumulatively so the
+pieces sum to the set total. Steel and stainless steel shields share their
+material's tool durability. [Tools and armor](../../kubejs/startup_scripts/items/tools_and_armor.js)
+
+Generated metalworking starts at 272 ticks per copper ingot. For melting, scale
+by the square root of relative density and the relative temperature rise from
+20 °C to liquidus. For casting, use the square root of relative density times
+relative temperature rise, with both ratios inside the square root. Apply the
+form factor, then round the final time to the nearest 5 ticks (0.25 seconds)
+with a 5-tick minimum.
+Rods take one third of an ingot's time and blocks take five times that time.
+Both table molds use the same time for a given material and shape.
+
+Metal reference grades are C11000 H02 copper, C28000 O60 brass, C90700 M05
+bronze, cold-drawn 1045 steel, and 316 stainless steel. Stainless strength and
+elongation are approximate readings at 20% cold reduction from Figure 1 of the
+316 datasheet. [C11000 mechanical](https://www.makeitfrom.com/material-properties/Half-Hard-H02-C11000-Copper) ·
+[C11000 physical](https://alloys.copper.org/alloy/C11000) ·
+[C28000](https://alloys.copper.org/alloy/C28000) ·
+[C90700](https://alloys.copper.org/alloy/C90700) ·
+[1045](https://www.makeitfrom.com/material-properties/Cold-Drawn-1045-Carbon-Steel) ·
+[316 mechanical](https://www.clevelandcliffs.com/_assets/_81390fba4c20ea7031feaf585f8f60c5/clevelandcliffs/db/1190/10513/file/CLF_ProductData_316-316LSS_052021.pdf#page=2) ·
+[316 physical](https://www.australwright.com.au/technical-data/alloys/stainless-steel/stainless-steel-grade-316/)
+
+Read the input ratio in an alloy recipe directly from its material units.
+Use powder counts for solid inputs and mB for molten inputs, regardless of
+differences in mass or density. Equal copper and tin powder counts correspond
+to `CuSn` in CWI. Three copper powders per tin powder correspond to `Cu₃Sn`.
+
+CWI follows Create's use of brass as a relatively soft, formable material.
+The soft-annealed C28000 O60 reference reflects that role.
 
 ### Stones And Textures
 
@@ -535,6 +600,14 @@ assets, and let the existing loops create KubeJS-owned forms. Existing
 Powders are registered separately by
 [Material Items](../../kubejs/startup_scripts/items/materials.js).
 The raw stone texture directory is `assets/kubejs/textures/block/stones/`.
+Raw hardness is 4.3 times the square root of compressive
+strength relative to CWI's granite reference. Cobblestone and gravel use 0.7
+and 0.2 of raw hardness. Blast resistance is 1.2 times the hardness of each
+form. Enter `miningTier` separately to place the stone in progression.
+Published strength bands inform the representative inputs for intact rock.
+Stone, deepslate, diorite, andesite, conglomerate, and darkslate use estimates
+calibrated to reproduce their previous in-game hardness.
+[Hoek, Rock Mass Properties, Table 3](https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-11-Rock-Mass-Properties.pdf)
 
 | Replaced source texture family | Current raw stone |
 | --- | --- |
@@ -709,12 +782,11 @@ the pending air-intake change, graphical acceptance or FPS/TPS.
 
 ### Other Registration Helpers
 
-`armorDefense(boots, leggings, chestplate, helmet)` creates the Java enum-keyed
-defense map. `armorMaterial(event, name, defense, toughness,
-knockbackResistance, repair)` registers the material, using a `cwi:` material
-ingot tag when repair names a KubeJS material. Tool tiers use the installed
-incorrect-blocks-for-drops tag API; old numeric mining levels are not a complete
-1.21.1 tool implementation. See [Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md).
+[Armor registration](../../kubejs/startup_scripts/items/tools_and_armor.js) builds
+a Java enum-keyed defense map from the material and slot formulas. Its repair
+ingredient uses a `cwi:` material ingot tag for KubeJS ingots. Tool tiers use the
+installed incorrect-blocks-for-drops tag API.
+[Events And Builders](KUBEJS_EVENTS_AND_BUILDERS.md)
 
 `setModel(builder, parent, textures)` configures an ore model. The shape
 helpers inside [Special Shapes](../../kubejs/startup_scripts/blocks/special_shapes.js)
@@ -843,7 +915,7 @@ reason to bypass supported events or duplicate Core behavior.
 | --- | --- |
 | Java bean properties | A getter can surface as `object.property`; do not assume `object.property()` is callable. Inspect the actual wrapper, especially Create/Ponder APIs. |
 | Java collections | A Java Set/Map is not a JS array/object. Use its iterator/collection methods or convert deliberately; array `.concat` is not Java collection concatenation. |
-| Java maps with enum keys | Use a Java map, such as the armor defense helper's `HashMap<ArmorItem.Type, Integer>`. |
+| Java maps with enum keys | Use a Java map, such as armor registration's `HashMap<ArmorItem.Type, Integer>`. |
 | Overloaded methods | Use the installed parameter types. An item ingredient, item stack, fluid ingredient and fluid stack are different values. |
 | Nullable Java values | Check registry lookups and optional wrappers before dereferencing. |
 | Repeated callback locals | Installed Rhino has thrown `redeclaration of var` in specific repeated-loop callbacks; those verified sites use `let`. Do not mechanically change every `const`. |

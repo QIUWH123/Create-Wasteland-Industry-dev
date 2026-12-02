@@ -16,25 +16,27 @@ const $HammerSoundEvents = Java.loadClass('net.minecraft.sounds.SoundEvents')
 const $HammerSoundSource = Java.loadClass('net.minecraft.sounds.SoundSource')
 
 global.hammers = [
-    ['bronze_hammer', 'bronze', 12, 3, 4],
-    ['industrial_iron_hammer', 'industrial_iron', 13, 3, 4],
-    ['brass_hammer', 'brass', 13, 2, 3],
-    ['steel_hammer', 'steel', 11, 3, 5],
-    ['stainless_steel_hammer', 'stainless_steel', 10, 3, 6],
-    ['iron_hammer', 'iron', 14, 3, 2],
-    ['rusted_iron_hammer', 'rusted_iron', 16, 2, 1],
-    ['stone_hammer', 'stone', 18, 1, 0],
-    ['golden_hammer', 'gold', 8, 1, 0],
-    ['zinc_hammer', 'zinc', 9, 1, 2],
-    ['copper_hammer', 'copper', 15, 2, 1],
-    ['lead_hammer', 'lead', 21, 1, 5],
-    ['netherite_hammer', 'netherite', 9, 3, 0]
+    ['minecraft:bronze_hammer', 'bronze', 12, 3, 4],
+    ['minecraft:industrial_iron_hammer', 'industrial_iron', 13, 3, 4],
+    ['minecraft:brass_hammer', 'brass', 13, 2, 3],
+    ['minecraft:steel_hammer', 'steel', 11, 3, 5],
+    ['minecraft:stainless_steel_hammer', 'stainless_steel', 10, 3, 6],
+    ['minecraft:iron_hammer', 'iron', 14, 3, 2],
+    ['minecraft:rusted_iron_hammer', 'rusted_iron', 16, 2, 1],
+    ['minecraft:stone_hammer', 'stone', 18, 1, 0],
+    ['minecraft:golden_hammer', 'gold', 8, 1, 0],
+    ['minecraft:zinc_hammer', 'zinc', 9, 1, 2],
+    ['minecraft:copper_hammer', 'copper', 15, 2, 1],
+    ['minecraft:lead_hammer', 'lead', 21, 1, 5],
+    ['minecraft:netherite_hammer', 'netherite', 9, 3, 0],
+    ['kubejs:nickel_hammer', 'nickel', 14, 3, 2]
 ]
 
 StartupEvents.registry('item', event => {
-    global.hammers.forEach(([name, tier, requiredCharge, maxStage, attackDamageBaseline]) => {
+    global.hammers.forEach(([id, tier, requiredCharge, maxStage, attackDamageBaseline]) => {
+        const name = id.split(':')[1]
         let hammer = event
-            .create('minecraft:' + name, 'hammer')
+            .create(id, 'hammer')
             .tier(tier)
             .attackDamageBaseline(3 + attackDamageBaseline)
             .chargeTime(requiredCharge)
@@ -44,9 +46,9 @@ StartupEvents.registry('item', event => {
             .tag('minecraft:breaks_decorated_pots')
             .texture(`kubejs:item/tools/${name}`)
 
-        if (name === 'stone_hammer') hammer.chargedTexture(1, 'kubejs:item/tools/charged_stone_hammer')
+        if (id === 'minecraft:stone_hammer') hammer.chargedTexture(1, 'kubejs:item/tools/charged_stone_hammer')
 
-        if (name === 'lead_hammer') {
+        if (id === 'minecraft:lead_hammer') {
             hammer.afterImpact(impact => {
             // Apply Core Neurotoxin After A Successful Impact
 

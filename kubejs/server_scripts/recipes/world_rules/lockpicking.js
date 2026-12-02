@@ -46,43 +46,43 @@ ServerEvents.recipes(event => {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:iron_sword': {
+        'kubejs:iron_sword': {
             'successChance': 0.2,
             'durabilityCost': 3
         },
-        'minecraft:iron_axe': {
+        'kubejs:iron_axe': {
             'successChance': 0.4,
             'durabilityCost': 3
         },
-        'minecraft:iron_pickaxe': {
+        'kubejs:iron_pickaxe': {
             'successChance': 0.5,
             'durabilityCost': 3
         },
-        'minecraft:iron_shovel': {
+        'kubejs:iron_shovel': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:iron_hoe': {
+        'kubejs:iron_hoe': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:golden_sword': {
+        'kubejs:golden_sword': {
             'successChance': 0.2,
             'durabilityCost': 3
         },
-        'minecraft:golden_axe': {
+        'kubejs:golden_axe': {
             'successChance': 0.4,
             'durabilityCost': 3
         },
-        'minecraft:golden_pickaxe': {
+        'kubejs:golden_pickaxe': {
             'successChance': 0.5,
             'durabilityCost': 3
         },
-        'minecraft:golden_shovel': {
+        'kubejs:golden_shovel': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:golden_hoe': {
+        'kubejs:golden_hoe': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
@@ -106,23 +106,23 @@ ServerEvents.recipes(event => {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:netherite_sword': {
+        'kubejs:netherite_sword': {
             'successChance': 0.2,
             'durabilityCost': 3
         },
-        'minecraft:netherite_axe': {
+        'kubejs:netherite_axe': {
             'successChance': 0.4,
             'durabilityCost': 3
         },
-        'minecraft:netherite_pickaxe': {
+        'kubejs:netherite_pickaxe': {
             'successChance': 0.5,
             'durabilityCost': 3
         },
-        'minecraft:netherite_shovel': {
+        'kubejs:netherite_shovel': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
-        'minecraft:netherite_hoe': {
+        'kubejs:netherite_hoe': {
             'successChance': 0.3,
             'durabilityCost': 3
         },
