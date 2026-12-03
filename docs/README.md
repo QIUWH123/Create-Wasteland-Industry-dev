@@ -54,14 +54,14 @@ for the reviewed versions; a shared development version does not identify a JAR.
 | [CWI Core API](core_mods/core/CWI_CORE_API.md) | Script-facing builders, events, machine recipes, item properties and addon compatibility. |
 | [Gas Pollution](core_mods/core/GAS_POLLUTION.md) | Core gas simulation and startup profiles, exposure, protection, oxygen, saved data and container behavior. |
 | [Create Builder JS](core_mods/CREATE_BUILDER_JS.md) | Independent reusable Create builders, events, models, optional integrations and pack API migration limits. |
-| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Installed Streams build, mainline and Streams Improved rollback, starter bunker, pack-owned features, locate commands, currents and optimizer compatibility. |
+| [CWI Worldgen](core_mods/CWI_WORLDGEN.md) | Dynamic Waters release target for CWI 1.21.1, installed artifacts, preserved variants, starter bunker and locate commands. |
 | [Worldgen Terrain And Scenery](core_mods/CWI_WORLDGEN_CLASSIC_TERRAIN.md) | Classic terrain with smaller mountain-owned regions, shorter chains, lower relief, corrected dry river-bank fill, sparser trees on depleted dirt, soil-only ash patches and forest-rock-shaped surface ash stone; detailed verification and saved-world behavior. |
 | [Worldgen Geode Plus Inventory](core_mods/worldgen/GEODE_PLUS_INVENTORY.md) | Historical code/resource and pack/Core scope, active versus dormant generation, and the installed original crystal replacement. |
 | [Worldgen Reference Project](core_mods/CWI_WORLDGEN_REFERENCE.md) | Archive locations for the legacy checkout, historical releases, terrain survey and early terrain experiment. |
 | [CWI Optimization](core_mods/CWI_OPTIMIZATION.md) | Scoped machine and optimizer repairs, exact compatibility gates, skipped integrations and verification limits. |
 | [CWI Menu](core_mods/CWI_MENU.md) | Title/loading presentation, external resources, interaction/accessibility findings and acceptance limits. |
-| [CWI Visual](core_mods/CWI_VISUAL.md) | Synchronized ash weather, full-strength firelight and built-in Overworld colours. Version 0.2.11-dev targets AsyncParticles 21.1.4.14. |
-| [Visual Ash Weather](core_mods/visual/ASH_WEATHER.md) | Indefinite `/weather ashstorm` with direct weather switching, built-in particles, fog and mist, and a shared Particle Rain budget through AsyncParticles. |
+| [CWI Visual](core_mods/CWI_VISUAL.md) | Firelight flicker, Overworld colour tints and an inactive ashstorm command. |
+| [Visual Ash Weather History](core_mods/visual/ASH_WEATHER.md) | Archived ashstorm behavior, particles, fog and rolling mist. |
 
 [Bits n Bobs Research](core_mods/integrations/BITS_N_BOBS.md) documents the
 installed upstream addon, its CWI/CBJS integration and static findings. This is

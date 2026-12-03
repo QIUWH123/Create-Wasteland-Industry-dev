@@ -26,11 +26,12 @@ remain in each project's own `AGENTS.md`.
   Implement and deploy the combined mod from Visual. The standalone Weather
   archive is listed in the [Ash Weather guide](docs/core_mods/visual/ASH_WEATHER.md).
   Core retains gameplay/pollution and Menu title/loading screens.
-- Worldgen Dev owns the primary source in `cwi-worldgen-1.21.1`. The legacy
-  checkout is a read-only reference in `work/private-recovery/cwi-worldgen-legacy-1.21.1`
-  under the IDEA workspace.
-  Follow the primary project's guide and instructions for automatic verified
-  JAR replacement after completed implementations.
+- Worldgen Dev ships the Dynamic Waters integration from
+  `cwi-worldgen-dw-1.21.1` to the main CWI 1.21.1 instance. The classic base
+  remains in `cwi-worldgen-1.21.1` and the Streams variant in
+  `cwi-worldgen-streams-1.21.1`. The legacy checkout is a read-only reference in
+  `work/private-recovery/cwi-worldgen-legacy-1.21.1`. Check the [Worldgen
+  guide](core_mods/CWI_WORLDGEN.md) for current installation and rollback records.
 - Preserve existing uncommitted work, unrelated files and other agents' edits.
   Review the current state before changing shared files; use backups and hash
   comparisons when a project has no Git repository.
