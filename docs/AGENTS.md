@@ -71,12 +71,16 @@ remain in each project's own `AGENTS.md`.
   delivery. Documentation-only work needs no mod build, install or game launch.
 - Clean up after every testing session and before completing a task: stop owned
   test processes, including Node servers, watchers and child processes, and
-  remove disposable test scripts, generated assets, temporary mod copies,
+  remove disposable test scripts, temporary mod copies,
   workspaces and outputs after checking active consumers. Bound scratch files
   and process lifetimes; handle failed or interrupted tests too. Ignored files
   still consume storage. Follow
-  [Workspace Cleanup](docs/core_mods/MODDING_STANDARDS.md#workspace-cleanup);
+  [Workspace Cleanup](core_mods/MODDING_STANDARDS.md#workspace-cleanup);
   preserve real source, maintained fixtures and required release/rollback files.
+- Preserve all assets, including resource packs, shader packs, and assets for
+  absent mods. Age, duplication, and lack of a current mod are insufficient
+  reasons to list assets for removal. Obsolete language files may be cleaned up
+  after checking their consumers. Leave Finder's `.DS_Store` files in place.
 - Report what changed, what was verified, what is installed, and what still
   requires restart or runtime checking. Be concise. Compilation, installation
   and graphical/gameplay acceptance are separate facts.

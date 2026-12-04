@@ -8,7 +8,7 @@ The original CWI 1.20.1 pack and legacy source projects remain reference materia
 ## Start Here
 
 1. Read the owning source project's `AGENTS.md` and current handoff, then the
-   [shared contributor instructions](../AGENTS.md).
+   [shared contributor instructions](AGENTS.md).
 2. For native Java mods, use [Modding Standards](core_mods/MODDING_STANDARDS.md).
    For pack scripts, recipes and data, use
    [Pack And KubeJS Standards](kubejs/DEVELOPMENT_STANDARDS.md).
