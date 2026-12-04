@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [
+		    { "model": "block/nature/mushroom/brown_mushroom_1", "weight": 1 },
+			{ "model": "block/nature/mushroom/brown_mushroom_2", "weight": 1 },
+            { "model": "block/nature/mushroom/brown_mushroom_3", "weight": 1 }
+    ]
+  }
+}

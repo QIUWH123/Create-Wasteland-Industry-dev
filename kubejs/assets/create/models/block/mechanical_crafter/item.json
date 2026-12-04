@@ -7,7 +7,7 @@
 		"4": "create:block/crafter_side",
 		"5": "create:block/brass_casing",
 		"7": "create:block/brass_block",
-		"8": "create:block/crafter_inner",
+		"8": "create:block/brass_block",
 		"9": "create:block/cogwheel",
 		"particle": "create:block/brass_casing"
 	},

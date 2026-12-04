@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [
+		    { "model": "block/nature/mushroom/crimson_fungus_1", "weight": 1 },
+			{ "model": "block/nature/mushroom/crimson_fungus_2", "weight": 1 },
+            { "model": "block/nature/mushroom/crimson_fungus_3", "weight": 1 }
+    ]
+  }
+}
